@@ -604,4 +604,10 @@
     <string name="connections_log_size"></string>
     <string name="allow_for_app"></string>
     <string name="app_and_n_more"></string>
+    <string name="enable_socks5_proxy_summary">Přesměrovat všechna TCP připojení do SOCKS5 proxy</string>
+    <string name="socks5_info">SOCKS5 proxy: %1$s:%2$d</string>
+    <string name="socks5_proxy">SOCKS5</string>
+    <string name="socks5_summary">Nakonfigurovat přesměrování do proxy SOCKS5</string>
+    <string name="socks5_auth">Autentikace SOCKS5</string>
+    <string name="socks5_redirection">přesměrování SOCKS5</string>
 </resources>
