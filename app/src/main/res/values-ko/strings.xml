@@ -394,14 +394,7 @@
     <string name="warning">경고</string>
     <string name="paid_features_unlocked">유료 기능이 잠금 해제되었습니다. 실행 중이면 캡처를 다시 시작하세요</string>
     <string name="build_info">빌드 정보</string>
-    <string name="tls_decryption_with_root_msg">루트로 TLS 복호화를 실행하는 기능은 실험적인 기능입니다. 다음은 알려진 버그 목록입니다:\n\n
-- PCAPdroid에서는 원래 앱 대신 mitm 애드온 앱에서 생성된 것처럼 트래픽이 표시됩니다\n
-- SSL keylog의 덤프는 지원되지 않습니다\n
-- 앱 필터가 설정된 경우, 복호화는 타겟 앱에 대해서만 발생하지만 PCAPdroid는 여전히 다른 앱의 트래픽을 표시합니다\n
-- 캡처 시작에 실패하는 경우, 실제로 루트로 iptables 명령을 실행할 수 있는지(예: termux를 통해) 확인하세요\n
-- 이는 안드로이드 12 이상에서는 작동하지 않을 수 있습니다\n
-- VPN 앱이 실행 중이라면 복호화를 위해 특정 앱을 타겟으로 하거나 PCAPdroid mitm 애드온을 VPN에서 제외해야 합니다. 그렇지 않으면 트래픽이 루프에 빠집니다
-</string>
+    <string name="tls_decryption_with_root_msg">루트로 TLS 복호화를 실행하는 기능은 실험적인 기능입니다. 다음은 알려진 버그 목록입니다:\n\n - PCAPdroid에서는 원래 앱 대신 mitm 애드온 앱에서 생성된 것처럼 트래픽이 표시됩니다\n - SSL keylog의 덤프는 지원되지 않습니다\n - 앱 필터가 설정된 경우, 복호화는 타겟 앱에 대해서만 발생하지만 PCAPdroid는 여전히 다른 앱의 트래픽을 표시합니다\n - 캡처 시작에 실패하는 경우, 실제로 루트로 iptables 명령을 실행할 수 있는지(예: termux를 통해) 확인하세요\n - 이는 안드로이드 12 이상에서는 작동하지 않을 수 있습니다\n - VPN 앱이 실행 중이라면 복호화를 위해 특정 앱을 타겟으로 하거나 PCAPdroid mitm 애드온을 VPN에서 제외해야 합니다. 그렇지 않으면 트래픽이 루프에 빠집니다</string>
     <string name="unlock_token_summary">비 Google Play 빌드의 앱(예: F-Droid/Github)에서 유료 기능을 잠금 해제하는 데 사용할 수 있는 토큰입니다</string>
     <string name="unlock_token_error">잠금 해제 토큰을 요청할 수 없습니다 [%1$d]: %2$s</string>
     <string name="access_paid_features_msg">유료 기능에 접근하는 방법을 알아보려면 <a href="%1$s">사용자 가이드</a>를 확인하세요</string>
@@ -485,7 +478,7 @@
     <string name="root_capture_pcapd_start_failure">캡처 시작 실패. PCAPdroid에 루트 접근 권한을 부여했는지 확인하세요</string>
     <string name="pcap_read_error">캡처 파일을 읽는 중 오류가 발생했습니다. 자세한 내용은 로그를 확인하세요</string>
     <string name="pcap_file_load_aborted">캡처 로딩이 중단되었습니다</string>
-    <string name="host_resolution_failed">"호스트 %1$s을 확인할 수 없습니다</string>
+    <string name="host_resolution_failed">호스트 %1$s을 확인할 수 없습니다</string>
     <string name="pcapdroid_trailer_notice">\"%1$s\" 대신 실제 앱을 표시하려면 덤프를 생성하기 전에 \"%2$s\" 옵션을 활성화하세요</string>
     <string name="decryption_info_no_rule">이 커넥션을 복호화하려면 왼쪽 서랍이나 커넥션 목록의 컨텍스트 메뉴에서 복호화 규칙을 생성하세요</string>
     <string name="tls_decryption_no_rules_notice">TLS 복호화는 설정된 규칙과 일치하는 커넥션에만 적용됩니다. 지금 복호화 규칙을 생성하시겠습니까?</string>
@@ -597,4 +590,24 @@
     <string name="always_on_vpn_stop_notice">PCAPdroid에 Always-on VPN이 활성화되어 있으므로 안드로이드 설정에서 캡처를 중지해야 합니다.\n\n지금 VPN 설정을 여시겠습니까?</string>
     <string name="auto_update">자동 업데이트</string>
     <string name="geo_db_auto_update_summary">매월 새 데이터베이스를 자동으로 다운로드합니다</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="unlock_token" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
 </resources>
