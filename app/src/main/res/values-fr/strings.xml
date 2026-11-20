@@ -226,7 +226,7 @@
     <string name="decrypted">Décrypté</string>
     <string name="decryption">Décryption</string>
     <string name="not_decryptable">Ne peut pas être décrypté</string>
-    <string name="decryption_filter">Statut : %1$s</string>
+    <string name="decryption_filter">Statut : %1$s</string>
     <string name="network_traffic">Trafic</string>
     <string name="warn_no_app_data">Aucune donnée de l\'app n\'a été echangée</string>
     <string name="hexdump">En hexadécimal</string>
