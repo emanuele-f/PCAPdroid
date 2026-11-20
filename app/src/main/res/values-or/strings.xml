@@ -608,4 +608,6 @@
     <string name="connections_log_size"></string>
     <string name="allow_for_app"></string>
     <string name="app_and_n_more"></string>
+    <string name="about">ସମ୍ବନ୍ଧରେ</string>
+    <string name="title_activity_settings">ସେଟିଂ</string>
 </resources>
