@@ -12,8 +12,7 @@
     <string name="unknown_app_info">\"Tidak diketahui\" menandai koneksi yang aplikasinya tidak dapat ditentukan</string>
     <string name="android_app_info">Sistem Android</string>
     <string name="pending_transaction">Silakan selesaikan transaksi Anda untuk menukarkan fitur ini</string>
-    <string name="ctrl_consent">Sebuah aplikasi ingin menangkap lalu lintas perangkat Anda.
-\nTolak jika Anda tidak yakin</string>
+    <string name="ctrl_consent">Sebuah aplikasi ingin menangkap lalu lintas perangkat Anda. \nTolak jika Anda tidak yakin</string>
     <string name="ctrl_consent_title">Permintaan kontrol PCAPdroid</string>
     <string name="ctrl_consent_denied">PCAPdroid: permintaan kontrol ditolak</string>
     <string name="deny">Tolak</string>
@@ -290,9 +289,7 @@
     <string name="block_private_dns">Blokir DNS pribadi</string>
     <string name="country_and_asn">Negara dan ASN</string>
     <string name="cert_exported_now_installed">Sertifikat diekspor, sekarang instal dari pengaturan Android</string>
-    <string name="ca_cert_export_failed">Terjadi kesalahan saat mengekspor sertifikat CA
-\n
-\nJika perangkat Anda mengimplementasikan Autostart atau perangkat lunak serupa untuk membatasi eksekusi layanan latar belakang, pastikan untuk <a href="%1$s">PCAPdroid masuk daftar putih</a></string>
+    <string name="ca_cert_export_failed">Terjadi kesalahan saat mengekspor sertifikat CA \n \nJika perangkat Anda mengimplementasikan Autostart atau perangkat lunak serupa untuk membatasi eksekusi layanan latar belakang, pastikan untuk <a href="%1$s">PCAPdroid masuk daftar putih</a></string>
     <string name="install_ca_certificate">Instal sertifikat CA PCAPdroid, pilih \"VPN dan aplikasi\". Android akan meminta kunci layar atau kata sandi Anda</string>
     <string name="checking_the_certificate">Memeriksa sertifikat…</string>
     <string name="app_intro_skip_button">Lewati</string>
@@ -304,33 +301,21 @@
     <string name="block_private_dns_summary">Mendeteksi dan mungkin memblokir DNS pribadi untuk memeriksa lalu lintas DNS. Menonaktifkan ini dapat menghambat analisis lalu lintas</string>
     <string name="app_intro_back_button">Kembali</string>
     <string name="mitm_setup_wizard_intro">Wizard ini akan memandu Anda melalui penginstalan PCAPdroid mitm addon dan otoritas sertifikasi, yang diperlukan untuk melakukan <a href="%1$s">dekripsi TLS</a></string>
-    <string name="mitm_setup_wizard_done">PCAPdroid sekarang siap untuk mendekripsi lalu lintas TLS
-\n
-\nLihat <a href="%1$s">panduan pengguna</a> untuk mengetahui lebih lanjut tentang langkah-langkah keamanan yang dapat mencegah dekripsi dan cara mengabaikannya</string>
+    <string name="mitm_setup_wizard_done">PCAPdroid sekarang siap untuk mendekripsi lalu lintas TLS \n \nLihat <a href="%1$s">panduan pengguna</a> untuk mengetahui lebih lanjut tentang langkah-langkah keamanan yang dapat mencegah dekripsi dan cara mengabaikannya</string>
     <string name="welcome_to_pcapdroid">Selamat datang di PCAPdroid</string>
     <string name="app_intro_done_button">Selesai</string>
-    <string name="app_intro_geolocation_msg">PCAPdroid dapat meminta basis data lokal untuk menentukan negara dari server jarak jauh
-\n
-\nAnda harus terlebih dahulu mengunduh basis data geolokasi dari pengaturan aplikasi</string>
-    <string name="app_intro_welcome_msg">PCAPdroid adalah aplikasi ramah privasi yang memungkinkan Anda melacak dan menganalisis koneksi yang dibuat oleh aplikasi di perangkat Anda
-\n
-\nSelain itu, ini memungkinkan Anda untuk mengekspor dump PCAP dari lalu lintas, mengekstrak metadata, dan banyak lagi!</string>
-    <string name="app_intro_privacy_msg">Aplikasi ini tidak menggunakan pelacakan, analitik, atau anti-fitur telepon rumah
-\n
-\nBagaimana Anda bisa yakin\? Lihat <a href="%1$s">kebijakan privasi</a> dan <a href="%2$s">kode sumber</a>-nya</string>
+    <string name="app_intro_geolocation_msg">PCAPdroid dapat meminta basis data lokal untuk menentukan negara dari server jarak jauh \n \nAnda harus terlebih dahulu mengunduh basis data geolokasi dari pengaturan aplikasi</string>
+    <string name="app_intro_welcome_msg">PCAPdroid adalah aplikasi ramah privasi yang memungkinkan Anda melacak dan menganalisis koneksi yang dibuat oleh aplikasi di perangkat Anda \n \nSelain itu, ini memungkinkan Anda untuk mengekspor dump PCAP dari lalu lintas, mengekstrak metadata, dan banyak lagi!</string>
+    <string name="app_intro_privacy_msg">Aplikasi ini tidak menggunakan pelacakan, analitik, atau anti-fitur telepon rumah \n \nBagaimana Anda bisa yakin? Lihat <a href="%1$s">kebijakan privasi</a> dan <a href="%2$s">kode sumber</a>-nya</string>
     <string name="privacy_first">Utamakan privasi</string>
     <string name="vpn_setup_msg">PCAPdroid mensimulasikan VPN untuk menangkap lalu lintas jaringan tanpa root.
 \n
 \nUntuk memulai pengambilan, Anda harus menerima permintaan VPN di layar berikutnya
 \n
 \n<b>CATATAN:</b> untuk melanjutkan, nonaktifkan VPN Selalu Aktif yang dikonfigurasi dari pengaturan Android</string>
-    <string name="app_intro_traffic_inspection">Memeriksa permintaan HTTP, respons, dan data mentah menjadi mudah, berkat dekoder bawaan
-\n
-\nPunya koneksi terenkripsi\? Anda dapat mengaktifkan <a href="%1$s">dekripsi TLS</a> untuk mendapatkan data yang didekripsi</string>
+    <string name="app_intro_traffic_inspection">Memeriksa permintaan HTTP, respons, dan data mentah menjadi mudah, berkat dekoder bawaan \n \nPunya koneksi terenkripsi? Anda dapat mengaktifkan <a href="%1$s">dekripsi TLS</a> untuk mendapatkan data yang didekripsi</string>
     <string name="app_intro_firewall_msg">Dengan <a href="%1$s">Firewall</a> terintegrasi, Anda dapat dengan mudah memblokir akses Internet ke masing-masing aplikasi, domain dan negara.\n\nGabungkan ini dengan visibilitas lalu lintas bawaan untuk mendapatkan alat utama untuk melindungi privasi Anda</string>
-    <string name="app_intro_malware_detection">Tingkatkan keamanan perangkat Anda dengan fitur <a href="%1$s">deteksi malware</a>
-\n
-\nDengan menggunakan daftar hitam terbaru, ini dapat mendeteksi, memblokir, dan memperingatkan koneksi berbahaya secara waktu nyata</string>
+    <string name="app_intro_malware_detection">Tingkatkan keamanan perangkat Anda dengan fitur <a href="%1$s">deteksi malware</a> \n \nDengan menggunakan daftar hitam terbaru, ini dapat mendeteksi, memblokir, dan memperingatkan koneksi berbahaya secara waktu nyata</string>
     <string name="app_intro_traffic_dump">PCAPdroid menyediakan <a href="%1$s">berbagai cara</a> untuk membuang lalu lintas dalam format PCAP standar untuk analisis lebih lanjut \n \nMelalui <a href="%2$s">opsi ekstensi PCAPdroid</a>, Anda dapat menambahkan nama aplikasi ke paket dan menampilkannya di Wireshark</string>
     <string name="low_memory">Kekurangan Memori</string>
     <string name="heap_usage">memori menumpuk</string>
