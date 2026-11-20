@@ -102,8 +102,7 @@
     <string name="once">한번만</string>
     <string name="n_rules">%1$s 규칙</string>
     <string name="pending_transaction">이 기능을 사용하려면 거래를 완료하세요</string>
-    <string name="ctrl_consent">앱인 기기의 트래픽을 캡처하려합니다.
-\n확실하지 않으면 거절하세요</string>
+    <string name="ctrl_consent">앱인 기기의 트래픽을 캡처하려합니다. \n확실하지 않으면 거절하세요</string>
     <string name="allow">허용</string>
     <string name="ctrl_consent_title">PCAPdroid 컨트롤 요청</string>
     <string name="internet">인터넷</string>
