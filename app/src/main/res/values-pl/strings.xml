@@ -118,7 +118,7 @@
     <string name="netd_app_info">Demon systemowy wykonujący rozpoznawanie nazw DNS</string>
     <string name="android_app_info">System Android</string>
     <string name="phone_app_info">Usługi telefoniczne</string>
-    <string name="unknown_app_info">\„Nieznane\” oznacza połączenia, których aplikacji nie można określić</string>
+    <string name="unknown_app_info">Nieznane oznacza połączenia, których aplikacji nie można określić</string>
     <string name="packets_dropped">Pakiety upuszczone</string>
     <string name="capture_prefs">Przechytywanie</string>
     <string name="dump_extensions_how_to">Jak wyświetlić rozszerzenia zrzutu PCAPdroid w Wireshark</string>
