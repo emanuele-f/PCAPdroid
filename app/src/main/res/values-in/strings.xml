@@ -308,11 +308,7 @@
     <string name="app_intro_welcome_msg">PCAPdroid adalah aplikasi ramah privasi yang memungkinkan Anda melacak dan menganalisis koneksi yang dibuat oleh aplikasi di perangkat Anda \n \nSelain itu, ini memungkinkan Anda untuk mengekspor dump PCAP dari lalu lintas, mengekstrak metadata, dan banyak lagi!</string>
     <string name="app_intro_privacy_msg">Aplikasi ini tidak menggunakan pelacakan, analitik, atau anti-fitur telepon rumah \n \nBagaimana Anda bisa yakin? Lihat <a href="%1$s">kebijakan privasi</a> dan <a href="%2$s">kode sumber</a>-nya</string>
     <string name="privacy_first">Utamakan privasi</string>
-    <string name="vpn_setup_msg">PCAPdroid mensimulasikan VPN untuk menangkap lalu lintas jaringan tanpa root.
-\n
-\nUntuk memulai pengambilan, Anda harus menerima permintaan VPN di layar berikutnya
-\n
-\n<b>CATATAN:</b> untuk melanjutkan, nonaktifkan VPN Selalu Aktif yang dikonfigurasi dari pengaturan Android</string>
+    <string name="vpn_setup_msg">PCAPdroid mensimulasikan VPN untuk menangkap lalu lintas jaringan tanpa root. \n \nUntuk memulai pengambilan, Anda harus menerima permintaan VPN di layar berikutnya \n \n<b>CATATAN:</b> untuk melanjutkan, nonaktifkan VPN Selalu Aktif yang dikonfigurasi dari pengaturan Android</string>
     <string name="app_intro_traffic_inspection">Memeriksa permintaan HTTP, respons, dan data mentah menjadi mudah, berkat dekoder bawaan \n \nPunya koneksi terenkripsi? Anda dapat mengaktifkan <a href="%1$s">dekripsi TLS</a> untuk mendapatkan data yang didekripsi</string>
     <string name="app_intro_firewall_msg">Dengan <a href="%1$s">Firewall</a> terintegrasi, Anda dapat dengan mudah memblokir akses Internet ke masing-masing aplikasi, domain dan negara.\n\nGabungkan ini dengan visibilitas lalu lintas bawaan untuk mendapatkan alat utama untuk melindungi privasi Anda</string>
     <string name="app_intro_malware_detection">Tingkatkan keamanan perangkat Anda dengan fitur <a href="%1$s">deteksi malware</a> \n \nDengan menggunakan daftar hitam terbaru, ini dapat mendeteksi, memblokir, dan memperingatkan koneksi berbahaya secara waktu nyata</string>
@@ -376,10 +372,10 @@
     <string name="dns_servers_summary">Mengonfigurasi server DNS yang akan digunakan selama pencatatan</string>
     <string name="pcap_file_load_aborted">Pemuatan penangkapan dibatalkan</string>
     <string name="password">Sandi</string>
-    <string name="many_rules_warning">Anda mencoba mengimpor banyak aturan, yang bisa membuat aplikasi tidak responsif selama berinteraksi. Apakah Anda benar-benar ingin melanjutkan\?</string>
+    <string name="many_rules_warning">Anda mencoba mengimpor banyak aturan, yang bisa membuat aplikasi tidak responsif selama berinteraksi. Apakah Anda benar-benar ingin melanjutkan?</string>
     <string name="mitm_addon">addon mitm</string>
     <string name="decryption_rules">Aturan dekripsi</string>
-    <string name="tls_decryption_no_rules_notice">Dekripsi TLS hanya diterapkan pada koneksi yang sesuai dengan aturan yang dikonfigurasi. Apakah Anda ingin membuat aturan dekripsi sekarang\?</string>
+    <string name="tls_decryption_no_rules_notice">Dekripsi TLS hanya diterapkan pada koneksi yang sesuai dengan aturan yang dikonfigurasi. Apakah Anda ingin membuat aturan dekripsi sekarang?</string>
     <string name="pcap_load_success">Penangkapan dimuat</string>
     <string name="ipv4_dns_server">Server DNS IPv4</string>
     <string name="firewall_whitelist_help">Aturan-aturan ini menentukan koneksi mana yang diizinkan. Aturan daftar blokir memiliki prioritas di atas aturan daftar putih</string>
@@ -397,7 +393,7 @@
     <string name="mitm_addon_error">Kesalahan saat memulai addon mitm. Periksa log untuk detailnya</string>
     <string name="username">Nama pengguna (username)</string>
     <string name="total_bytes">Total bytes</string>
-    <string name="reset_stats_confirm">Apakah Anda benar-benar ingin mengatur ulang statistik ini\?</string>
+    <string name="reset_stats_confirm">Apakah Anda benar-benar ingin mengatur ulang statistik ini?</string>
     <string name="pcap_file_not_exists">File yang ditentukan tidak ada</string>
     <string name="dns_servers">Server DNS</string>
     <string name="license_activation_ok">Aktivasi lisensi selesai</string>
@@ -423,10 +419,10 @@
     <string name="ipv6_dns_server">Server DNS IPv6</string>
     <string name="port_mapping">Pemetaan port</string>
     <string name="redirect_to">Arahkan ke:</string>
-    <string name="mitm_addon_autostart_workaround">Koneksi ke addon mitm gagal. Sebagai solusi, Anda dapat mencoba membuka aplikasi addon mitm dan kembali ke PCAPdroid tanpa menutupnya. Apakah Anda ingin membukanya sekarang\?</string>
-    <string name="items_delete_confirm">Hapus item yang dipilih\?</string>
+    <string name="mitm_addon_autostart_workaround">Koneksi ke addon mitm gagal. Sebagai solusi, Anda dapat mencoba membuka aplikasi addon mitm dan kembali ke PCAPdroid tanpa menutupnya. Apakah Anda ingin membukanya sekarang?</string>
+    <string name="items_delete_confirm">Hapus item yang dipilih?</string>
     <string name="no_data">Tidak ada data</string>
-    <string name="qr_license_confirm">Apakah Anda ingin membuat lisensi untuk perangkat \"%1$s\" menggunakan token pembuka kunci berikut ini\?</string>
+    <string name="qr_license_confirm">Apakah Anda ingin membuat lisensi untuk perangkat \"%1$s\" menggunakan token pembuka kunci berikut ini?</string>
     <string name="qr_info_text">Instal PCAPdroid dari Google Play dan pindai kode QR ini</string>
     <string name="injected">Disuntikkan</string>
     <string name="tls_decryption_with_root_msg">Kemampuan untuk menjalankan dekripsi TLS dengan root adalah fitur eksperimental. Ini adalah daftar bug yang diketahui: \n \n - di PCAPdroid Anda akan melihat lalu lintas yang dihasilkan dari aplikasi mitm-addon sebagai pengganti aplikasi asli \n - ump keylog SSL tidak didukung\n - ketika filter aplikasi ditetapkan, dekripsi hanya akan terjadi untuk aplikasi target, tetapi PCAPdroid masih akan menampilkan lalu lintas aplikasi lain \n - jika penangkapan gagal dimulai, pastikan bahwa Anda benar-benar dapat menjalankan perintah iptables sebagai root (mis. melalui termux) \n - ini mungkin tidak bekerja pada Android 12 dan yang lebih baru \n - jika aplikasi VPN sedang berjalan, Anda harus menargetkan aplikasi tertentu untuk dekripsi atau mengecualikan addon mitm PCAPdroid dari VPN, jika tidak, lalu lintas akan berputar-putar</string>
