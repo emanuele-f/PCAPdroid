@@ -138,8 +138,7 @@
     <string name="reset">Zurücksetzen</string>
     <string name="feature_not_available">Diese Funktion ist derzeit für dein Gerät nicht verfügbar</string>
     <string name="capture_prefs">Aufnehmen</string>
-    <string name="ctrl_consent">Eine App möchte den Datenverkehr Ihres Geräts aufnehmen. 
-\nLehne ab, wenn du dir nicht sicher bist</string>
+    <string name="ctrl_consent">Eine App möchte den Datenverkehr Ihres Geräts aufnehmen. \nLehne ab, wenn du dir nicht sicher bist</string>
     <string name="capture_interface">Aufnahmeschnittstelle</string>
     <string name="malware_whitelist_rules">Regeln für Malware-Positivliste</string>
     <string name="malicious_connection_filter">Bösartig</string>
