@@ -75,8 +75,7 @@
     <string name="permissions">İzinler</string>
     <string name="root_app_info">En yüksek ayrıcalıklarla çalışan sistem arka plan programları</string>
     <string name="packets_dropped">Düşürülen paketler</string>
-    <string name="ctrl_consent">Bir uygulama, aygıtınızın trafiğini yakalamak istiyor.
-\nEmin değilseniz reddedin</string>
+    <string name="ctrl_consent">Bir uygulama, aygıtınızın trafiğini yakalamak istiyor. \nEmin değilseniz reddedin</string>
     <string name="deny">Reddet</string>
     <string name="allow">İzin ver</string>
     <string name="ctrl_consent_title">PCAPdroid denetim isteği</string>
@@ -239,7 +238,7 @@
     <string name="connections_blocked">Engellenen bağlantılar</string>
     <string name="traffic_dump">Trafik dökümü</string>
     <string name="conn_status_active">Etkin</string>
-    <string name="rules_delete_confirm">Seçilen kurallar silinsin mi\?</string>
+    <string name="rules_delete_confirm">Seçilen kurallar silinsin mi?</string>
     <string name="phone_app">Telefon</string>
     <string name="socks5_proxy">SOCKS5</string>
     <string name="phone_app_info">Telefon hizmetleri</string>
@@ -258,7 +257,7 @@
     <string name="decryption_filter">Durum: %1$s</string>
     <string name="download_in_progress">İndirme devam ediyor, lütfen bekleyin</string>
     <string name="import_failed">İçe aktarılamadı</string>
-    <string name="rules_merge_msg">Var olan kurallar korunsun mu\?</string>
+    <string name="rules_merge_msg">Var olan kurallar korunsun mu?</string>
     <string name="action_unblock">Engellemeyi kaldır</string>
     <string name="network_traffic">Trafik</string>
     <string name="download_failed">İndirilemedi</string>
@@ -281,45 +280,27 @@
     <string name="firewall_summary">Uygulamalara internet erişimini engelleyin, belirli etki alanları ve IP adresleri için kurallar yapılandırın. Yalnızca root olmayan yakalama ile çalışır</string>
     <string name="block_quick">QUIC\'i engelle</string>
     <string name="block_private_dns_summary">DNS trafiğini incelemek için özel DNS\'yi algılayın ve muhtemelen engelleyin. Bunu devre dışı bırakmak trafik incelemesini engelleyebilir</string>
-    <string name="mitm_setup_wizard_done">PCAPdroid artık TLS trafiğinin şifresini çözmeye hazır
-\n
-\nŞifre çözmeyi engelleyebilecek güvenlik önlemleri ve bunların nasıl aşılacağı hakkında daha fazla bilgi edinmek için <a href="%1$s">kullanıcı kılavuzuna</a> göz atın</string>
+    <string name="mitm_setup_wizard_done">PCAPdroid artık TLS trafiğinin şifresini çözmeye hazır \n \nŞifre çözmeyi engelleyebilecek güvenlik önlemleri ve bunların nasıl aşılacağı hakkında daha fazla bilgi edinmek için <a href="%1$s">kullanıcı kılavuzuna</a> göz atın</string>
     <string name="welcome_to_pcapdroid">PCAPdroid\'e hoş geldiniz</string>
     <string name="app_intro_next_button">İleri</string>
     <string name="app_intro_skip_button">Atla</string>
     <string name="privacy_first">Önce gizlilik</string>
-    <string name="vpn_setup_msg">PCAPdroid, ağ trafiğini root olmadan yakalamak için bir VPN gibi davranır.
-\n
-\nYakalamayı başlatmak için, bir sonraki ekranda VPN isteğini kabul etmeniz gerekir.
-\n
-\n<b>NOT:</b> Devam etmek için, Android ayarlarından yapılandırılmış her zaman açık VPN\'lerin tümünü devre dışı bırakın</string>
+    <string name="vpn_setup_msg">PCAPdroid, ağ trafiğini root olmadan yakalamak için bir VPN gibi davranır. \n \nYakalamayı başlatmak için, bir sonraki ekranda VPN isteğini kabul etmeniz gerekir. \n \n<b>NOT:</b> Devam etmek için, Android ayarlarından yapılandırılmış her zaman açık VPN\'lerin tümünü devre dışı bırakın</string>
     <string name="app_intro_firewall_msg">Tümleşik <a href="%1$s">güvenlik duvarı</a> ile tek tek uygulamalara, etki alanlarına ve ülkelere internet erişimini kolayca engelleyebilirsiniz \n \nBunu yerleşik trafik görünürlüğü ile birleştirerek gizliliğinizi korumak için en iyi aracı elde edin</string>
     <string name="app_intro_traffic_dump">PCAPdroid, daha fazla inceleme için trafiği standart PCAP biçiminde dökmek için <a href="%1$s">birden fazla seçenek</a> sunar \n \n<a href="%2$s">İzleme seçeneği</a> aracılığıyla paketlere uygulama adları ekleyebilir ve bunları Wireshark\'ta görüntüleyebilirsiniz</string>
     <string name="mitm_setup_wizard_intro">Bu sihirbaz, <a href="%1$s">TLS şifre çözme</a> işlemini gerçekleştirmek için gerekli olan PCAPdroid ortadaki adam eklentisinin ve sertifika yetkilisinin kurulumunda size rehberlik edecektir</string>
     <string name="app_intro_back_button">Geri</string>
     <string name="netd_block_missed">Bu bağlantı netd tarafından başlatıldığı için engellenemedi</string>
-    <string name="ca_cert_export_failed">CA sertifikası dışa aktarılırken bir hata oluştu
-\n
-\nAygıtınız, arka plan hizmetlerinin yürütülmesini sınırlamak için Autostart veya benzeri bir yazılım kullanıyorsa, <a href="%1$s">PCAPdroid\'i beyaz listeye eklediğinizden</a> emin olun</string>
+    <string name="ca_cert_export_failed">CA sertifikası dışa aktarılırken bir hata oluştu \n \nAygıtınız, arka plan hizmetlerinin yürütülmesini sınırlamak için Autostart veya benzeri bir yazılım kullanıyorsa, <a href="%1$s">PCAPdroid\'i beyaz listeye eklediğinizden</a> emin olun</string>
     <string name="no_root_firewall">Rootsuz güvenlik duvarı</string>
     <string name="block_private_dns">Özel DNS\'yi engelle</string>
     <string name="app_intro_done_button">Bitti</string>
-    <string name="app_intro_welcome_msg">PCAPdroid, aygıtınızdaki uygulamalar tarafından yapılan bağlantıları izlemenizi ve incelemenizi sağlayan gizlilik dostu bir uygulamadır
-\n
-\nAyrıca, trafiğin PCAP dökümünü dışa aktarmanıza, üst verileri çıkarmanıza ve çok daha fazlasına olanak tanır!</string>
+    <string name="app_intro_welcome_msg">PCAPdroid, aygıtınızdaki uygulamalar tarafından yapılan bağlantıları izlemenizi ve incelemenizi sağlayan gizlilik dostu bir uygulamadır \n \nAyrıca, trafiğin PCAP dökümünü dışa aktarmanıza, üst verileri çıkarmanıza ve çok daha fazlasına olanak tanır!</string>
     <string name="country_and_asn">Ülke ve ASN</string>
-    <string name="app_intro_geolocation_msg">PCAPdroid, uzak bir sunucunun ülkesini belirlemek için yerel bir veri tabanını sorgulayabilir
-\n
-\nÖnce uygulama ayarlarından coğrafi konum veri tabanını indirmelisiniz</string>
-    <string name="app_intro_privacy_msg">Uygulama herhangi bir izleme, analiz veya belirli bir yere bağlanma karşıt özellikleri kullanmaz
-\n
-\nNasıl emin olabilirsiniz\? <a href="%1$s">Gizlilik politikasına</a> ve <a href="%2$s">kaynak koduna</a> göz atın</string>
-    <string name="app_intro_traffic_inspection">Yerleşik kod çözücüler sayesinde HTTP isteklerini, yanıtlarını ve ham verileri incelemek kolaydır
-\n
-\nŞifreli bir bağlantınız mı var\? Şifresi çözülmüş verileri almak için <a href="%1$s">TLS şifre çözme</a> özelliğini etkinleştirebilirsiniz</string>
-    <string name="app_intro_malware_detection"><a href="%1$s">Kötü amaçlı yazılım algılama</a> özelliği ile aygıtınızın güvenliğini artırın
-\n
-\nGüncel kara listeleri kullanarak, kötü niyetli bağlantıları gerçek zamanlı olarak tespit edebilir, engelleyebilir ve uyarabilir</string>
+    <string name="app_intro_geolocation_msg">PCAPdroid, uzak bir sunucunun ülkesini belirlemek için yerel bir veri tabanını sorgulayabilir \n \nÖnce uygulama ayarlarından coğrafi konum veri tabanını indirmelisiniz</string>
+    <string name="app_intro_privacy_msg">Uygulama herhangi bir izleme, analiz veya belirli bir yere bağlanma karşıt özellikleri kullanmaz \n \nNasıl emin olabilirsiniz? <a href="%1$s">Gizlilik politikasına</a> ve <a href="%2$s">kaynak koduna</a> göz atın</string>
+    <string name="app_intro_traffic_inspection">Yerleşik kod çözücüler sayesinde HTTP isteklerini, yanıtlarını ve ham verileri incelemek kolaydır \n \nŞifreli bir bağlantınız mı var? Şifresi çözülmüş verileri almak için <a href="%1$s">TLS şifre çözme</a> özelliğini etkinleştirebilirsiniz</string>
+    <string name="app_intro_malware_detection"><a href="%1$s">Kötü amaçlı yazılım algılama</a> özelliği ile aygıtınızın güvenliğini artırın \n \nGüncel kara listeleri kullanarak, kötü niyetli bağlantıları gerçek zamanlı olarak tespit edebilir, engelleyebilir ve uyarabilir</string>
     <string name="permission_granted">%1$s izni verildi</string>
     <string name="permission_grant_fail">%1$s izni verilemedi</string>
     <string name="memory_usage">Bellek kullanımı</string>
@@ -331,9 +312,7 @@
     <string name="low_memory_info">Uygulamanın belleği tükeniyor, çökmeler bekleniyor</string>
     <string name="capture_stopped_low_memory">Yakalama durduruldu</string>
     <string name="full_payload_disabled">Tam yük seçeneği devre dışı bırakıldı</string>
-    <string name="vpn_lockdown_notice">PCAPdroid çalışmıyorken (örneğin yeniden başlattıktan sonra) uygulamaların internete erişmesini önlemek için PCAPdroid\'i kilitleme modunda her zaman açık bir VPN olarak ayarlayabilirsiniz.
-\n
-\nŞimdi VPN ayarlarını açmak istiyor musunuz\?</string>
+    <string name="vpn_lockdown_notice">PCAPdroid çalışmıyorken (örneğin yeniden başlattıktan sonra) uygulamaların internete erişmesini önlemek için PCAPdroid\'i kilitleme modunda her zaman açık bir VPN olarak ayarlayabilirsiniz. \n \nŞimdi VPN ayarlarını açmak istiyor musunuz?</string>
     <string name="ip_mode">VPN IP adresleri</string>
     <string name="ipv4_only">Yalnızca IPv4</string>
     <string name="ipv6_only">Yalnızca IPv6</string>
@@ -352,12 +331,8 @@
     <string name="cancel_action">İptal</string>
     <string name="show_data_action">Verileri göster</string>
     <string name="remote_server_warning">Güvenlik nedeniyle, \"%1$s\" uzak sunucusuna trafik gönderilmesine izin verilmiyor</string>
-    <string name="payload_scams_notice">Bu görünüm, parolalarınız ve erişim belirteçleriniz gibi hassas bilgiler içerebilir.
-\n
-\nBu bilgileri asla kimseye vermeyin, bu bir dolandırıcılık girişimi olabilir</string>
-    <string name="remote_collector_notice">PCAPdroid\'i uzak bir sunucuya trafik gönderecek şekilde yapılandırdınız. Sunucu hassas bilgilerinize erişebilecek.
-\n
-\nEğer birisi sizden bunu yapmanızı istediyse, bu muhtemelen bir dolandırıcılık girişimidir</string>
+    <string name="payload_scams_notice">Bu görünüm, parolalarınız ve erişim belirteçleriniz gibi hassas bilgiler içerebilir. \n \nBu bilgileri asla kimseye vermeyin, bu bir dolandırıcılık girişimi olabilir</string>
+    <string name="remote_collector_notice">PCAPdroid\'i uzak bir sunucuya trafik gönderecek şekilde yapılandırdınız. Sunucu hassas bilgilerinize erişebilecek. \n \nEğer birisi sizden bunu yapmanızı istediyse, bu muhtemelen bir dolandırıcılık girişimidir</string>
     <string name="app_unblocked">%1$s uygulamasının engellemesi kaldırıldı</string>
     <string name="build_info">Derleme bilgisi</string>
     <string name="unblock_for_n_minutes">%1$d dakika için engellemeyi kaldır</string>
@@ -388,13 +363,13 @@
     <string name="firewall_whitelist_help">Bu kurallar hangi bağlantılara izin verileceğini belirtir. Engelleme listesi kurallarının beyaz liste kurallarına göre önceliği vardır</string>
     <string name="add_to_fw_whitelist">Güvenlik duvarı beyaz listesine ekle</string>
     <string name="remove_from_fw_whitelist">Güvenlik duvarı beyaz listesinden kaldır</string>
-    <string name="reset_stats_confirm">Bu istatistikleri gerçekten sıfırlamak istiyor musunuz\?</string>
+    <string name="reset_stats_confirm">Bu istatistikleri gerçekten sıfırlamak istiyor musunuz?</string>
     <string name="port_mapping">Bağlantı noktası eşleme</string>
     <string name="original_port">Asıl bağlantı noktası</string>
     <string name="required">gerekli</string>
     <string name="destination_port">Hedef bağlantı noktası</string>
     <string name="port_mapping_exists">Bağlantı noktası eşleme zaten tanımlandı</string>
-    <string name="items_delete_confirm">Seçili ögeler silinsin mi\?</string>
+    <string name="items_delete_confirm">Seçili ögeler silinsin mi?</string>
     <string name="ip_address">IP adresi</string>
     <string name="rule_exists">Kural zaten tanımlandı</string>
     <string name="dns_servers">DNS sunucuları</string>
@@ -402,7 +377,7 @@
     <string name="ipv6_dns_server">IPv6 DNS sunucusu</string>
     <string name="use_system_dns_summary">Mümkünse sistem DNS sunucularını kullanın</string>
     <string name="external_storage_perm_required">Harici depolama izni gerekli</string>
-    <string name="many_rules_warning">Çok sayıda kuralı içe aktarmaya çalışıyorsunuz, bu da bazı etkileşimler sırasında uygulamanın yanıt vermemesine neden olabilir. Gerçekten devam etmek istiyor musunuz\?</string>
+    <string name="many_rules_warning">Çok sayıda kuralı içe aktarmaya çalışıyorsunuz, bu da bazı etkileşimler sırasında uygulamanın yanıt vermemesine neden olabilir. Gerçekten devam etmek istiyor musunuz?</string>
     <string name="pcapng_format">Pcapng biçimi</string>
     <string name="add_action">Ekle</string>
     <string name="dns_servers_summary">Yakalama sırasında kullanılacak DNS sunucularını yapılandırın</string>
@@ -416,7 +391,7 @@
     <string name="socks5_summary">SOCKS5 vekiline yönlendirmeyi yapılandırın</string>
     <string name="socks5_auth">SOCKS5 kimlik doğrulaması</string>
     <string name="username">Kullanıcı adı</string>
-    <string name="mitm_addon_autostart_workaround">Ortadaki adam eklentisine bağlantı başarısız oldu. Geçici bir çözüm olarak, ortadaki adam eklenti uygulamasını açmayı ve ardından kapatmadan PCAPdroid\'e geri dönmeyi deneyebilirsiniz. Şimdi açmak istiyor musunuz\?</string>
+    <string name="mitm_addon_autostart_workaround">Ortadaki adam eklentisine bağlantı başarısız oldu. Geçici bir çözüm olarak, ortadaki adam eklenti uygulamasını açmayı ve ardından kapatmadan PCAPdroid\'e geri dönmeyi deneyebilirsiniz. Şimdi açmak istiyor musunuz?</string>
     <string name="socks5_auth_summary">Kullanıcı adı ve parola ile vekilde kimlik doğrulaması yapın</string>
     <string name="socks5_redirection">SOCKS5 yönlendirmesi</string>
     <string name="password">Parola</string>
@@ -429,7 +404,7 @@
     <string name="requesting_license">Lisans kodu isteniyor, lütfen bekleyin</string>
     <string name="license_activation_ok">Lisans etkinleştirme tamamlandı</string>
     <string name="license_limit_reached">Bu kilit açma belirteci için lisans sınırına ulaştınız. Daha fazla lisans oluşturmak için yeni bir belirteç satın alın</string>
-    <string name="qr_license_confirm">Aşağıdaki kilit açma belirtecini kullanarak \"%1$s\" aygıtı için bir lisans oluşturmak istiyor musunuz\?</string>
+    <string name="qr_license_confirm">Aşağıdaki kilit açma belirtecini kullanarak \"%1$s\" aygıtı için bir lisans oluşturmak istiyor musunuz?</string>
     <string name="invalid_license">Geçersiz lisans</string>
     <string name="decryption_rules">Şifre çözme kuralları</string>
     <string name="injected">Enjekte edildi</string>
@@ -441,7 +416,7 @@
     <string name="status_encrypted">Şifreli</string>
     <string name="host_resolution_failed">%1$s adresi çözümlenemedi</string>
     <string name="pcap_file_load_aborted">Yakalama yükleme işlemi iptal edildi</string>
-    <string name="tls_decryption_no_rules_notice">TLS şifre çözme yalnızca yapılandırılan kurallarla eşleşen bağlantılara uygulanır. Şimdi şifre çözme kuralları oluşturmak istiyor musunuz\?</string>
+    <string name="tls_decryption_no_rules_notice">TLS şifre çözme yalnızca yapılandırılan kurallarla eşleşen bağlantılara uygulanır. Şimdi şifre çözme kuralları oluşturmak istiyor musunuz?</string>
     <string name="pcap_load_success">Yakalama yüklendi</string>
     <string name="unsupported_pcap_datalink">PCAP dosyası desteklenmeyen bir veri bağlantısına sahip</string>
     <string name="pcap_file_not_exists">Belirtilen PCAP dosyası yok</string>
@@ -615,4 +590,5 @@
     <string name="always_on_vpn_stop_notice">PCAPdroid için her zaman açık VPN etkin, bu nedenle yakalamayı Android ayarlarından durdurmanız gerekiyor.\n\nVPN ayarlarını şimdi açmak ister misiniz?</string>
     <string name="auto_update">Otomatik güncelleme</string>
     <string name="geo_db_auto_update_summary">Yeni veri tabanını her ay otomatik olarak indir</string>
+    <string name="unlock_token" translatable="false"></string>
 </resources>
