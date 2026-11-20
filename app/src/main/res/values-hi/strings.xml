@@ -161,7 +161,7 @@
     <string name="status_filter">HTTP स्थिति: %1$s</string>
     <string name="not_hidden_filter">छिपा नहीं</string>
     <string name="copy_action">कॉपी करें…</string>
-    <string name="url_val">"URL: %1$s"</string>
+    <string name="url_val">URL: %1$s</string>
     <string name="show_me">मुझे दिखाएँ</string>
     <string name="hint">संकेत</string>
     <string name="once">एक बार</string>
@@ -187,7 +187,7 @@
     <string name="status_outdated">पुराना</string>
     <string name="status_not_loaded">लोड नहीं हुआ</string>
     <string name="status_uptodate">अद्यतित</string>
-    <string name="blacklist_type">"प्रकार: %1$s"</string>
+    <string name="blacklist_type">प्रकार: %1$s</string>
     <string name="blacklist_type_ip">IP ब्लैकलिस्ट</string>
     <string name="blacklist_type_domain">डोमेन ब्लैकलिस्ट</string>
     <string name="n_rules">%1$s नियम</string>
@@ -394,14 +394,7 @@
     <string name="warning">चेतावनी</string>
     <string name="paid_features_unlocked">सशुल्क सुविधाएँ अनलॉक की गईं। यदि कैप्चर चल रहा है तो उसे पुनः प्रारंभ करें</string>
     <string name="build_info">बिल्ड जानकारी</string>
-    <string name="tls_decryption_with_root_msg">रूट के साथ TLS डिक्रिप्शन चलाने की क्षमता एक प्रयोगात्मक सुविधा है। यह ज्ञात बग की एक सूची है:\n\n
-- PCAPdroid में आप ट्रैफ़िक को मूल ऐप के बजाय mitm-ऐडऑन ऐप से उत्पन्न रूप में देखेंगे\n
-- SSL कीलॉग के डंप का समर्थन नहीं है\n
-- जब कोई ऐप फ़िल्टर सेट होता है, तो डिक्रिप्शन केवल टारगेट ऐप के लिए होगा, लेकिन PCAPdroid फिर भी अन्य ऐप्स का ट्रैफ़िक दिखाएगा\n
-- यदि कैप्चर प्रारंभ होने में विफल रहता है, तो सुनिश्चित करें कि आप वास्तव में iptables कमांड रूट के रूप में चला सकते हैं (जैसे termux के माध्यम से)\n
-- यह Android 12 और उसके बाद के संस्करणों पर काम नहीं कर सकता\n
-- यदि कोई VPN ऐप चल रहा है, तो आपको या तो डिक्रिप्शन के लिए किसी विशिष्ट ऐप को टारगेट करना चाहिए या PCAPdroid mitm ऐडऑन को VPN से बाहर रखना चाहिए, अन्यथा ट्रैफ़िक लूप में चला जाएगा
-</string>
+    <string name="tls_decryption_with_root_msg">रूट के साथ TLS डिक्रिप्शन चलाने की क्षमता एक प्रयोगात्मक सुविधा है। यह ज्ञात बग की एक सूची है:\n\n - PCAPdroid में आप ट्रैफ़िक को मूल ऐप के बजाय mitm-ऐडऑन ऐप से उत्पन्न रूप में देखेंगे\n - SSL कीलॉग के डंप का समर्थन नहीं है\n - जब कोई ऐप फ़िल्टर सेट होता है, तो डिक्रिप्शन केवल टारगेट ऐप के लिए होगा, लेकिन PCAPdroid फिर भी अन्य ऐप्स का ट्रैफ़िक दिखाएगा\n - यदि कैप्चर प्रारंभ होने में विफल रहता है, तो सुनिश्चित करें कि आप वास्तव में iptables कमांड रूट के रूप में चला सकते हैं (जैसे termux के माध्यम से)\n - यह Android 12 और उसके बाद के संस्करणों पर काम नहीं कर सकता\n - यदि कोई VPN ऐप चल रहा है, तो आपको या तो डिक्रिप्शन के लिए किसी विशिष्ट ऐप को टारगेट करना चाहिए या PCAPdroid mitm ऐडऑन को VPN से बाहर रखना चाहिए, अन्यथा ट्रैफ़िक लूप में चला जाएगा</string>
     <string name="unlock_token_summary">एक टोकन जिसका उपयोग ऐप के गैर-Google-Play बिल्ड (जैसे F-Droid/Github) में सशुल्क सुविधाओं को अनलॉक करने के लिए किया जा सकता है</string>
     <string name="unlock_token_error">अनलॉक टोकन का अनुरोध नहीं किया जा सका [%1$d]: %2$s</string>
     <string name="access_paid_features_msg">सशुल्क सुविधाओं तक पहुँचने का तरीका जानने के लिए <a href="%1$s">उपयोगकर्ता गाइड</a> देखें</string>
@@ -485,7 +478,7 @@
     <string name="root_capture_pcapd_start_failure">कैप्चर प्रारंभ विफलता। सुनिश्चित करें कि आप PCAPdroid को रूट पहुँच प्रदान करते हैं</string>
     <string name="pcap_read_error">कैप्चर फ़ाइल पढ़ने में त्रुटि। विवरण के लिए लॉग जाँचें</string>
     <string name="pcap_file_load_aborted">कैप्चर लोडिंग रद्द की गई</string>
-    <string name="host_resolution_failed">"होस्ट %1$s रिज़ॉल्व नहीं किया जा सका</string>
+    <string name="host_resolution_failed">होस्ट %1$s रिज़ॉल्व नहीं किया जा सका</string>
     <string name="pcapdroid_trailer_notice">\"%1$s\" के बजाय वास्तविक ऐप्स दिखाने के लिए, डंप जनरेट करने से पहले \"%2$s\" विकल्प सक्षम करना सुनिश्चित करें</string>
     <string name="decryption_info_no_rule">इस कनेक्शन को डिक्रिप्ट करने के लिए, बाएँ ड्रॉअर से या कनेक्शन सूची में संदर्भ मेनू से एक डिक्रिप्शन नियम बनाएँ</string>
     <string name="tls_decryption_no_rules_notice">TLS डिक्रिप्शन केवल उन कनेक्शनों पर लागू होता है जो कॉन्फ़िगर किए गए नियमों से मेल खाते हैं। क्या आप अभी डिक्रिप्शन नियम बनाना चाहते हैं?</string>
@@ -597,4 +590,24 @@
     <string name="always_on_vpn_stop_notice">PCAPdroid के लिए Always-on VPN सक्षम है, इसलिए आपको कैप्चर को Android सेटिंग्स से बंद करना होगा।\n\nक्या आप अभी VPN सेटिंग्स खोलना चाहते हैं?</string>
     <string name="auto_update">स्वचालित अपडेट</string>
     <string name="geo_db_auto_update_summary">हर महीने नया डेटाबेस स्वचालित रूप से डाउनलोड करें</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="unlock_token" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
 </resources>
