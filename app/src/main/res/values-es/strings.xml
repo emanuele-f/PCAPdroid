@@ -228,9 +228,7 @@
     <string name="export_action">Exportar</string>
     <string name="checking_the_certificate">Verificando el certificado…</string>
     <string name="cert_exported_now_installed">Certificado exportado, ahora instálalo en los ajustes de Android</string>
-    <string name="ca_cert_export_failed">Un error ha ocurrido mientras se exportaba el certificado CA
-\n
-\nAsegúrese de poner a <a href="%1$s">PCAPdroid en la lista blanca</a>, si su dispositivo implementa software que limita los servicios de fondo o de arranque automático</string>
+    <string name="ca_cert_export_failed">Un error ha ocurrido mientras se exportaba el certificado CA \n \nAsegúrese de poner a <a href="%1$s">PCAPdroid en la lista blanca</a>, si su dispositivo implementa software que limita los servicios de fondo o de arranque automático</string>
     <string name="cert_installed_correctly">El certificado CA esta instalado</string>
     <string name="cert_reinstall_required">El certificado CA no esta instalado, corra el asistente de configuración de mitm</string>
     <string name="conn_status_active">Activo</string>
