@@ -40,7 +40,7 @@
     <string name="yes">ہاں</string>
     <string name="no">نہیں</string>
     <string name="vpn_setup_failed">VPN ترتیب نہیں دی جا سکی۔ یقینی بنائیں کہ Always-on VPN غیر فعال ہے</string>
-    <string name="app_not_found">"%1$s" ایپ نہیں مل سکی</string>
+    <string name="app_not_found">%1$s ایپ نہیں مل سکی</string>
     <string name="stats">اعداد و شمار</string>
     <string name="active_connections">فعال کنکشنز</string>
     <string name="dropped_connections">منقطع کنکشنز</string>
@@ -161,7 +161,7 @@
     <string name="status_filter">HTTP حیثیت: %1$s</string>
     <string name="not_hidden_filter">چھپا ہوا نہیں</string>
     <string name="copy_action">کاپی کریں…</string>
-    <string name="url_val">"URL: %1$s"</string>
+    <string name="url_val">URL: %1$s</string>
     <string name="show_me">مجھے دکھائیں</string>
     <string name="hint">اشارہ</string>
     <string name="once">ایک بار</string>
@@ -187,7 +187,7 @@
     <string name="status_outdated">پرانا</string>
     <string name="status_not_loaded">لوڈ نہیں ہوا</string>
     <string name="status_uptodate">تازہ ترین</string>
-    <string name="blacklist_type">"قسم: %1$s"</string>
+    <string name="blacklist_type">قسم: %1$s</string>
     <string name="blacklist_type_ip">IP بلیک لسٹ</string>
     <string name="blacklist_type_domain">ڈومین بلیک لسٹ</string>
     <string name="n_rules">%1$s قواعد</string>
@@ -394,14 +394,7 @@
     <string name="warning">تنبیہ</string>
     <string name="paid_features_unlocked">ادا شدہ خصوصیات ان لاک ہو گئیں۔ اگر کیپچر چل رہا ہے تو اسے دوبارہ شروع کریں</string>
     <string name="build_info">بلڈ معلومات</string>
-    <string name="tls_decryption_with_root_msg">روٹ کے ساتھ TLS ڈکرپشن چلانے کی صلاحیت ایک تجرباتی خصوصیت ہے۔ یہ معروف بگز کی فہرست ہے:\n\n
-- PCAPdroid میں آپ کو اصل ایپ کے بجائے mitm-addon ایپ سے پیدا ہونے والی ٹریفک نظر آئے گی\n
-- SSL کی لاگ کے ڈمپ کی حمایت نہیں ہے\n
-- جب ایپ فلٹر مقرر ہو، تو ڈکرپشن صرف ہدف ایپ کے لیے ہوگی، لیکن PCAPdroid پھر بھی دیگر ایپس کی ٹریفک دکھائے گا\n
-- اگر کیپچر شروع نہیں ہوتا، تو یقینی بنائیں کہ آپ واقعی iptables کمانڈ بطور روٹ چلا سکتے ہیں (مثلاً termux کے ذریعے)\n
-- یہ Android 12 اور بعد میں کام نہیں کر سکتا\n
-- اگر کوئی VPN ایپ چل رہی ہے، تو آپ کو یا تو ڈکرپشن کے لیے کوئی مخصوص ایپ ہدف بنانی چاہیے یا PCAPdroid mitm ایڈآن کو VPN سے خارج کرنا چاہیے، ورنہ ٹریفک ایک لوپ میں چلی جائے گی
-</string>
+    <string name="tls_decryption_with_root_msg">روٹ کے ساتھ TLS ڈکرپشن چلانے کی صلاحیت ایک تجرباتی خصوصیت ہے۔ یہ معروف بگز کی فہرست ہے:\n\n - PCAPdroid میں آپ کو اصل ایپ کے بجائے mitm-addon ایپ سے پیدا ہونے والی ٹریفک نظر آئے گی\n - SSL کی لاگ کے ڈمپ کی حمایت نہیں ہے\n - جب ایپ فلٹر مقرر ہو، تو ڈکرپشن صرف ہدف ایپ کے لیے ہوگی، لیکن PCAPdroid پھر بھی دیگر ایپس کی ٹریفک دکھائے گا\n - اگر کیپچر شروع نہیں ہوتا، تو یقینی بنائیں کہ آپ واقعی iptables کمانڈ بطور روٹ چلا سکتے ہیں (مثلاً termux کے ذریعے)\n - یہ Android 12 اور بعد میں کام نہیں کر سکتا\n - اگر کوئی VPN ایپ چل رہی ہے، تو آپ کو یا تو ڈکرپشن کے لیے کوئی مخصوص ایپ ہدف بنانی چاہیے یا PCAPdroid mitm ایڈآن کو VPN سے خارج کرنا چاہیے، ورنہ ٹریفک ایک لوپ میں چلی جائے گی</string>
     <string name="unlock_token_summary">ایک ٹوکن جسے ایپ کے نان گوگل پلے بلڈز (مثلاً F-Droid/Github) میں ادا شدہ خصوصیات ان لاک کرنے کے لیے استعمال کیا جا سکتا ہے</string>
     <string name="unlock_token_error">ان لاک ٹوکن کی درخواست نہیں کی جا سکی [%1$d]: %2$s</string>
     <string name="access_paid_features_msg">ادا شدہ خصوصیات تک رسائی کا طریقہ جاننے کے لیے <a href="%1$s">صارف رہنما</a> دیکھیں</string>
@@ -485,7 +478,7 @@
     <string name="root_capture_pcapd_start_failure">کیپچر شروع کرنے میں ناکامی۔ یقینی بنائیں کہ آپ PCAPdroid کو روٹ رسائی دیتے ہیں</string>
     <string name="pcap_read_error">کیپچر فائل پڑھنے میں خرابی۔ تفصیلات کے لیے لاگ چیک کریں</string>
     <string name="pcap_file_load_aborted">کیپچر لوڈنگ منسوخ ہو گئی</string>
-    <string name="host_resolution_failed">"میزبان %1$s کو ریزولو نہیں کیا جا سکا</string>
+    <string name="host_resolution_failed">میزبان %1$s کو ریزولو نہیں کیا جا سکا</string>
     <string name="pcapdroid_trailer_notice">\"%1$s\" کے بجائے اصل ایپس دکھانے کے لیے، ڈمپ بنانے سے پہلے \"%2$s\" آپشن ضرور فعال کریں</string>
     <string name="decryption_info_no_rule">اس کنکشن کو ڈکرپٹ کرنے کے لیے، بائیں دراز سے یا کنکشنز فہرست میں سیاق و سباق کے مینو سے ایک ڈکرپشن قاعدہ بنائیں</string>
     <string name="tls_decryption_no_rules_notice">TLS ڈکرپشن صرف ان کنکشنز پر لاگو ہوتی ہے جو ترتیب شدہ قواعد سے مطابقت رکھتے ہیں۔ کیا آپ اب ڈکرپشن قواعد بنانا چاہتے ہیں؟</string>
@@ -597,4 +590,24 @@
     <string name="always_on_vpn_stop_notice">PCAPdroid کے لیے Always-on VPN فعال ہے، اس لیے آپ کو کیپچر اینڈرائیڈ ترتیبات سے روکنا ہوگا۔\n\nکیا آپ ابھی VPN ترتیبات کھولنا چاہتے ہیں؟</string>
     <string name="auto_update">خودکار اپ ڈیٹ</string>
     <string name="geo_db_auto_update_summary">ہر ماہ نیا ڈیٹابیس خودکار طور پر ڈاؤن لوڈ کریں</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="unlock_token" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
 </resources>
