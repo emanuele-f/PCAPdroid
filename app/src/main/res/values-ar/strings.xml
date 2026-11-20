@@ -144,8 +144,7 @@
     <string name="ctrl_consent_denied">pcapdroid: تم رفض طلب التحكم</string>
     <string name="allow">السماح</string>
     <string name="pending_transaction">يرجى إكمال معاملتك لاسترداد هذه الميزة</string>
-    <string name="ctrl_consent">يريد أحد التطبيقات التقاط حركة مرور جهازك.
-\nارفض ذلك إذا لم تكن متأكد</string>
+    <string name="ctrl_consent">يريد أحد التطبيقات التقاط حركة مرور جهازك. \nارفض ذلك إذا لم تكن متأكد</string>
     <string name="ctrl_consent_title">طلب التحكم في PCAPdroid</string>
     <string name="deny">رفض</string>
     <string name="ctrl_consent_allowed">pcapdroid: تم السماح بطلب التحكم</string>
@@ -355,33 +354,21 @@
     <string name="app_intro_privacy_msg">لا يستخدم التطبيق أي ميزات تتبع أو تحليلات أو ميزات مضادة للاتصال بالمنزل
 \n
 \nكيف يمكنك ان تكون متأكدا؟ راجع <a href="%1$s">سياسة الخصوصية</a> و<a href="%2$s">الشيفرة المصدرية</a></string>
-    <string name="app_intro_geolocation_msg">يمكن لـ PCAPdroid الاستعلام عن قاعدة بيانات محلية لتحديد بلد الخادم البعيد
-\n
-\nيجب عليك أولاً تنزيل قاعدة بيانات تحديد الموقع الجغرافي من إعدادات التطبيق</string>
+    <string name="app_intro_geolocation_msg">يمكن لـ PCAPdroid الاستعلام عن قاعدة بيانات محلية لتحديد بلد الخادم البعيد \n \nيجب عليك أولاً تنزيل قاعدة بيانات تحديد الموقع الجغرافي من إعدادات التطبيق</string>
     <string name="app_intro_firewall_msg">باستخدام <a href="%1$s">جدار الحماية</a> المدمج، يمكنك بسهولة حظر الوصول إلى الإنترنت للتطبيقات والمجالات الفردية والبلاد \n \nادمج هذا مع رؤية حركة المرور المضمنة للحصول على الأداة المثالية لحماية خصوصيتك</string>
-    <string name="vpn_setup_msg">يحاكي برنامج pcapdroid شبكة VPN لالتقاط حركة مرور الشبكة دون الحاجة إلى الجذر.
-\n
-\nلبدء الالتقاط، تحتاج إلى قبول طلب VPN في الشاشة التالية.
-\n
-\n<b>ملاحظة:</b> للمتابعة، قم بتعطيل أي VPN قيد التشغيل دائمًا من إعدادات Android</string>
+    <string name="vpn_setup_msg">يحاكي برنامج pcapdroid شبكة VPN لالتقاط حركة مرور الشبكة دون الحاجة إلى الجذر. \n \nلبدء الالتقاط، تحتاج إلى قبول طلب VPN في الشاشة التالية. \n \n<b>ملاحظة:</b> للمتابعة، قم بتعطيل أي VPN قيد التشغيل دائمًا من إعدادات Android</string>
     <string name="app_intro_traffic_inspection">يعد فحص طلبات HTTP والاستجابات والبيانات الأولية أمرًا سهلاً، وذلك بفضل وحدات فك التعمية المدمجة \n \nحصلت على اتصال مُعمّى؟ يمكنك تمكين <a href="%1$s">فك تعمية TLS</a> للحصول على البيانات التي تم فك تعميتها</string>
-    <string name="app_intro_malware_detection">يمكنك تحسين أمان جهازك باستخدام ميزة <a href="%1$s">الكشف عن البرامج الضارة</a>
-\n
-\nوباستخدام قوائم سوداء محدثة، يمكنه اكتشاف الاتصالات الضارة وحظرها وتنبيهها في الوقت الفعلي</string>
+    <string name="app_intro_malware_detection">يمكنك تحسين أمان جهازك باستخدام ميزة <a href="%1$s">الكشف عن البرامج الضارة</a> \n \nوباستخدام قوائم سوداء محدثة، يمكنه اكتشاف الاتصالات الضارة وحظرها وتنبيهها في الوقت الفعلي</string>
     <string name="app_intro_traffic_dump">يوفر PCAPdroid <a href="%1$s">طرق متعددة</a> لتفريغ حركة المرور بتنسيق PCAP القياسي لمزيد من التحليل \n \nعبر <a href="%2$s">خيار امتدادات PCAPdroid</a>، يمكنك إضافة أسماء التطبيقات إلى الحزم وعرضها في Wireshark</string>
     <string name="permission_granted">تم منح الإذن %1$s</string>
     <string name="permission_grant_fail">تعذر منح الإذن %1$s</string>
     <string name="connection_not_found">تعذر العثور على الاتصال المحدد</string>
     <string name="low_memory_info">نفذت ذاكرة التطبيق، توقع حدوث أعطال</string>
     <string name="full_payload_disabled">تم تعطيل خيار الحمولة الكاملة</string>
-    <string name="vpn_lockdown_notice">لمنع التطبيقات من الوصول إلى الإنترنت عندما لا يكون PCAPdroid قيد التشغيل (على سبيل المثال، بعد إعادة التشغيل)، يمكنك تعيين PCAPdroid كشبكة VPN تعمل دائمًا في وضع التأمين.
-\n
-\nهل تريد فتح إعدادات VPN الآن؟</string>
+    <string name="vpn_lockdown_notice">لمنع التطبيقات من الوصول إلى الإنترنت عندما لا يكون PCAPdroid قيد التشغيل (على سبيل المثال، بعد إعادة التشغيل)، يمكنك تعيين PCAPdroid كشبكة VPN تعمل دائمًا في وضع التأمين. \n \nهل تريد فتح إعدادات VPN الآن؟</string>
     <string name="app_blocked">حُظر التطبيق</string>
     <string name="ipv4_only">IPv4 فقط</string>
-    <string name="remote_collector_notice">لقد قمت بتكوين PCAPdroid لإرسال حركة المرور إلى خادم بعيد. سيكون الخادم قادرًا على الوصول إلى معلوماتك الحساسة.
-\n
-\nإذا طلب منك شخص ما القيام بذلك، فمن المحتمل أن تكون هذه محاولة احتيال</string>
+    <string name="remote_collector_notice">لقد قمت بتكوين PCAPdroid لإرسال حركة المرور إلى خادم بعيد. سيكون الخادم قادرًا على الوصول إلى معلوماتك الحساسة. \n \nإذا طلب منك شخص ما القيام بذلك، فمن المحتمل أن تكون هذه محاولة احتيال</string>
     <string name="ipv6_only">IPv6 فقط</string>
     <string name="ip_both">IPv4 و IPv6</string>
     <string name="vpn_exemptions">استثناءات VPN</string>
@@ -393,9 +380,7 @@
     <string name="block_new_apps">حظر التطبيقات المثبتة حديثًا</string>
     <string name="app_unblocked">أُلغي حظر التطبيق %1$s</string>
     <string name="app_blocked_info">حُظر تطبيق %1$s بواسطة جدار الحماية</string>
-    <string name="payload_scams_notice">قد يحتوي هذا العرض على معلومات حساسة، مثل كلمات المرور ورموز الوصول المميزة.
-\n
-\nلا تقم أبدًا بإعطاء هذه المعلومات لأي شخص، فقد تكون محاولة احتيال</string>
+    <string name="payload_scams_notice">قد يحتوي هذا العرض على معلومات حساسة، مثل كلمات المرور ورموز الوصول المميزة. \n \nلا تقم أبدًا بإعطاء هذه المعلومات لأي شخص، فقد تكون محاولة احتيال</string>
     <string name="paid_features_unlocked">تم فتح الميزات المدفوعة. أعد تشغيل الالتقاط في حالة التشغيل</string>
     <string name="build_info">معلومات البناء</string>
     <string name="unlock_token_error">تعذر طلب رمز إلغاء القفل [%1$d]: %2$s</string>
