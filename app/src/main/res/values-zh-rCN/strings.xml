@@ -92,7 +92,7 @@
     <string name="host_val">主机: %1$s</string>
     <string name="protocol_val">协议: %1$s</string>
     <string name="hide">隐藏…</string>
-    <string name="n_selected">选中了 %1$d </string>
+    <string name="n_selected">选中了 %1$d</string>
     <string name="select_all">选择全部</string>
     <string name="app_details">应用详情</string>
     <string name="package_name">包名</string>
@@ -137,7 +137,7 @@
     <string name="status_filter">HTTP 状态: %1$s</string>
     <string name="not_hidden_filter">未隐藏</string>
     <string name="copy_action">复制…</string>
-    <string name="url_val">"URL：%1$s"</string>
+    <string name="url_val">URL：%1$s</string>
     <string name="show_me">让我看看</string>
     <string name="hint">提示</string>
     <string name="once">一次</string>
@@ -157,7 +157,7 @@
     <string name="status_outdated">已过期</string>
     <string name="status_not_loaded">未加载</string>
     <string name="status_uptodate">已是最新</string>
-    <string name="blacklist_type">"类型：%1$s"</string>
+    <string name="blacklist_type">类型：%1$s</string>
     <string name="blacklist_type_ip">IP 黑名单</string>
     <string name="blacklist_type_domain">域名黑名单</string>
     <string name="n_rules">%1$s 条规则</string>
@@ -615,4 +615,23 @@
     <string name="always_on_vpn_stop_notice">已为 PCAPdroid 启用始终开启的 VPN，因此需要在 Android 设置中停止捕获。\n\n要现在打开 VPN 设置吗？</string>
     <string name="auto_update">自动更新</string>
     <string name="geo_db_auto_update_summary">每月自动下载新数据库</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
 </resources>
