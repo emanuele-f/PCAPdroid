@@ -596,4 +596,18 @@
     <string name="edit_list">Editează lista</string>
     <string name="vpn_setup_failed">Nu s-a putut configura VPN-ul. Asigurați-vă că setarea VPN activ permanent e dezactivată</string>
     <string name="connection_details">Detalii conexiuni</string>
+    <string name="content_type"></string>
+    <string name="app_with_exceptions"></string>
+    <string name="content_type_filter"></string>
+    <string name="item_not_found"></string>
+    <string name="http_request_number"></string>
+    <string name="connection_number"></string>
+    <string name="save_as_har"></string>
+    <string name="show_connection"></string>
+    <string name="no_permissions_set_info"></string>
+    <string name="app_allowlist_help"></string>
+    <string name="method_filter"></string>
+    <string name="connections_log_size"></string>
+    <string name="allow_for_app"></string>
+    <string name="app_and_n_more"></string>
 </resources>
