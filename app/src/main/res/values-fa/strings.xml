@@ -595,4 +595,17 @@
     <string name="source">آدرس IP مبدا</string>
     <string name="proxy_host">میزبان پروکسی</string>
     <string name="vpn_setup_failed">نمی‌توان VPN را راه‌اندازی کرد، مطمئن شوید Always-on VPN غیرفعال است</string>
+    <string name="content_type"></string>
+    <string name="app_with_exceptions"></string>
+    <string name="content_type_filter"></string>
+    <string name="item_not_found"></string>
+    <string name="http_request_number"></string>
+    <string name="connection_number"></string>
+    <string name="save_as_har"></string>
+    <string name="show_connection"></string>
+    <string name="app_allowlist_help"></string>
+    <string name="method_filter"></string>
+    <string name="connections_log_size"></string>
+    <string name="allow_for_app"></string>
+    <string name="app_and_n_more"></string>
 </resources>
