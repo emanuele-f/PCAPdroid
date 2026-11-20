@@ -161,7 +161,7 @@
     <string name="status_filter">HTTP স্ট্যাটাস: %1$s</string>
     <string name="not_hidden_filter">লুকানো নয়</string>
     <string name="copy_action">অনুলিপি করুন…</string>
-    <string name="url_val">"URL: %1$s"</string>
+    <string name="url_val">URL: %1$s</string>
     <string name="show_me">আমাকে দেখান</string>
     <string name="hint">ইঙ্গিত</string>
     <string name="once">একবার</string>
@@ -187,7 +187,7 @@
     <string name="status_outdated">পুরোনো</string>
     <string name="status_not_loaded">লোড হয়নি</string>
     <string name="status_uptodate">হালনাগাদ</string>
-    <string name="blacklist_type">"ধরন: %1$s"</string>
+    <string name="blacklist_type">ধরন: %1$s</string>
     <string name="blacklist_type_ip">IP ব্ল্যাকলিস্ট</string>
     <string name="blacklist_type_domain">ডোমেইন ব্ল্যাকলিস্ট</string>
     <string name="n_rules">%1$sটি নিয়ম</string>
@@ -394,14 +394,7 @@
     <string name="warning">সতর্কতা</string>
     <string name="paid_features_unlocked">পেইড বৈশিষ্ট্য আনলক করা হয়েছে। চলমান থাকলে ক্যাপচার পুনরায় চালু করুন</string>
     <string name="build_info">বিল্ড তথ্য</string>
-    <string name="tls_decryption_with_root_msg">রুট দিয়ে TLS ডিক্রিপশন চালানোর ক্ষমতা একটি পরীক্ষামূলক বৈশিষ্ট্য। এটি পরিচিত বাগের একটি তালিকা:\n\n
-- PCAPdroid-এ আপনি মূল অ্যাপের পরিবর্তে mitm-addon অ্যাপ থেকে তৈরি হওয়া ট্রাফিক দেখতে পাবেন\n
-- SSL keylog-এর ডাম্প সমর্থিত নয়\n
-- একটি অ্যাপ ফিল্টার সেট করা থাকলে, ডিক্রিপশন শুধুমাত্র টার্গেট অ্যাপের জন্য ঘটবে, তবে PCAPdroid এখনও অন্যান্য অ্যাপের ট্রাফিক দেখাবে\n
-- ক্যাপচার শুরু হতে ব্যর্থ হলে, নিশ্চিত করুন যে আপনি প্রকৃতপক্ষে রুট হিসেবে iptables কমান্ড চালাতে পারেন (যেমন termux-এর মাধ্যমে)\n
-- এটি অ্যান্ড্রয়েড 12 ও তার পরবর্তী সংস্করণে কাজ নাও করতে পারে\n
-- একটি VPN অ্যাপ চলমান থাকলে, আপনাকে হয় ডিক্রিপশনের জন্য একটি নির্দিষ্ট অ্যাপ টার্গেট করা উচিত অথবা VPN থেকে PCAPdroid mitm অ্যাডঅন বাদ দেওয়া উচিত, অন্যথায় ট্রাফিক লুপে চলে যাবে
-</string>
+    <string name="tls_decryption_with_root_msg">রুট দিয়ে TLS ডিক্রিপশন চালানোর ক্ষমতা একটি পরীক্ষামূলক বৈশিষ্ট্য। এটি পরিচিত বাগের একটি তালিকা:\n\n - PCAPdroid-এ আপনি মূল অ্যাপের পরিবর্তে mitm-addon অ্যাপ থেকে তৈরি হওয়া ট্রাফিক দেখতে পাবেন\n - SSL keylog-এর ডাম্প সমর্থিত নয়\n - একটি অ্যাপ ফিল্টার সেট করা থাকলে, ডিক্রিপশন শুধুমাত্র টার্গেট অ্যাপের জন্য ঘটবে, তবে PCAPdroid এখনও অন্যান্য অ্যাপের ট্রাফিক দেখাবে\n - ক্যাপচার শুরু হতে ব্যর্থ হলে, নিশ্চিত করুন যে আপনি প্রকৃতপক্ষে রুট হিসেবে iptables কমান্ড চালাতে পারেন (যেমন termux-এর মাধ্যমে)\n - এটি অ্যান্ড্রয়েড 12 ও তার পরবর্তী সংস্করণে কাজ নাও করতে পারে\n - একটি VPN অ্যাপ চলমান থাকলে, আপনাকে হয় ডিক্রিপশনের জন্য একটি নির্দিষ্ট অ্যাপ টার্গেট করা উচিত অথবা VPN থেকে PCAPdroid mitm অ্যাডঅন বাদ দেওয়া উচিত, অন্যথায় ট্রাফিক লুপে চলে যাবে</string>
     <string name="unlock_token_summary">একটি টোকেন যা অ্যাপের নন-Google-Play বিল্ডে (যেমন F-Droid/Github) পেইড বৈশিষ্ট্য আনলক করতে ব্যবহার করা যেতে পারে</string>
     <string name="unlock_token_error">আনলক টোকেন অনুরোধ করা যায়নি [%1$d]: %2$s</string>
     <string name="access_paid_features_msg">পেইড বৈশিষ্ট্য কীভাবে অ্যাক্সেস করবেন তা জানতে <a href="%1$s">ব্যবহার নির্দেশিকা</a> দেখুন</string>
@@ -597,4 +590,24 @@
     <string name="always_on_vpn_stop_notice">PCAPdroid-এর জন্য সর্বদা-সক্রিয় VPN চালু আছে, তাই আপনাকে অ্যান্ড্রয়েড সেটিংস থেকে ক্যাপচার বন্ধ করতে হবে।\n\nআপনি কি এখন VPN সেটিংস খুলতে চান?</string>
     <string name="auto_update">স্বয়ংক্রিয় আপডেট</string>
     <string name="geo_db_auto_update_summary">প্রতি মাসে স্বয়ংক্রিয়ভাবে নতুন ডাটাবেস ডাউনলোড করুন</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="unlock_token" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
 </resources>
