@@ -129,7 +129,7 @@
     <string name="status_filter">HTTP статус: %1$s</string>
     <string name="not_hidden_filter">Не скрыты</string>
     <string name="copy_action">Копировать…</string>
-    <string name="url_val">"URL: %1$s"</string>
+    <string name="url_val">URL: %1$s</string>
     <string name="show_me">Покажите мне</string>
     <string name="hint">Подсказка</string>
     <string name="once">Единожды</string>
@@ -149,7 +149,7 @@
     <string name="status_outdated">Устарел</string>
     <string name="status_not_loaded">Не загружен</string>
     <string name="status_uptodate">Актуален</string>
-    <string name="blacklist_type">"Тип: %1$s"</string>
+    <string name="blacklist_type">Тип: %1$s</string>
     <string name="blacklist_type_ip">Черный список IP</string>
     <string name="blacklist_type_domain">Черный список доменов</string>
     <string name="n_rules">%1$s правил</string>
@@ -606,4 +606,24 @@
     <string name="always_on_vpn_stop_notice">Для PCAPdroid включён Постоянный VPN, поэтому остановить захват нужно из настроек Android.\n\nОткрыть настройки VPN сейчас?</string>
     <string name="auto_update">Автоматическое обновление</string>
     <string name="geo_db_auto_update_summary">Автоматически загружать новую базу данных каждый месяц</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="unlock_token" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
 </resources>
