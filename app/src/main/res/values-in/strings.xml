@@ -324,14 +324,10 @@
     <string name="unblock_permanently">Buka blokir secara permanen</string>
     <string name="block_new_apps">Blokir aplikasi yang baru diinstal</string>
     <string name="cancel_action">Membatalkan</string>
-    <string name="payload_scams_notice">Tampilan ini mungkin berisi informasi sensitif, seperti kata sandi dan token akses Anda.
-\n
-\nJangan pernah memberikan informasi ini kepada siapa pun, ini mungkin upaya penipuan</string>
+    <string name="payload_scams_notice">Tampilan ini mungkin berisi informasi sensitif, seperti kata sandi dan token akses Anda. \n \nJangan pernah memberikan informasi ini kepada siapa pun, ini mungkin upaya penipuan</string>
     <string name="show_data_action">Lihat data</string>
     <string name="unblock_for_n_minutes">Buka blokir untuk %1$dmenit</string>
-    <string name="remote_collector_notice">Anda telah mengonfigurasi PCAPdroid untuk mengirim lalu lintas ke server jauh. Server akan dapat mengakses informasi sensitif Anda.
-\n
-\nJika seseorang meminta Anda untuk melakukan ini, itu mungkin upaya penipuan</string>
+    <string name="remote_collector_notice">Anda telah mengonfigurasi PCAPdroid untuk mengirim lalu lintas ke server jauh. Server akan dapat mengakses informasi sensitif Anda. \n \nJika seseorang meminta Anda untuk melakukan ini, itu mungkin upaya penipuan</string>
     <string name="memory_usage">Memori digunakan</string>
     <string name="ip_mode">Alamat IP VPN</string>
     <string name="mitm_skip_notice">Sertifikat mitm tampaknya tidak diinstal. Jika Anda melanjutkan, dekripsi mungkin gagal</string>
@@ -363,9 +359,7 @@
     <string name="firewall_filter">Firewall : %1$s</string>
     <string name="connection_not_found">Tidak dapat menemukan koneksi yang diberikan</string>
     <string name="capture_stopped_low_memory">Penangkapan telah berhenti</string>
-    <string name="vpn_lockdown_notice">Untuk mencegah aplikasi mengakses Internet saat PCAPdroid tidak berjalan (misalnya setelah reboot), Anda dapat mengatur PCAPdroid sebagai VPN yang selalu aktif dalam mode penguncian.
-\n
-\nApakah Anda ingin membuka pengaturan VPN sekarang\?</string>
+    <string name="vpn_lockdown_notice">Untuk mencegah aplikasi mengakses Internet saat PCAPdroid tidak berjalan (misalnya setelah reboot), Anda dapat mengatur PCAPdroid sebagai VPN yang selalu aktif dalam mode penguncian. \n \nApakah Anda ingin membuka pengaturan VPN sekarang?</string>
     <string name="vpn_exemptions_summary">Mengecualikan beberapa aplikasi dari koneksi VPN. Lalu lintas mereka tidak akan dipantau</string>
     <string name="unblock_for_n_hours">Buka blokir untuk %1$djam</string>
     <string name="remote_server_warning">Untuk alasan keamanan, pengiriman lalu lintas ke server jarak jauh \"%1$s\" tidak diperbolehkan</string>
