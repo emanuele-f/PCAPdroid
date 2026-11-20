@@ -102,8 +102,7 @@
     <string name="packets_dropped">Pacotes desconsiderados</string>
     <string name="capture_prefs">Capturar</string>
     <string name="pending_transaction">Por favor, finalize a transação para liberar esta funcionalidade</string>
-    <string name="ctrl_consent">Um app quer capturar o tráfego no seu dispositivo.
-\nSe não tiver certeza, melhor recusar</string>
+    <string name="ctrl_consent">Um app quer capturar o tráfego no seu dispositivo. \nSe não tiver certeza, melhor recusar</string>
     <string name="deny">Recusar</string>
     <string name="allow">Permitir</string>
     <string name="ctrl_consent_title">Solicitação de controle por PCAPdroid</string>
