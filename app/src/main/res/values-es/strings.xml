@@ -341,11 +341,7 @@
     <string name="app_intro_done_button">Listo</string>
     <string name="country_and_asn">País y ASN</string>
     <string name="app_intro_geolocation_msg">PCAPdroid puede consultar una base de datos local para determinar el país de un servidor remoto \n \nPrimero deberás descargar la base de datos de geolocalización desde los ajustes de la aplicación</string>
-    <string name="vpn_setup_msg">PCAPdroid simula una VPN para capturar el tráfico de la red sin root.
-\n
-\nPara iniciar la captura, debes aceptar la solicitud de la VPN en la pantalla siguiente.
-\n
-\n<b>NOTA:</b>para continuar, deshabilita cualquier VPN siempre activa configurada desde los ajustes de Android</string>
+    <string name="vpn_setup_msg">PCAPdroid simula una VPN para capturar el tráfico de la red sin root. \n \nPara iniciar la captura, debes aceptar la solicitud de la VPN en la pantalla siguiente. \n \n<b>NOTA:</b>para continuar, deshabilita cualquier VPN siempre activa configurada desde los ajustes de Android</string>
     <string name="permission_grant_fail">El permiso %1$s no pudo ser concedido</string>
     <string name="notifications_notice">La aplicación usa notificaciones para enviar alertas en caso de eventos anómalos. Concédele el permiso para enviarte notificaciones en la siguiente pantalla</string>
     <string name="vpn_exemptions">Excepciones VPN</string>
@@ -382,7 +378,7 @@
     <string name="mitm_addon_error">Error al iniciar el complemento mitm. Comprueba el registro para más detalles</string>
     <string name="whitelist_mode">Modo permisivo (lista blanca)</string>
     <string name="firewall_whitelist_help">Estas reglas especifican qué conexiones permitir. Las reglas de la lista de bloqueo tienen prioridad sobre las de la lista blanca</string>
-    <string name="reset_stats_confirm">¿De verdad quieres restablecer estas estadísticas\?</string>
+    <string name="reset_stats_confirm">¿De verdad quieres restablecer estas estadísticas?</string>
     <string name="add_to_fw_whitelist">Añadir a lista blanca del cortafuegos</string>
     <string name="remove_from_fw_whitelist">Quitar de la lista blanca del cortafuegos</string>
     <string name="port_mapping">Asignación de puertos</string>
@@ -394,7 +390,7 @@
     <string name="destination_host">Host de destino</string>
     <string name="destination_port">Puerto de destino</string>
     <string name="port_mapping_exists">Mapeo de puertos ya definido</string>
-    <string name="items_delete_confirm">¿Borrar los elementos seleccionados\?</string>
+    <string name="items_delete_confirm">¿Borrar los elementos seleccionados?</string>
     <string name="ip_address">Dirección IP</string>
     <string name="rule_exists">Norma ya definida</string>
     <string name="dns_servers">Servidores DNS</string>
@@ -404,7 +400,7 @@
     <string name="use_system_dns">Utilizar la DNS del sistema</string>
     <string name="use_system_dns_summary">Si es posible, utilice los servidores DNS del sistema</string>
     <string name="external_storage_perm_required">El permiso al almacenamiento externo es necesario</string>
-    <string name="many_rules_warning">Estás intentando importar muchas reglas, lo que podría hacer que la aplicación no respondiera durante algunas interacciones. ¿De verdad quieres continuar\?</string>
+    <string name="many_rules_warning">Estás intentando importar muchas reglas, lo que podría hacer que la aplicación no respondiera durante algunas interacciones. ¿De verdad quieres continuar?</string>
     <string name="pcapng_format">Formato Pcapng</string>
     <string name="pcapng_format_summary">Volcar paquetes en formato Ocapng, que es más flexible y permite incrustar secretos de descifrado TLS</string>
     <string name="no_data">Sin datos</string>
@@ -419,8 +415,8 @@
     <string name="socks5_auth_summary">Autenticarse en el proxy a través de nombre de usuario y contraseña</string>
     <string name="username">Nombre de usuario</string>
     <string name="password">Contraseña</string>
-    <string name="mitm_addon_autostart_workaround">Falló la conexión con el complemento mitm. Como solución alternativa, puede intentar abrir la aplicación del complemento mitm y luego volver a PCAPdroid sin cerrarla. ¿Quieres abrirlo ahora\?</string>
-    <string name="qr_license_confirm">¿Deseas generar una licencia para el dispositivo \"%1$s\" utilizando el siguiente token de desbloqueo\?</string>
+    <string name="mitm_addon_autostart_workaround">Falló la conexión con el complemento mitm. Como solución alternativa, puede intentar abrir la aplicación del complemento mitm y luego volver a PCAPdroid sin cerrarla. ¿Quieres abrirlo ahora?</string>
+    <string name="qr_license_confirm">¿Deseas generar una licencia para el dispositivo \"%1$s\" utilizando el siguiente token de desbloqueo?</string>
     <string name="invalid_license">Licencia no válida</string>
     <string name="connection_error">Error en la conexión: %1$s</string>
     <string name="activate_via_qr_code">Activar mediante un código QR</string>
@@ -454,7 +450,7 @@
     <string name="host_resolution_failed">No se pudo resolver host %1$s</string>
     <string name="pcapdroid_trailer_notice">Para mostrar las aplicaciones reales en lugar de \"%1$s\", asegúrate de habilitar la opción \"%2$s\" antes de generar el volcado</string>
     <string name="decryption_info_no_rule">Para descifrar esta conexión, crea una regla de descifrado desde el panel lateral izquierdo o desde el menú contextual en la lista de Conexiones</string>
-    <string name="tls_decryption_no_rules_notice">El descifrado TLS sólo se aplica a las conexiones que coinciden con las reglas configuradas. ¿Deseas crear las reglas de descifrado ahora\?</string>
+    <string name="tls_decryption_no_rules_notice">El descifrado TLS sólo se aplica a las conexiones que coinciden con las reglas configuradas. ¿Deseas crear las reglas de descifrado ahora?</string>
     <string name="active_vpn_detected">Se ha detectado una VPN activa</string>
     <string name="pcap_load_in_progress">Carga de la captura en proceso, por favor espera</string>
     <string name="root_capture_pcapd_start_failure">Fallo al realizar la captura. Asegúrate de conceder acceso root a PCAPdroid</string>
