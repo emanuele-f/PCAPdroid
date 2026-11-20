@@ -222,7 +222,7 @@
     <string name="size_x">Ukuran: %1$s</string>
     <string name="geo_db_delete">Hapus basis data. Geolokasi akan dinonaktifkan</string>
     <string name="no_rules_to_export">Tidak ada aturan untuk mengekspor</string>
-    <string name="rules_merge_msg">Mempertahankan aturan yang ada\?</string>
+    <string name="rules_merge_msg">Mempertahankan aturan yang ada?</string>
     <string name="keep_action">Simpan</string>
     <string name="discard_action">Buang</string>
     <string name="blocklist">Daftar Blokir</string>
@@ -246,7 +246,7 @@
     <string name="import_failed">Impor gagal</string>
     <string name="invalid_backup">Format cadangan tidak valid</string>
     <string name="rules_import_success">Aturan yang diimpor %1$d</string>
-    <string name="rules_delete_confirm">Hapus aturan yang dipilih\?</string>
+    <string name="rules_delete_confirm">Hapus aturan yang dipilih?</string>
     <string name="last_firewall_block">Blok terakhir</string>
     <string name="firewall_is_disabled">Firewall dinonaktifkan</string>
     <string name="firewall_is_enabled">Firewall diaktifkan</string>
