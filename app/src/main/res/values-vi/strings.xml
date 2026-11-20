@@ -394,14 +394,7 @@
     <string name="warning">Cảnh báo</string>
     <string name="paid_features_unlocked">Đã mở khóa các tính năng trả phí. Hãy khởi động lại việc bắt gói tin nếu đang chạy</string>
     <string name="build_info">Thông tin bản dựng</string>
-    <string name="tls_decryption_with_root_msg">Khả năng chạy giải mã TLS với quyền root là một tính năng thử nghiệm. Đây là danh sách các lỗi đã biết:\n\n
-    - trong PCAPdroid bạn sẽ thấy lưu lượng như thể được tạo ra từ ứng dụng addon mitm thay vì ứng dụng gốc\n
-    - không hỗ trợ kết xuất SSL keylog\n
-    - khi đặt bộ lọc ứng dụng, việc giải mã chỉ diễn ra với ứng dụng mục tiêu, nhưng PCAPdroid vẫn sẽ hiển thị lưu lượng của các ứng dụng khác\n
-    - nếu việc bắt gói tin không khởi động được, hãy đảm bảo rằng bạn thực sự có thể chạy lệnh iptables với quyền root (ví dụ qua termux)\n
-    - điều này có thể không hoạt động trên Android 12 trở lên\n
-    - nếu một ứng dụng VPN đang chạy, bạn nên nhắm mục tiêu một ứng dụng cụ thể để giải mã hoặc loại trừ addon mitm của PCAPdroid khỏi VPN, nếu không lưu lượng sẽ đi vào vòng lặp
-    </string>
+    <string name="tls_decryption_with_root_msg">Khả năng chạy giải mã TLS với quyền root là một tính năng thử nghiệm. Đây là danh sách các lỗi đã biết:\n\n - trong PCAPdroid bạn sẽ thấy lưu lượng như thể được tạo ra từ ứng dụng addon mitm thay vì ứng dụng gốc\n - không hỗ trợ kết xuất SSL keylog\n - khi đặt bộ lọc ứng dụng, việc giải mã chỉ diễn ra với ứng dụng mục tiêu, nhưng PCAPdroid vẫn sẽ hiển thị lưu lượng của các ứng dụng khác\n - nếu việc bắt gói tin không khởi động được, hãy đảm bảo rằng bạn thực sự có thể chạy lệnh iptables với quyền root (ví dụ qua termux)\n - điều này có thể không hoạt động trên Android 12 trở lên\n - nếu một ứng dụng VPN đang chạy, bạn nên nhắm mục tiêu một ứng dụng cụ thể để giải mã hoặc loại trừ addon mitm của PCAPdroid khỏi VPN, nếu không lưu lượng sẽ đi vào vòng lặp</string>
     <string name="unlock_token_summary">Một token có thể được dùng để mở khóa các tính năng trả phí trong các bản dựng không phải Google Play của ứng dụng (ví dụ F-Droid/Github)</string>
     <string name="unlock_token_error">Không thể yêu cầu token mở khóa [%1$d]: %2$s</string>
     <string name="access_paid_features_msg">Hãy xem <a href="%1$s">hướng dẫn sử dụng</a> để tìm hiểu cách truy cập các tính năng trả phí</string>
@@ -597,4 +590,24 @@
     <string name="always_on_vpn_stop_notice">VPN luôn bật đang được kích hoạt cho PCAPdroid, vì vậy bạn cần dừng việc bắt gói tin trong cài đặt Android.\n\nBạn có muốn mở cài đặt VPN ngay bây giờ không?</string>
     <string name="auto_update">Tự động cập nhật</string>
     <string name="geo_db_auto_update_summary">Tự động tải xuống cơ sở dữ liệu mới mỗi tháng</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="unlock_token" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
 </resources>
