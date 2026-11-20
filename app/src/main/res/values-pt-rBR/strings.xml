@@ -312,9 +312,7 @@
     <string name="app_intro_next_button">Próximo</string>
     <string name="app_intro_back_button">Voltar</string>
     <string name="app_intro_done_button">Concluído</string>
-    <string name="vpn_setup_msg">PCAPdroid simula uma VPN a fim de capturar o tráfego da rede sem privilégios root.
-\n
-\nPara iniciar a captura, você precisa aceitar o pedido da VPN na próxima tela</string>
+    <string name="vpn_setup_msg">PCAPdroid simula uma VPN a fim de capturar o tráfego da rede sem privilégios root. \n \nPara iniciar a captura, você precisa aceitar o pedido da VPN na próxima tela</string>
     <string name="app_intro_traffic_inspection">A inspeção de solicitações HTTP, respostas e dados brutos (raw) é muito fácil, graças aos decodificadores integrados \n \nTem uma conexão criptografada? Você pode ativar a <a href="%1$s">decriptação do TLS</a> para ver os dados descriptografados</string>
     <string name="app_intro_firewall_msg">Com o <a href="%1$s">Firewall</a> integrado, você pode bloquear facilmente o acesso à internet para aplicativos, domínios e países individuais.\n\nCombine isso com a visibilidade de tráfego integrada para obter a ferramenta definitiva para proteger sua privacidade.</string>
     <string name="app_intro_privacy_msg">O app não implementa nenhuma funcionalidade de rastreamento, análise ou conexão com serviços externos \n \nComo posso ter certeza? Confira a <a href="%1$s">política de privacidade</a> e o <a href="%2$s">código-fonte</a></string>
@@ -592,4 +590,24 @@
     <string name="always_on_vpn_stop_notice">A VPN sempre ativa está ativada para o PCAPdroid, então você precisa parar a captura nas configurações do Android.\n\nDeseja abrir as configurações de VPN agora?</string>
     <string name="auto_update">Atualização automática</string>
     <string name="geo_db_auto_update_summary">Baixar automaticamente a nova base de dados todo mês</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="unlock_token" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
 </resources>
