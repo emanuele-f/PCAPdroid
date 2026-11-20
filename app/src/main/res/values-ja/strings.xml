@@ -394,14 +394,7 @@
     <string name="warning">警告</string>
     <string name="paid_features_unlocked">有料機能のロックが解除されました。実行中の場合はキャプチャを再起動してください</string>
     <string name="build_info">ビルド情報</string>
-    <string name="tls_decryption_with_root_msg">ルート権限で TLS 復号を実行する機能は実験的な機能です。既知のバグの一覧です:\n\n
-- PCAPdroid では、元のアプリの代わりに mitm アドオン アプリから生成されたトラフィックが表示されます\n
-- SSL keylog のダンプはサポートされていません\n
-- アプリ フィルターが設定されている場合、復号は対象アプリに対してのみ行われますが、PCAPdroid はほかのアプリのトラフィックも表示します\n
-- キャプチャの開始に失敗する場合は、iptables コマンドをルートとして実際に実行できることを確認してください (例: termux 経由)\n
-- Android 12 以降では動作しない場合があります\n
-- VPN アプリが実行されている場合は、復号対象として特定のアプリを指定するか、PCAPdroid mitm アドオンを VPN から除外してください。そうしないとトラフィックがループします
-</string>
+    <string name="tls_decryption_with_root_msg">ルート権限で TLS 復号を実行する機能は実験的な機能です。既知のバグの一覧です:\n\n - PCAPdroid では、元のアプリの代わりに mitm アドオン アプリから生成されたトラフィックが表示されます\n - SSL keylog のダンプはサポートされていません\n - アプリ フィルターが設定されている場合、復号は対象アプリに対してのみ行われますが、PCAPdroid はほかのアプリのトラフィックも表示します\n - キャプチャの開始に失敗する場合は、iptables コマンドをルートとして実際に実行できることを確認してください (例: termux 経由)\n - Android 12 以降では動作しない場合があります\n - VPN アプリが実行されている場合は、復号対象として特定のアプリを指定するか、PCAPdroid mitm アドオンを VPN から除外してください。そうしないとトラフィックがループします</string>
     <string name="unlock_token_summary">アプリの非 Google Play ビルド (例: F-Droid/Github) で有料機能のロックを解除するために使用できるトークン</string>
     <string name="unlock_token_error">ロック解除トークンをリクエストできませんでした [%1$d]: %2$s</string>
     <string name="access_paid_features_msg">有料機能へのアクセス方法については<a href="%1$s">ユーザー ガイド</a>を確認してください</string>
@@ -597,4 +590,24 @@
     <string name="always_on_vpn_stop_notice">PCAPdroid で常時接続 VPN が有効になっているため、キャプチャは Android の設定から終了する必要があります。\n\n今すぐ VPN 設定を開きますか?</string>
     <string name="auto_update">自動更新</string>
     <string name="geo_db_auto_update_summary">毎月新しいデータベースを自動的にダウンロードします</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="unlock_token" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
 </resources>
