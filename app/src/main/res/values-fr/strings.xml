@@ -7,7 +7,7 @@
     <string name="dns_server">Serveur DNS</string>
     <string name="notification_msg">%1$s capturés, %2$s connexions</string>
     <string name="title_activity_settings">Paramètres</string>
-    <string name="collector_info">Collecteur UDP : %1$s:%2$d</string>
+    <string name="collector_info">Collecteur UDP : %1$s:%2$d</string>
     <string name="rcvd_and_sent">%1$s reçus – %2$s envoyés</string>
     <string name="query">Requête</string>
     <string name="host">Hôte</string>
@@ -38,7 +38,7 @@
     <string name="apps">Applis</string>
     <string name="cannot_write_file">Impossible d\'écrire le fichier</string>
     <string name="share">Partager</string>
-    <string name="pcap_file_action">Trafic enregistré dans le fichier « %1$s » (%2$s)</string>
+    <string name="pcap_file_action">Trafic enregistré dans le fichier « %1$s » (%2$s)</string>
     <string name="delete_error">Impossible de supprimer le fichier</string>
     <string name="capture_running">Capture en cours</string>
     <string name="first_seen">Début</string>
@@ -52,13 +52,13 @@
     <string name="app_language">Langue</string>
     <string name="system_default">Paramètre par défaut du système</string>
     <string name="no_activity_file_selection">Aucune application trouvée pour gérer la sélection des fichiers</string>
-    <string name="file_saved_with_name">Fichier enregistré sous le nom de « %1$s »</string>
+    <string name="file_saved_with_name">Fichier enregistré sous le nom de « %1$s »</string>
     <string name="donate">Faire un don</string>
     <string name="search">Recherche…</string>
     <string name="app_val">Appli : %1$s</string>
-    <string name="ip_address_val">Adresse IP : %1$s</string>
-    <string name="host_val">Hôte : %1$s</string>
-    <string name="protocol_val">Protocole : %1$s</string>
+    <string name="ip_address_val">Adresse IP : %1$s</string>
+    <string name="host_val">Hôte : %1$s</string>
+    <string name="protocol_val">Protocole : %1$s</string>
     <string name="hide">Masquer…</string>
     <string name="n_selected">%1$d sélectionnés</string>
     <string name="select_all">Tout sélectionner</string>
