@@ -1,3 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="status_updating">در حال بروزسانی…</string>
+    <string name="forever">برای همیشه</string>
+    <string name="blacklist_type">نوع: %1$s</string>
+    <string name="malware_detection_learn_more">درباره ویژگی تشخیص بدافزار بیشتر بدانید</string>
+    <string name="hint">نکته</string>
+    <string name="last_blacklists_update">اخرین بروزرسانی</string>
+    <string name="blacklists">لیست سیاه</string>
+    <string name="updated_blacklists">لیست سیاه به روز شده</string>
+    <string name="not_hidden_filter">پنهان نیست</string>
+    <string name="control_permissions_summary">بررسی کنید کدام برنامه ها مجاز به کنترل ضبط PCAPdroid هستند</string>
+    <string name="malware_status_ok">هیچ ترافیک مخربی شناسایی نشد</string>
+    <string name="hidden_connections_help">فهرستی از قوانین برای پنهان کردن ورودی های لیست اتصال تا بتوانید روی موارد مرتبط تمرکز کنید</string>
+    <string name="status_uptodate">بروز</string>
+    <string name="connections_checked">اتصالات بررسی شد</string>
+    <string name="once">یکبار</string>
+    <string name="show_me">به من نشان بده</string>
+    <string name="send_report">ارسال گزارش</string>
+    <string name="country">کشور</string>
+    <string name="status_outdated">منسوخ شده</string>
+    <string name="copy_action">کپی…</string>
+    <string name="last_update_val">اخرین بروزرسانی: %1$s</string>
+    <string name="malicious_connection_filter">مخرب</string>
+    <string name="n_rules">%1$s قوانین</string>
+    <string name="ip_rules">قوانین IP</string>
+    <string name="country_val">کشور: %1$s</string>
+    <string name="whitelist">لیست سفید</string>
+    <string name="control_permissions">کنترل مجوزها</string>
+    <string name="malware_status_detected">اتصالات مخرب شناسایی شد</string>
+    <string name="malicious_connections">اتصالات مخرب</string>
+    <string name="status_not_loaded">بارگذاری نشده</string>
+    <string name="private_dns_message_notice">DNS خصوصی از بازرسی ترافیک DNS توسط PCAPdroid جلوگیری می کند. می توانید آن را از تنظیمات شبکه اندروید خاموش کنید</string>
+    <string name="blacklist_type_ip">لیست سیاه IP</string>
+    <string name="private_dns_hinders_detection">DNS خصوصی مانع از تشخیص می شود</string>
 </resources>
