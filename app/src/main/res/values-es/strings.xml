@@ -132,7 +132,7 @@
     <string name="status_filter">Estado HTTP: %1$s</string>
     <string name="not_hidden_filter">No oculto</string>
     <string name="copy_action">Copiar…</string>
-    <string name="url_val">"URL: %1$s"</string>
+    <string name="url_val">URL: %1$s</string>
     <string name="show_me">Muéstrame</string>
     <string name="hint">Pista</string>
     <string name="once">Una vez</string>
@@ -153,13 +153,13 @@
     <string name="status_outdated">Desactualizado</string>
     <string name="status_not_loaded">No cargado</string>
     <string name="status_uptodate">Actualizado</string>
-    <string name="blacklist_type">"Tipo: %1$s"</string>
+    <string name="blacklist_type">Tipo: %1$s</string>
     <string name="blacklist_type_ip">Lista negra de IP</string>
     <string name="blacklist_type_domain">Lista negra de dominios</string>
     <string name="n_rules">Reglas %1$s</string>
     <string name="last_update_val">Última actualización: %1$s</string>
     <string name="malicious_connections">Conexiones maliciosas</string>
-    <string name="malicious_connection_description">Una conexión de la aplicación "%1$s" activó una regla de detección de malware (%2$s)</string>
+    <string name="malicious_connection_description">Una conexión de la aplicación %1$s activó una regla de detección de malware (%2$s)</string>
     <string name="malicious_connections_notice">Las listas negras pueden contener falsos positivos. Asegúrese de verificar la reputación de la dirección IP/dominio en línea. Puede excluir los falsos positivos a través de la lista blanca de malware</string>
     <string name="updated_blacklists">Lista negra actualizada</string>
     <string name="connections_checked">Conexiones revisadas</string>
@@ -576,7 +576,7 @@
     <string name="storage_used_value">%1$s / %2$s</string>
     <string name="no_captures">Sin capturas</string>
     <string name="rename">Renombrar</string>
-    <string name="captures_delete_confirm">¿Borrar las capturas seleccionadas\?</string>
+    <string name="captures_delete_confirm">¿Borrar las capturas seleccionadas?</string>
     <string name="less_than_one_sec">&lt; 1 s</string>
     <string name="n_seconds">%1$d s</string>
     <string name="n_minutes">%1$d m</string>
@@ -615,4 +615,24 @@
     <string name="always_on_vpn_stop_notice">La VPN siempre activa está habilitada para PCAPdroid, por lo que debes detener la captura desde los ajustes de Android.\n\n¿Quieres abrir los ajustes de VPN ahora?</string>
     <string name="auto_update">Actualización automática</string>
     <string name="geo_db_auto_update_summary">Descargar automáticamente la nueva base de datos cada mes</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="unlock_token" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
 </resources>
