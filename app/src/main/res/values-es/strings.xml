@@ -247,12 +247,8 @@
     <string name="app_blocked">Aplicación bloqueada</string>
     <string name="app_unblocked">La aplicación %1$s ha sido desbloqueada</string>
     <string name="show_data_action">Mostrar datos</string>
-    <string name="payload_scams_notice">Esto puede contener información sensible, como contraseñas y tokens de acceso
-\n
-\nNunca le des esta información a nadie, puede ser un intento de estafa</string>
-    <string name="remote_collector_notice">Has configurado PCAPdroid para que envie el tráfico a un servidor remoto. El servidor podrá procesar información sensible
-\n
-\nSi alguien te ha pedido que hagas esto, probablemente sea un intento de estafa</string>
+    <string name="payload_scams_notice">Esto puede contener información sensible, como contraseñas y tokens de acceso \n \nNunca le des esta información a nadie, puede ser un intento de estafa</string>
+    <string name="remote_collector_notice">Has configurado PCAPdroid para que envie el tráfico a un servidor remoto. El servidor podrá procesar información sensible \n \nSi alguien te ha pedido que hagas esto, probablemente sea un intento de estafa</string>
     <string name="warning">Advertencia</string>
     <string name="paid_features_unlocked">Funciones de pago desbloqueadas. Reinicia la captura si se está ejecutando</string>
     <string name="payload_truncated">La carga útil está truncada. Para mostrarla completa, detén la captura y activa \"%1$s\" desde los ajustes de PCAPdroid</string>
@@ -297,10 +293,10 @@
     <string name="rules_import_success">%1$d reglas importadas</string>
     <string name="invalid_backup">Formato no válido</string>
     <string name="no_rules_to_export">No hay reglas que exportar</string>
-    <string name="rules_merge_msg">¿Mantener las reglas existentes\?</string>
+    <string name="rules_merge_msg">¿Mantener las reglas existentes?</string>
     <string name="keep_action">Mantener</string>
     <string name="discard_action">Descartar</string>
-    <string name="rules_delete_confirm">¿Borrar las reglas seleccionadas\?</string>
+    <string name="rules_delete_confirm">¿Borrar las reglas seleccionadas?</string>
     <string name="blocklist">Lista de bloqueos</string>
     <string name="num_configured_rules">Reglas configuradas</string>
     <string name="connections_blocked">Conexiones bloqueadas</string>
@@ -346,9 +342,7 @@
     <string name="mitm_setup_wizard_done">PCAPdroid está listo para descifrar el tráfico TLS \n \nComprueba la <a href="%1$s">guía del usuario</a> para conocer más sobre las medidas de seguridad que puedan prevenir la desencriptación y como evitarlas</string>
     <string name="app_intro_done_button">Listo</string>
     <string name="country_and_asn">País y ASN</string>
-    <string name="app_intro_geolocation_msg">PCAPdroid puede consultar una base de datos local para determinar el país de un servidor remoto
-\n
-\nPrimero deberás descargar la base de datos de geolocalización desde los ajustes de la aplicación</string>
+    <string name="app_intro_geolocation_msg">PCAPdroid puede consultar una base de datos local para determinar el país de un servidor remoto \n \nPrimero deberás descargar la base de datos de geolocalización desde los ajustes de la aplicación</string>
     <string name="vpn_setup_msg">PCAPdroid simula una VPN para capturar el tráfico de la red sin root.
 \n
 \nPara iniciar la captura, debes aceptar la solicitud de la VPN en la pantalla siguiente.
