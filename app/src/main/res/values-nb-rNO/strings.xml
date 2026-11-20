@@ -172,8 +172,7 @@
     <string name="enable_socks5_proxy_summary">Videresend alle TCP-tilkoblinger til angitt SOCKS5-mellomtjener</string>
     <string name="unknown_app_info">«Ukjent» tilkjennegir tilkoblinger hvis program ikke kunne fastsettes.</string>
     <string name="root_capture">Fangst med rot-tilgang</string>
-    <string name="ctrl_consent">Et program vil fane din enhetstrafikk.
-\nNekt det hvis du ikke er sikker</string>
+    <string name="ctrl_consent">Et program vil fane din enhetstrafikk. \nNekt det hvis du ikke er sikker</string>
     <string name="malware_whitelist_rules">Skadevare-hvitlisteregler</string>
     <string name="malware_detection_summary">Oppdag tilkoblinger til kjente ondsinnede verter via tredjeparts-svartelister</string>
     <string name="billing_connecting">Kobler til Google Play …Prøv igjen om en stund.</string>
@@ -594,4 +593,21 @@
     <string name="destination_port"></string>
     <string name="ip_both"></string>
     <string name="capture_interface_open_error"></string>
+    <string name="content_type"></string>
+    <string name="app_with_exceptions"></string>
+    <string name="content_type_filter"></string>
+    <string name="item_not_found"></string>
+    <string name="http_request_number"></string>
+    <string name="connection_number"></string>
+    <string name="save_as_har"></string>
+    <string name="show_connection"></string>
+    <string name="tcp_collector_info"></string>
+    <string name="no_permissions_set_info"></string>
+    <string name="select"></string>
+    <string name="tcp_exporter"></string>
+    <string name="app_allowlist_help"></string>
+    <string name="method_filter"></string>
+    <string name="connections_log_size"></string>
+    <string name="allow_for_app"></string>
+    <string name="app_and_n_more"></string>
 </resources>
