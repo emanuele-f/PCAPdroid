@@ -279,9 +279,7 @@
     <string name="export_ca_certificate">صدّر شهادة PCAPdroid CA، افتح إعدادات \"التشفير وبيانات الاعتماد\" لنظام Android واختر تثبيتها كـ \"شهادة CA\"</string>
     <string name="install_ca_certificate">قم بتثبيت شهادة PCAPdroid CA، واختيار \"VPN والتطبيقات\". سيطلب Android شاشة القفل أو كلمة مرورك</string>
     <string name="checking_the_certificate">جارِ التحقق من الشهادة…</string>
-    <string name="ca_cert_export_failed">حدث خطأ أثناء تصدير شهادة CA
-\n
-\nإذا كان جهازك يستخدم برنامج التشغيل التلقائي أو برنامجًا مشابهًا للحد من تنفيذ خدمات الخلفية، فتأكد من <a href="%1$s">إضافة PCAPdroid إلى القائمة البيضاء</a></string>
+    <string name="ca_cert_export_failed">حدث خطأ أثناء تصدير شهادة CA \n \nإذا كان جهازك يستخدم برنامج التشغيل التلقائي أو برنامجًا مشابهًا للحد من تنفيذ خدمات الخلفية، فتأكد من <a href="%1$s">إضافة PCAPdroid إلى القائمة البيضاء</a></string>
     <string name="cert_exported_now_installed">تم تصدير الشهادة، قم بتثبيتها الآن من إعدادات Android</string>
     <string name="cert_installed_correctly">تم تثبيت شهادة CA</string>
     <string name="cert_reinstall_required">لم يتم تثبيت شهادة CA، قم بتشغيل معالج إعداد mitm</string>
@@ -347,13 +345,9 @@
     <string name="country_and_asn">البلد و ASN</string>
     <string name="app_intro_back_button">رجوع</string>
     <string name="app_intro_done_button">تم</string>
-    <string name="app_intro_welcome_msg">تطبيق PCAPdroid صديق للخصوصية يتيح لك تتبع وتحليل الاتصالات التي تجريها التطبيقات الموجودة على جهازك
-\n
-\nعلاوة على ذلك، فهو يسمح لك بتصدير تفريغ PCAP لحركة المرور واستخراج البيانات الوصفية وغير ذلك الكثير!</string>
+    <string name="app_intro_welcome_msg">تطبيق PCAPdroid صديق للخصوصية يتيح لك تتبع وتحليل الاتصالات التي تجريها التطبيقات الموجودة على جهازك \n \nعلاوة على ذلك، فهو يسمح لك بتصدير تفريغ PCAP لحركة المرور واستخراج البيانات الوصفية وغير ذلك الكثير!</string>
     <string name="privacy_first">الخصوصية أولاً</string>
-    <string name="app_intro_privacy_msg">لا يستخدم التطبيق أي ميزات تتبع أو تحليلات أو ميزات مضادة للاتصال بالمنزل
-\n
-\nكيف يمكنك ان تكون متأكدا؟ راجع <a href="%1$s">سياسة الخصوصية</a> و<a href="%2$s">الشيفرة المصدرية</a></string>
+    <string name="app_intro_privacy_msg">لا يستخدم التطبيق أي ميزات تتبع أو تحليلات أو ميزات مضادة للاتصال بالمنزل \n \nكيف يمكنك ان تكون متأكدا؟ راجع <a href="%1$s">سياسة الخصوصية</a> و<a href="%2$s">الشيفرة المصدرية</a></string>
     <string name="app_intro_geolocation_msg">يمكن لـ PCAPdroid الاستعلام عن قاعدة بيانات محلية لتحديد بلد الخادم البعيد \n \nيجب عليك أولاً تنزيل قاعدة بيانات تحديد الموقع الجغرافي من إعدادات التطبيق</string>
     <string name="app_intro_firewall_msg">باستخدام <a href="%1$s">جدار الحماية</a> المدمج، يمكنك بسهولة حظر الوصول إلى الإنترنت للتطبيقات والمجالات الفردية والبلاد \n \nادمج هذا مع رؤية حركة المرور المضمنة للحصول على الأداة المثالية لحماية خصوصيتك</string>
     <string name="vpn_setup_msg">يحاكي برنامج pcapdroid شبكة VPN لالتقاط حركة مرور الشبكة دون الحاجة إلى الجذر. \n \nلبدء الالتقاط، تحتاج إلى قبول طلب VPN في الشاشة التالية. \n \n<b>ملاحظة:</b> للمتابعة، قم بتعطيل أي VPN قيد التشغيل دائمًا من إعدادات Android</string>
