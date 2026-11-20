@@ -113,8 +113,7 @@
     <string name="unknown_app_info">\"Inconnu\" signale les connexions où l\'application n\'a pu être déterminée</string>
     <string name="netd_app_info">Le démon système qui gère de la résolution DNS</string>
     <string name="target_sdk">SDK cible</string>
-    <string name="ctrl_consent">Une application voudrait capturer le trafic de l\'appareil.
-\nRefusez si vous n\'est pas sûr(e)</string>
+    <string name="ctrl_consent">Une application voudrait capturer le trafic de l\'appareil. \nRefusez si vous n\'est pas sûr(e)</string>
     <string name="pending_transaction">Veuillez terminer votre transaction pour débloquer cette fonctionnalité</string>
     <string name="ctrl_consent_title">Requête de contrôle de PCAPdroid</string>
     <string name="security">Sécurité</string>
@@ -250,8 +249,8 @@
     <string name="discard_action">Ignorer</string>
     <string name="blocklist">Liste des blocages</string>
     <string name="no_rules_to_export">Aucune règle à exporter</string>
-    <string name="rules_merge_msg">Garder les règles existantes \?</string>
-    <string name="rules_delete_confirm">Supprimer les règles sélectionnées \?</string>
+    <string name="rules_merge_msg">Garder les règles existantes ?</string>
+    <string name="rules_delete_confirm">Supprimer les règles sélectionnées ?</string>
     <string name="action_block">Bloquer</string>
     <string name="app_info">Infos de l\'App</string>
     <string name="connections_blocked">Connexions bloquées</string>
@@ -306,9 +305,7 @@
     <string name="block_quick">Bloquer QUIC</string>
     <string name="paid_feature">Fonctionnalité payante</string>
     <string name="firewall_purchase_msg">Achetez la fonctionnalité <i>%1$s</i> pour commencer à bloquer des connexions</string>
-    <string name="app_intro_geolocation_msg">PCAPdroid peut demander à une base de données locale le pays du serveur distant
-\n
-\nVous devez d\'abord télécharger cette base de géolocalisation depuis les préférences de l\'application</string>
+    <string name="app_intro_geolocation_msg">PCAPdroid peut demander à une base de données locale le pays du serveur distant \n \nVous devez d\'abord télécharger cette base de géolocalisation depuis les préférences de l\'application</string>
     <string name="install_the_mitm_addon">Installer <a href="%1$s">le greffon mitm</a> de PCAPdroid</string>
     <string name="app_blocked_info">L\'application %1$s a été bloquée par le pare-feu</string>
     <string name="paid_features_unlocked">Les fonctionnalités payantes ont été débloquées. Relancez la capture si déjà lancée</string>
@@ -321,9 +318,7 @@
     <string name="remote_server_warning">Pour des raisons de sécurité, envoyer du trafic au serveur distant \"%1$s\" n\'est pas autorisé</string>
     <string name="vpn_setup_msg">PCAPdroid simule un VPN pour pouvoir capturer le trafic réseau sans être root. \n \nPour lancer la capture, vous devez accepter la requête VPN de la page suivante.\n\n<b>NOTE:</b> pour continuer, désactivez tout \"VPN permanent\" que vous auriez configuré depuis les paramètres Android</string>
     <string name="vpn_exemptions_summary">Exclure certaines applications de la connexion VPN. Leur trafic ne pourra pas être suivi</string>
-    <string name="payload_scams_notice">Cette vue peut contenir des informations sensibles, comme des mots de passe ou des jetons d\'accès.
-\n
-\nNe montrer jamais cette vue à qui que ce soit, cela peut être une tentative d\'arnaque</string>
+    <string name="payload_scams_notice">Cette vue peut contenir des informations sensibles, comme des mots de passe ou des jetons d\'accès. \n \nNe montrer jamais cette vue à qui que ce soit, cela peut être une tentative d\'arnaque</string>
     <string name="app_log">Log</string>
     <string name="no_data">Pas de données</string>
     <string name="malware_whitelist_action">Liste blanche (malware) …</string>
