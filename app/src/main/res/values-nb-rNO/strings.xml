@@ -219,35 +219,19 @@
     <string name="permission_granted">%1$s-tilgang ble innvilget</string>
     <string name="memory_usage">Minnebruk</string>
     <string name="permission_grant_fail">%1$s-tilgang kunne ikke innvilges</string>
-    <string name="vpn_lockdown_notice">For å forhindre programmer fra å bruke Internett når PCAPdroid ikke kjører (f.eks. etter en omstart) kan du sette PCAPdroid til VPN i nedlåst modus som alltid er påslått.
-\n
-\nÅpne VPN-innstillingene nå\?</string>
+    <string name="vpn_lockdown_notice">For å forhindre programmer fra å bruke Internett når PCAPdroid ikke kjører (f.eks. etter en omstart) kan du sette PCAPdroid til VPN i nedlåst modus som alltid er påslått. \n \nÅpne VPN-innstillingene nå?</string>
     <string name="low_memory_info">Programmet er i ferd med å slippe opp for minne. Forvent krasj.</string>
-    <string name="app_intro_geolocation_msg">PCAPdroid kan utføre spørring av en lokal database for å fastsette landsopprinnelse for en fjerntjener.
-\n
-\nDu må laste ned geoposisjoneringsdatabasen først fra programinnstillingene.</string>
+    <string name="app_intro_geolocation_msg">PCAPdroid kan utføre spørring av en lokal database for å fastsette landsopprinnelse for en fjerntjener. \n \nDu må laste ned geoposisjoneringsdatabasen først fra programinnstillingene.</string>
     <string name="install_ca_certificate">Installer sertifikatmyndighetssertifikatet tilhørende PCAPdroid ved å velge «VPN og programmer». Android vil spørre deg om din låseskjerm og passord.</string>
-    <string name="ca_cert_export_failed">En feil oppstod under eksport av sertifikatmyndighetssertifikatet.
-\n
-\nHvis enheten din implementerer automatisk start eller lignende programvare for å forhindre kjøring av bakgrunnstjenester må du <a href="%1$s">hvitliste PCAPdroid</a></string>
+    <string name="ca_cert_export_failed">En feil oppstod under eksport av sertifikatmyndighetssertifikatet. \n \nHvis enheten din implementerer automatisk start eller lignende programvare for å forhindre kjøring av bakgrunnstjenester må du <a href="%1$s">hvitliste PCAPdroid</a></string>
     <string name="payload_truncated">Nyttelasten er forkortet. Skru på «%1$s» for å vise den i sin helhet.</string>
     <string name="firewall_summary">Blokker Internett-tilgang for programmer, sett opp roller for spesifikke domener og IP-adresser. Fungerer kun med fangst uten rot-tilgang.</string>
     <string name="mitm_setup_wizard_intro">Denne veiledningen tar deg gjennom installasjon av sertifikatmyndighets-sertifikat og MITM-tillegget for PCAPdroid, som trengs for å utføre <a href="%1$s">TLS-dekryptering</a>.</string>
-    <string name="mitm_setup_wizard_done">PCAPdroid er nå klar til å dekryptere TLS-trafikk.
-\n
-\nSjekk ut <a href="%1$s">brukerveiledningen</a> for å finne ut mer om sikkerhetsfunksjoner som kan forhindre dekryptering og hvordan du omgår dem.</string>
-    <string name="app_intro_welcome_msg">PCAPdroid er et personvernsvennlig program som lar deg spore og analysere tilkoblinger gjort av programmer på enheten din.
-\n
-\nDet lar deg også eksporter en PCAP-dump av trafikken, pakke ut matadata, med mer.</string>
-    <string name="app_intro_privacy_msg">Programmet utfører ingen sporing, analyse, og ringer heller ikke hjem.
-\n
-\nDu kan forsikre deg om dette i <a href="%1$s">personvernspraksisen</a> og <a href="%2$s">kildekoden</a>.</string>
-    <string name="app_intro_traffic_inspection">Inspeksjon av HTTP-forespørsler, svar, og rådata er enkelt, takket være de innebygde dekoderne.
-\n
-\nFikk du en kryptert tilkobling\? Du kan skru på <a href="%1$s">TLS-dekryptering</a> for å hente den dekrypterte dataen.</string>
-    <string name="app_intro_malware_detection">Forbedre sikkerheten din på enheten din med funksjonen for <a href="%1$s">skadevareoppdagelse</a>.
-\n
-\nVe då bruke oppdaterte svartelister kan det oppdage, blokkere, og varsle om skadelige tilkoblinger i sanntid.</string>
+    <string name="mitm_setup_wizard_done">PCAPdroid er nå klar til å dekryptere TLS-trafikk. \n \nSjekk ut <a href="%1$s">brukerveiledningen</a> for å finne ut mer om sikkerhetsfunksjoner som kan forhindre dekryptering og hvordan du omgår dem.</string>
+    <string name="app_intro_welcome_msg">PCAPdroid er et personvernsvennlig program som lar deg spore og analysere tilkoblinger gjort av programmer på enheten din. \n \nDet lar deg også eksporter en PCAP-dump av trafikken, pakke ut matadata, med mer.</string>
+    <string name="app_intro_privacy_msg">Programmet utfører ingen sporing, analyse, og ringer heller ikke hjem. \n \nDu kan forsikre deg om dette i <a href="%1$s">personvernspraksisen</a> og <a href="%2$s">kildekoden</a>.</string>
+    <string name="app_intro_traffic_inspection">Inspeksjon av HTTP-forespørsler, svar, og rådata er enkelt, takket være de innebygde dekoderne. \n \nFikk du en kryptert tilkobling? Du kan skru på <a href="%1$s">TLS-dekryptering</a> for å hente den dekrypterte dataen.</string>
+    <string name="app_intro_malware_detection">Forbedre sikkerheten din på enheten din med funksjonen for <a href="%1$s">skadevareoppdagelse</a>. \n \nVe då bruke oppdaterte svartelister kan det oppdage, blokkere, og varsle om skadelige tilkoblinger i sanntid.</string>
     <string name="traffic_dump">Trafikk-dump</string>
     <string name="conn_status_active">Aktiv</string>
     <string name="phone_app">Telefonprogram</string>
@@ -278,7 +262,7 @@
     <string name="size_x">Størrelse: %1$s</string>
     <string name="import_action">Importer</string>
     <string name="discard_action">Forkast</string>
-    <string name="rules_delete_confirm">Slett valgte regler\?</string>
+    <string name="rules_delete_confirm">Slett valgte regler?</string>
     <string name="firewall_is_disabled">Brannmur av</string>
     <string name="action_unblock">Avblokker</string>
     <string name="export_action">Eksporter</string>
@@ -311,7 +295,7 @@
     <string name="no_rules_to_export">Ingen regler å eksportere</string>
     <string name="keep_action">Behold</string>
     <string name="blocklist">Svarteliste</string>
-    <string name="rules_merge_msg">Behold eksisterende regler\?</string>
+    <string name="rules_merge_msg">Behold eksisterende regler?</string>
     <string name="firewall_is_enabled">Brannmur på</string>
     <string name="connections_blocked">Tilkoblinger blokkert</string>
     <string name="last_firewall_block">Siste blokkering</string>
