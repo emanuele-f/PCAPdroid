@@ -245,11 +245,11 @@
     <string name="connection_blocked">Это соединение было заблокировано PCAPdroid</string>
     <string name="download">Скачать</string>
     <string name="no_rules_to_export">Нет правил для экспорта</string>
-    <string name="rules_delete_confirm">Удалить выбранные правила\?</string>
+    <string name="rules_delete_confirm">Удалить выбранные правила?</string>
     <string name="blocklist">Список для блокировки</string>
     <string name="keep_action">Оставить</string>
     <string name="discard_action">Отмена</string>
-    <string name="rules_merge_msg">Оставить существующие правила\?</string>
+    <string name="rules_merge_msg">Оставить существующие правила?</string>
     <string name="last_firewall_block">Последняя блокировка</string>
     <string name="connections_blocked">Соединение заблокировано</string>
     <string name="num_configured_rules">Установленные правила</string>
@@ -284,12 +284,8 @@
     <string name="privacy_first">Конфиденциальность превыше всего</string>
     <string name="country_and_asn">Страна и ASN</string>
     <string name="app_intro_traffic_dump">PCAPdroid предоставляет <a href="%1$s">несколько способов</a> получить запись потока данных в формате PCAP для дальнейшего анализа\n\nС помощью <a href="%2$s">опции расширений PCAPdroid</a>, вы можете добавить в дамп названия приложений, чтобы отобразить их в Wireshark</string>
-    <string name="app_intro_privacy_msg">Это приложение не содержит трекеры и аналитику, не собирает данные без вашего согласия.
-\n
-\nКак в этом убедиться\? Ознакомьтесь с <a href="%1$s">политикой конфиденциальности</a> и <a href="%2$s">исходным кодом</a></string>
-    <string name="ca_cert_export_failed">При экспорте корневого сертификата возникла ошибка
-\n
-\nЕсли на вашем устройстве есть Autostart или похожие программы, ограничивающие активность фоновых процессов, убедитесь в том, что <a href="%1$s">разрешили все для PCAPdroid</a></string>
+    <string name="app_intro_privacy_msg">Это приложение не содержит трекеры и аналитику, не собирает данные без вашего согласия. \n \nКак в этом убедиться? Ознакомьтесь с <a href="%1$s">политикой конфиденциальности</a> и <a href="%2$s">исходным кодом</a></string>
+    <string name="ca_cert_export_failed">При экспорте корневого сертификата возникла ошибка \n \nЕсли на вашем устройстве есть Autostart или похожие программы, ограничивающие активность фоновых процессов, убедитесь в том, что <a href="%1$s">разрешили все для PCAPdroid</a></string>
     <string name="netd_block_missed">Это соединение инициировано сервисом netd, поэтому оно не может быть заблокировано</string>
     <string name="firewall_summary">Блокируйте доступ в интернет для приложений, настраивайте правила для доменов и IP адресов. Работает только при захвате без root</string>
     <string name="app_intro_back_button">Назад</string>
@@ -308,9 +304,7 @@
     <string name="app_intro_geolocation_msg">PCAPdroid может использовать локальную базу данных для определения страны, в которой находится удаленный сервер
 \n
 \nВам необходимо сперва скачать базу данных геолокации из настроек приложения</string>
-    <string name="app_intro_traffic_inspection">Просматривать HTTP запросы, ответы и необработанные данные легко, благодаря встроенным декодерам
-\n
-\nПопалось зашифрованное соединение\? Вы можете включить <a href="%1$s">дешифрование TLS</a> чтобы получить дешифрованные данные</string>
+    <string name="app_intro_traffic_inspection">Просматривать HTTP запросы, ответы и необработанные данные легко, благодаря встроенным декодерам \n \nПопалось зашифрованное соединение? Вы можете включить <a href="%1$s">дешифрование TLS</a> чтобы получить дешифрованные данные</string>
     <string name="allowed_connection_filter">Разрешенные</string>
     <string name="unblock_for_n_hours">Разблокировать на %1$dч</string>
     <string name="unblock_permanently">Разблокировать навсегда</string>
@@ -335,17 +329,11 @@
     <string name="notifications_notice">Приложение использует уведомления для оповещения в случае аномальных событий. Предоставьте ему разрешение на отправку уведомлений на следующем экране</string>
     <string name="cancel_action">Отмена</string>
     <string name="show_data_action">Показать данные</string>
-    <string name="remote_collector_notice">Вы настроили PCAPdroid отправлять трафик на удаленный сервер. Сервер будет иметь доступ к вашей конфиденциальной информации.
-\n
-\nЕсли кто-то попросил вас сделать это, возможно это попытка мошенничества</string>
-    <string name="payload_scams_notice">Это окно может содержать конфиденциальную информацию, например пароли или токены доступа.
-\n
-\nНикогда не передавайте эту информацию никому, это может быть попыткой мошенничества</string>
+    <string name="remote_collector_notice">Вы настроили PCAPdroid отправлять трафик на удаленный сервер. Сервер будет иметь доступ к вашей конфиденциальной информации. \n \nЕсли кто-то попросил вас сделать это, возможно это попытка мошенничества</string>
+    <string name="payload_scams_notice">Это окно может содержать конфиденциальную информацию, например пароли или токены доступа. \n \nНикогда не передавайте эту информацию никому, это может быть попыткой мошенничества</string>
     <string name="remote_server_warning">Из соображений безопасности, отправка трафика на удаленный сервер \"%1$s\" не разрешена</string>
     <string name="heap_usage">Использование кучи</string>
-    <string name="vpn_lockdown_notice">Чтобы предотвратить доступ к интернету для приложений когда PCAPdroid не запущен (например после перезагрузки), вы можете настроить PCAPdroid для работы в качестве всегда активного VPN в режиме блокировки.
-\n
-\nВы хотите открыть настройки VPN сейчас\?</string>
+    <string name="vpn_lockdown_notice">Чтобы предотвратить доступ к интернету для приложений когда PCAPdroid не запущен (например после перезагрузки), вы можете настроить PCAPdroid для работы в качестве всегда активного VPN в режиме блокировки. \n \nВы хотите открыть настройки VPN сейчас?</string>
     <string name="ip_mode">IP адреса для VPN</string>
     <string name="ipv4_only">Только IPv4</string>
     <string name="ipv6_only">Только IPv6</string>
@@ -377,12 +365,12 @@
     <string name="firewall_whitelist_notice">В этом режиме все соединения будут заблокированы, до ручного добавления в белый список. Вы можете лишиться push-уведомлений без корректного белого списка</string>
     <string name="add_to_fw_whitelist">Добавить в белый список файрвола</string>
     <string name="firewall_whitelist_help">Эти правила определяют какие соединения разрешить. Правила блокировки имеют приоритет над белым списком</string>
-    <string name="reset_stats_confirm">Вы действительно хотите сбросить статистику\?</string>
+    <string name="reset_stats_confirm">Вы действительно хотите сбросить статистику?</string>
     <string name="remove_from_fw_whitelist">Убрать из белого списка файрвола</string>
     <string name="port_mapping">Сопоставление портов</string>
     <string name="redirect_to">Перенаправлять на:</string>
     <string name="add_action">Добавить</string>
-    <string name="items_delete_confirm">Удалить выбранные элементы\?</string>
+    <string name="items_delete_confirm">Удалить выбранные элементы?</string>
     <string name="destination_port">Порт назначения</string>
     <string name="port_mapping_summary">Настройте правила сопоставления портов для перенаправления соединений на другие хосты или порты</string>
     <string name="original_port">Изначальный порт</string>
@@ -399,7 +387,7 @@
     <string name="external_storage_perm_required">Требуется разрешение на доступ к внешнему накопителю</string>
     <string name="mitmproxy_opts">Дополнительные опции mitmproxy</string>
     <string name="pcapng_format_summary">Делать дамп пакетов в формат Pcapng, который является более гибким и позволяет встраивать секреты дешифрования TLS</string>
-    <string name="many_rules_warning">Вы пытаетесь импортировать множество правил, что может сделать приложение неотзывчивым в течение некоторых действий. Вы действительно хотите продолжить\?</string>
+    <string name="many_rules_warning">Вы пытаетесь импортировать множество правил, что может сделать приложение неотзывчивым в течение некоторых действий. Вы действительно хотите продолжить?</string>
     <string name="use_system_dns_summary">Использовать системные DNS сервера, если это возможно</string>
     <string name="total_bytes">Всего байт</string>
     <string name="sort_by">Сортировать по</string>
@@ -409,7 +397,7 @@
     <string name="socks5_redirection">SOCKS5 перенаправление</string>
     <string name="username">Имя пользователя</string>
     <string name="password">Пароль</string>
-    <string name="mitm_addon_autostart_workaround">Соединение с mitm дополнением не удалось. Вы можете попробовать открыть приложение mitm дополнения и затем, не закрывая его, вернуться в PCAPdroid. Вы хотите открыть его сейчас\?</string>
+    <string name="mitm_addon_autostart_workaround">Соединение с mitm дополнением не удалось. Вы можете попробовать открыть приложение mitm дополнения и затем, не закрывая его, вернуться в PCAPdroid. Вы хотите открыть его сейчас?</string>
     <string name="qr_info_text">Установите PCAPdroid из Google Play и отсканируйте этот QR код</string>
     <string name="invalid_license">Некорректная лицензия</string>
     <string name="connection_error">Ошибка соединения: %1$s</string>
@@ -417,7 +405,7 @@
     <string name="requesting_license">Запрашивается лицензионный код, пожалуйста подождите</string>
     <string name="license_activation_ok">Активация лицензии завершена</string>
     <string name="license_error">Ошибка генерации лицензии [%1$d]: %2$s</string>
-    <string name="qr_license_confirm">Вы хотите сгененировать лицензию для устройства \"%1$s\" используя следующий unlock token\?</string>
+    <string name="qr_license_confirm">Вы хотите сгененировать лицензию для устройства \"%1$s\" используя следующий unlock token?</string>
     <string name="activate_via_qr_code">Активировать с помощью QR кода</string>
     <string name="license_limit_reached">Достигнут лимит лицензий для данного unlock token. Приобретите новый token, чтобы сгенерировать больше лицензий</string>
     <string name="qr_code_expired">Срок действия QR кода истек. Сгенерируйте новый QR код и повторите попытку</string>
@@ -430,7 +418,7 @@
     <string name="dont_decrypt_action">Не дешифровать…</string>
     <string name="status_encrypted">Зашифровано</string>
     <string name="injected">Инжектировано</string>
-    <string name="tls_decryption_no_rules_notice">Дешифрование TLS применяется только к соединениям, которые соответствуют настроенным правилам. Вы хотите создать правила дешифрования\?</string>
+    <string name="tls_decryption_no_rules_notice">Дешифрование TLS применяется только к соединениям, которые соответствуют настроенным правилам. Вы хотите создать правила дешифрования?</string>
     <string name="root_capture_pcapd_start_failure">Не удалось начать захват. Убедитесь, что вы разрешили root-доступ для PCAPdroid</string>
     <string name="active_vpn_detected">Обнаружен активный VPN</string>
     <string name="copy_error">Не удаётся записать файл</string>
