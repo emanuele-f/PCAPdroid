@@ -508,4 +508,22 @@
     <string name="geo_db_auto_update_summary"></string>
     <string name="loading_apps"></string>
     <string name="cert_reinstall_required"></string>
+    <string name="packets_rcvd">Přijaté pakety</string>
+    <string name="ipv6_bytes_percentage">Procento bajtů IPv6</string>
+    <string name="bytes_sent">Odeslané bajty</string>
+    <string name="ipv6_bytes_rcvd">Přijaté bajty IPv6</string>
+    <string name="apps">Aplikace</string>
+    <string name="packets_sent">Odeslané pakety</string>
+    <string name="pcap_file">PCAP soubor</string>
+    <string name="dns_server">DNS server</string>
+    <string name="tot_connections">Připojení celkem</string>
+    <string name="active_connections">Aktivní připojení</string>
+    <string name="no_apps">Žádné aplikace</string>
+    <string name="bytes_rcvd">Přijaté bajty</string>
+    <string name="ipv6_bytes_sent">Odeslané bajty IPv6</string>
+    <string name="dns_queries">Dotazy DNS</string>
+    <string name="dropped_connections">Přerušená připojení</string>
+    <string name="search_apps">Hledat aplikace</string>
+    <string name="open_sockets">Otevřené sockety</string>
+    <string name="vpn_setup_failed">Nepodařilo se spustit VPN. Ujistěte se, že není aktivní vždy zapnutá VPN</string>
 </resources>
