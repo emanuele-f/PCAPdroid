@@ -382,7 +382,7 @@
     <string name="generate_api_key">Générer une clé d\'API</string>
     <string name="show_api_key">Montrer la clé d\'API</string>
     <string name="api_key">Clé d\'API</string>
-    <string name="api_key_discard_confirm">Voulez-vous vraiment révoquer la clé d\'API actuelle et en générer une nouvelle ?</string>
+    <string name="api_key_discard_confirm">Voulez-vous vraiment révoquer la clé d\'API actuelle et en générer une nouvelle ?</string>
     <string name="malicious_connections_notice">Les listes noires peuvent contenir des faux positifs. Assurez-vous de vérifier la réputation de l\'adresse IP/du domaine en ligne. Vous pouvez exclure des faux positifs par une liste blanche de logiciels malveillants</string>
     <string name="export_ca_certificate">Exporter le certificat du CA de PCAPdroid, puis ouvrez les paramètres Android \"Chiffrement et identifiants\" et choisissez \"Installer un certificat\" en tant que \"Certificat CA\"</string>
     <string name="tcp_collector_info">Collecteur TCP : %1$s:%2$d</string>
