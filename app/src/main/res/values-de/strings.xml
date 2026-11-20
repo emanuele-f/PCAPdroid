@@ -551,7 +551,7 @@
     <string name="storage_used_value">%1$s / %2$s</string>
     <string name="no_captures">Keine Aufnahmen</string>
     <string name="rename">Umbenennen</string>
-    <string name="captures_delete_confirm">Ausgewählte Aufnahmen löschen\?</string>
+    <string name="captures_delete_confirm">Ausgewählte Aufnahmen löschen?</string>
     <string name="less_than_one_sec">&lt; 1 s</string>
     <string name="n_seconds">%1$d s</string>
     <string name="n_minutes">%1$d m</string>
@@ -590,4 +590,24 @@
     <string name="always_on_vpn_stop_notice">Always-on VPN ist für PCAPdroid aktiviert, daher müssen Sie die Aufnahme in den Android-Einstellungen stoppen.\n\nMöchten Sie jetzt die VPN-Einstellungen öffnen?</string>
     <string name="auto_update">Automatische Aktualisierung</string>
     <string name="geo_db_auto_update_summary">Die neue Datenbank jeden Monat automatisch herunterladen</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="unlock_token" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
 </resources>
