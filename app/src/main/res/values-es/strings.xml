@@ -105,8 +105,7 @@
     <string name="capture_prefs">Captura</string>
     <string name="dump_extensions_summary">Extiende el formato de volcado de paquetes con metadatos adicionales, como la aplicación que envió/recibió un paquete determinado</string>
     <string name="pending_transaction">Por favor, completa tu transacción para canjear esta función</string>
-    <string name="ctrl_consent">Una aplicación quiere capturar el tráfico de tu dispositivo.
-\nRecházala si no estás seguro</string>
+    <string name="ctrl_consent">Una aplicación quiere capturar el tráfico de tu dispositivo. \nRecházala si no estás seguro</string>
     <string name="deny">Denegar</string>
     <string name="allow">Permitir</string>
     <string name="ctrl_consent_title">Solicitud de control por PCAPdroid</string>
@@ -241,9 +240,7 @@
     <string name="welcome_to_pcapdroid">Bienvenido a PCAPdroid</string>
     <string name="app_intro_skip_button">Saltar</string>
     <string name="app_intro_back_button">Atrás</string>
-    <string name="app_intro_welcome_msg">PCAPdroid es una aplicación para la privacidad que te deja seguir y analizar las conexiones hechas por las apps en tu dispositivo
-\n
-\n¡Además, te permite exportar un volcado PCAP del tráfico, extraer metadatos y ¡mucho más!</string>
+    <string name="app_intro_welcome_msg">PCAPdroid es una aplicación para la privacidad que te deja seguir y analizar las conexiones hechas por las apps en tu dispositivo \n \n¡Además, te permite exportar un volcado PCAP del tráfico, extraer metadatos y ¡mucho más!</string>
     <string name="low_memory_info">La aplicación se está quedando sin memoria, espera posibles bloqueos</string>
     <string name="capture_stopped_low_memory">La captura se ha detenido</string>
     <string name="cleartext_connection">Texto plano</string>
@@ -346,9 +343,7 @@
     <string name="block_private_dns">Bloquear DNS privado</string>
     <string name="block_private_dns_summary">Detectar y posiblemente bloquear DNS privado para inspeccionar el tráfico DNS. Deshabilitar esto puede obstaculizar el análisis del tráfico</string>
     <string name="mitm_setup_wizard_intro">Este asistente te guiará por la instalación del complemento mitm y la certificación, los cuales son necesarios para realizar el <a href="%1$s">descifrado TLS</a></string>
-    <string name="mitm_setup_wizard_done">PCAPdroid está listo para descifrar el tráfico TLS
-\n
-\nComprueba la <a href="%1$s">guía del usuario</a> para conocer más sobre las medidas de seguridad que puedan prevenir la desencriptación y como evitarlas</string>
+    <string name="mitm_setup_wizard_done">PCAPdroid está listo para descifrar el tráfico TLS \n \nComprueba la <a href="%1$s">guía del usuario</a> para conocer más sobre las medidas de seguridad que puedan prevenir la desencriptación y como evitarlas</string>
     <string name="app_intro_done_button">Listo</string>
     <string name="country_and_asn">País y ASN</string>
     <string name="app_intro_geolocation_msg">PCAPdroid puede consultar una base de datos local para determinar el país de un servidor remoto
@@ -380,22 +375,14 @@
     <string name="show_system_apps">Mostrar aplicaciones del sistema</string>
     <string name="unlock_token_msg1">Este es tu token de desbloqueo. Guárdalo, lo necesitarás para generar tus códigos de licencia <a href="%1$s"/></string>
     <string name="heap_usage">Uso del montón</string>
-    <string name="vpn_lockdown_notice">Para evitar que las aplicaciones accedan a Internet cuando PCAPdroid no se está ejecutando (por ejemplo, después de reiniciar), puede configurar PCAPdroid como una VPN siempre activa en modo de bloqueo.
-\n
-\n¿Quieres abrir ahora los ajustes de la VPN\?</string>
-    <string name="app_intro_traffic_inspection">La inspección de peticiones HTTP, respuestas y datos sin procesar es muy sencilla gracias a los decodificadores integrados
-\n
-\n¿Tienes una conexión cifrada\? Puedes habilitar el <a href="%1$s">descifrado TLS</a> para ver los datos descifrados</string>
+    <string name="vpn_lockdown_notice">Para evitar que las aplicaciones accedan a Internet cuando PCAPdroid no se está ejecutando (por ejemplo, después de reiniciar), puede configurar PCAPdroid como una VPN siempre activa en modo de bloqueo. \n \n¿Quieres abrir ahora los ajustes de la VPN?</string>
+    <string name="app_intro_traffic_inspection">La inspección de peticiones HTTP, respuestas y datos sin procesar es muy sencilla gracias a los decodificadores integrados \n \n¿Tienes una conexión cifrada? Puedes habilitar el <a href="%1$s">descifrado TLS</a> para ver los datos descifrados</string>
     <string name="app_intro_traffic_dump">PCAPdroid tiene <a href="%1$s">varios métodos</a> para volcar el tráfico en formato PCAP y realizar análisis posteriores \n \nCon la <a href="%2$s">opción de extensiones de PCAPdroid</a>, puedes añadir nombres de aplicaciones a los paquetes y verlos en Wireshark</string>
     <string name="access_paid_features_msg">Consulta la <a href="%1$s">guía de usuario</a> para saber cómo acceder a las funciones de pago</string>
     <string name="tls_decryption_with_root_msg">Ejecutar el descifrado TLS con privilegios de root es una función experimental. Aquí hay una lista de errores conocidos: \n \n - en PCAPdroid, parece que el tráfico se genera desde la aplicación mitm-addon en lugar de la aplicación original \n - el volcado del registro de claves SSL no es compatible \n - después de configurar un filtro de aplicaciones, solo se descifrará la aplicación de destino, pero PCAPdroid aún mostrará el tráfico de otras aplicaciones \n - si la captura de tráfico no se inicia, asegúrese de que puede ejecutar los comandos de iptables como root (por ejemplo, a través de termux) \n - es posible que esta función no funcione en Android 12 y superior \n - si la aplicación VPN se está ejecutando, debe descifrar la aplicación específica o excluir el complemento PCAPdroid mitm de la VPN; de lo contrario, el tráfico entrará en bucle</string>
-    <string name="app_intro_privacy_msg">La aplicación no emplea ninguna función de rastreo, analítica o de llamada a casa.
-\n
-\n¿Como puedo estar seguro\? Consulta la <a href="%1$s">política de privacidad</a> y el <a href="%2$s">código fuente</a></string>
+    <string name="app_intro_privacy_msg">La aplicación no emplea ninguna función de rastreo, analítica o de llamada a casa. \n \n¿Como puedo estar seguro? Consulta la <a href="%1$s">política de privacidad</a> y el <a href="%2$s">código fuente</a></string>
     <string name="app_intro_firewall_msg">Con el <a href="%1$s">Cortafuegos</a> integrado, puedes bloquear fácilmente el acceso a Internet para aplicaciones, dominios y países específicos. \n \nCombina esto con la vista de tráfico incorporada y tendrás la herramienta perfecta para proteger tu privacidad</string>
-    <string name="app_intro_malware_detection">Aumenta la seguridad de tu dispositivo con la característica de <a href="%1$s">detección de malware</a>
-\n
-\nUsando la última lista negra, puedes detectar, bloquear y advertir de conexiones peligrosas en tiempo real</string>
+    <string name="app_intro_malware_detection">Aumenta la seguridad de tu dispositivo con la característica de <a href="%1$s">detección de malware</a> \n \nUsando la última lista negra, puedes detectar, bloquear y advertir de conexiones peligrosas en tiempo real</string>
     <string name="malware_whitelist_action">Lista blanca (software malicioso)…</string>
     <string name="mitm_addon">complemento mitm</string>
     <string name="mitmproxy_opts">Opciones adicionales para mitmproxy</string>
