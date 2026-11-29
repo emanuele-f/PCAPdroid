@@ -87,8 +87,8 @@ public class Blacklists {
         // IPs
         addList("Emerging Threats", BlacklistDescriptor.Type.IP_BLACKLIST, "emerging-Block-IPs.txt",
                 "https://rules.emergingthreats.net/fwrules/emerging-Block-IPs.txt");
-        addList("DigitalSide Threat-Intel", BlacklistDescriptor.Type.IP_BLACKLIST,  "digitalsideit_ips.txt",
-                "https://raw.githubusercontent.com/davidonzo/Threat-Intel/master/lists/latestips.txt");
+        addList("NetAPI Honeypot IPs", BlacklistDescriptor.Type.IP_BLACKLIST, "netapi_ips.txt",
+                "https://netapi.com/api2/netapi-compromised-ips.txt");
 
         // To review
         //https://github.com/StevenBlack/hosts
