@@ -87,8 +87,6 @@ public class Blacklists {
         // IPs
         addList("Emerging Threats", BlacklistDescriptor.Type.IP_BLACKLIST, "emerging-Block-IPs.txt",
                 "https://rules.emergingthreats.net/fwrules/emerging-Block-IPs.txt");
-        addList("DigitalSide Threat-Intel", BlacklistDescriptor.Type.IP_BLACKLIST,  "digitalsideit_ips.txt",
-                "https://raw.githubusercontent.com/davidonzo/Threat-Intel/master/lists/latestips.txt");
 
         // To review
         //https://github.com/StevenBlack/hosts
