@@ -838,6 +838,8 @@ public class PayloadAdapter extends RecyclerView.Adapter<PayloadAdapter.PayloadV
 
         for(int i = mHandledChunks; i < tot_chunks; i++) {
             ChunkType type = mConn.getChunkType(i);
+            if(type == null)
+                break;
 
             // when reading from pcap, websocket data must be extracted from HTTP chunks
             boolean websocketFromHttp = readingFromPcap &&

@@ -250,6 +250,9 @@ public class PayloadIndexTest {
         assertEquals(0, conn.getNumPayloadChunks());
         assertFalse(conn.hasWebsocketData());
 
+        assertNull(conn.getChunkType(0));
+        assertNull(conn.getPayloadChunk(0));
+
         // PCAP file: the positions are preserved, only the in-memory chunks are dropped
         conn = newConn();
         addChunks(conn, diskChunk(0, 10, true, 0, false), memChunk("HTTP/1.1 200 OK\r\n\r\n", ChunkType.HTTP, false, 0));

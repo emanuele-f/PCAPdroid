@@ -444,7 +444,13 @@ public class ConnectionDescriptor implements HTTPReassembly.ReassemblyListener {
         }
     }
 
-    public synchronized PayloadChunk.ChunkType getChunkType(int idx) { return payload_chunks.getType(idx); }
+    // Returns null if the chunk was dropped, see dropPayload
+    public synchronized @Nullable PayloadChunk.ChunkType getChunkType(int idx) {
+        if(getNumPayloadChunks() <= idx)
+            return null;
+        return payload_chunks.getType(idx);
+    }
+
     public synchronized boolean isChunkSent(int idx) { return payload_chunks.isSent(idx); }
     public synchronized int getChunkLength(int idx) { return payload_chunks.getLength(idx); }
     public synchronized long getChunkTimestamp(int idx) { return payload_chunks.getTimestamp(idx); }
