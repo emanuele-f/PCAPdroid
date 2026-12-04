@@ -102,8 +102,7 @@
     <string name="packets_dropped">Pacotes desconsiderados</string>
     <string name="capture_prefs">Capturar</string>
     <string name="pending_transaction">Por favor, finalize a transação para liberar esta funcionalidade</string>
-    <string name="ctrl_consent">Um app quer capturar o tráfego no seu dispositivo.
-\nSe não tiver certeza, melhor recusar</string>
+    <string name="ctrl_consent">Um app quer capturar o tráfego no seu dispositivo. \nSe não tiver certeza, melhor recusar</string>
     <string name="deny">Recusar</string>
     <string name="allow">Permitir</string>
     <string name="ctrl_consent_title">Solicitação de controle por PCAPdroid</string>
@@ -204,9 +203,7 @@
     <string name="no_items_for_purchase">Nenhum item disponível para comprar</string>
     <string name="buy_action">Comprar</string>
     <string name="allowed_connection_filter">Permitido</string>
-    <string name="vpn_lockdown_notice">Para evitar que apps acessem a internet quando o PCAPdroid não estiver funcionando (p.ex., após uma reinicialização) você pode configurar o PCAPdroid como uma VPN sempre ligada no modo de bloqueio.
-\n
-\nVocê quer abrir as configurações da VPN agora\?</string>
+    <string name="vpn_lockdown_notice">Para evitar que apps acessem a internet quando o PCAPdroid não estiver funcionando (p.ex., após uma reinicialização) você pode configurar o PCAPdroid como uma VPN sempre ligada no modo de bloqueio. \n \nVocê quer abrir as configurações da VPN agora?</string>
     <string name="low_memory">Baixa memória</string>
     <string name="low_memory_info">O app está ficando sem memória, espere travamentos</string>
     <string name="full_payload_disabled">A opção do payload total foi desativada</string>
@@ -221,19 +218,13 @@
     <string name="permission_granted">%1$s permissão foi concedida</string>
     <string name="permission_grant_fail">%1$s a permissão não pôde ser concedida</string>
     <string name="connection_not_found">Não foi possível encontrar a conexão referida</string>
-    <string name="ca_cert_export_failed">Ocorreu um erro durante a exportação do certificado CA
-\n
-\nSe seu dispositivo implementa a iniciação automática ou solução similar para limitar a execução de serviços em segundo plano, certifique-se de incluir <a href="%1$s">PCAPdroid na lista de permitidos</a></string>
+    <string name="ca_cert_export_failed">Ocorreu um erro durante a exportação do certificado CA \n \nSe seu dispositivo implementa a iniciação automática ou solução similar para limitar a execução de serviços em segundo plano, certifique-se de incluir <a href="%1$s">PCAPdroid na lista de permitidos</a></string>
     <string name="geolocation_summary">Mostrar informações sobre o país e o ASN realizando pesquisas offline</string>
     <string name="geo_db_delete">Excluir a base de dados. A geolocalização será desativada</string>
     <string name="action_block">Bloquear</string>
     <string name="action_unblock">Desbloquear</string>
-    <string name="app_intro_geolocation_msg">PCAPdroid pode consultar uma base de dados local para determinar o país de um servidor remoto
-\n
-\nPrimeiro você deve baixar a base de dados com geolocalização em configurações do aplicativo</string>
-    <string name="app_intro_malware_detection">Aumente a segurança do seu dispositivo com a funcionalidade da <a href="%1$s">detecção do malware</a>
-\n
-\nAo usar listas atualizadas de não permitidos, você pode detectar, bloquear e receber alertas sobre as conexões maliciosas em tempo real</string>
+    <string name="app_intro_geolocation_msg">PCAPdroid pode consultar uma base de dados local para determinar o país de um servidor remoto \n \nPrimeiro você deve baixar a base de dados com geolocalização em configurações do aplicativo</string>
+    <string name="app_intro_malware_detection">Aumente a segurança do seu dispositivo com a funcionalidade da <a href="%1$s">detecção do malware</a> \n \nAo usar listas atualizadas de não permitidos, você pode detectar, bloquear e receber alertas sobre as conexões maliciosas em tempo real</string>
     <string name="ip_mode">Endereços IP da VPN</string>
     <string name="ipv4_only">Somente IPv4</string>
     <string name="traffic_dump">Dump do tráfego</string>
@@ -255,9 +246,7 @@
     <string name="string_http_request">Solicitação HTTP</string>
     <string name="websocket">WebSocket</string>
     <string name="welcome_to_pcapdroid">Bem-vindo ao PCAPdroid</string>
-    <string name="app_intro_welcome_msg">PCAPdroid é um aplicativo que respeita sua privacidade e permite rastrear e analisar as conexões feitas pelos apps no seu dispositivo
-\n
-\nAlém disso, permite que você exporte PCAP dump do tráfego, extraia metadados e muito mais!</string>
+    <string name="app_intro_welcome_msg">PCAPdroid é um aplicativo que respeita sua privacidade e permite rastrear e analisar as conexões feitas pelos apps no seu dispositivo \n \nAlém disso, permite que você exporte PCAP dump do tráfego, extraia metadados e muito mais!</string>
     <string name="privacy_first">Privacidade em primeiro lugar</string>
     <string name="country_and_asn">País e ASN</string>
     <string name="install_action">Instalar</string>
@@ -301,10 +290,10 @@
     <string name="invalid_backup">Formato do backup inválido</string>
     <string name="rules_import_success">Importadas %1$d regras</string>
     <string name="no_rules_to_export">Nenhuma regra para exportar</string>
-    <string name="rules_merge_msg">Manter as regras existentes\?</string>
+    <string name="rules_merge_msg">Manter as regras existentes?</string>
     <string name="keep_action">Manter</string>
     <string name="discard_action">Descartar</string>
-    <string name="rules_delete_confirm">Apagar as regras selecionadas\?</string>
+    <string name="rules_delete_confirm">Apagar as regras selecionadas?</string>
     <string name="blocklist">Lista de não permitidos</string>
     <string name="num_configured_rules">Regras configuradas</string>
     <string name="connections_blocked">Conexões bloqueadas</string>
@@ -319,22 +308,14 @@
     <string name="block_private_dns">Bloquear DNS privado</string>
     <string name="mitm_setup_wizard_intro">Este assistente mostrará você como instalar a extensão de mitm do PCAPdroid e autoridade de certificação, que são necessários para realizar a <a href="%1$s">Decriptação do TLS</a></string>
     <string name="app_intro_skip_button">Pular</string>
-    <string name="mitm_setup_wizard_done">O PCAPdroid está pronto para decodificar o tráfego do TLS
-\n
-\nConfira o <a href="%1$s">guia de usuário</a> para saber mais sobre as medidas de segurança que podem impedir a decriptação e como contorná-la</string>
+    <string name="mitm_setup_wizard_done">O PCAPdroid está pronto para decodificar o tráfego do TLS \n \nConfira o <a href="%1$s">guia de usuário</a> para saber mais sobre as medidas de segurança que podem impedir a decriptação e como contorná-la</string>
     <string name="app_intro_next_button">Próximo</string>
     <string name="app_intro_back_button">Voltar</string>
     <string name="app_intro_done_button">Concluído</string>
-    <string name="vpn_setup_msg">PCAPdroid simula uma VPN a fim de capturar o tráfego da rede sem privilégios root.
-\n
-\nPara iniciar a captura, você precisa aceitar o pedido da VPN na próxima tela</string>
-    <string name="app_intro_traffic_inspection">A inspeção de solicitações HTTP, respostas e dados brutos (raw) é muito fácil, graças aos decodificadores integrados
-\n
-\nTem uma conexão criptografada\? Você pode ativar a <a href="%1$s">decriptação do TLS</a> para ver os dados descriptografados</string>
+    <string name="vpn_setup_msg">PCAPdroid simula uma VPN a fim de capturar o tráfego da rede sem privilégios root. \n \nPara iniciar a captura, você precisa aceitar o pedido da VPN na próxima tela</string>
+    <string name="app_intro_traffic_inspection">A inspeção de solicitações HTTP, respostas e dados brutos (raw) é muito fácil, graças aos decodificadores integrados \n \nTem uma conexão criptografada? Você pode ativar a <a href="%1$s">decriptação do TLS</a> para ver os dados descriptografados</string>
     <string name="app_intro_firewall_msg">Com o <a href="%1$s">Firewall</a> integrado, você pode bloquear facilmente o acesso à internet para aplicativos, domínios e países individuais.\n\nCombine isso com a visibilidade de tráfego integrada para obter a ferramenta definitiva para proteger sua privacidade.</string>
-    <string name="app_intro_privacy_msg">O app não implementa nenhuma funcionalidade de rastreamento, análise ou conexão com serviços externos
-\n
-\nComo posso ter certeza\? Confira a <a href="%1$s">política de privacidade</a> e o <a href="%2$s">código-fonte</a></string>
+    <string name="app_intro_privacy_msg">O app não implementa nenhuma funcionalidade de rastreamento, análise ou conexão com serviços externos \n \nComo posso ter certeza? Confira a <a href="%1$s">política de privacidade</a> e o <a href="%2$s">código-fonte</a></string>
     <string name="block_private_dns_summary">Detectar e possivelmente bloquear o DNS privado para inspecionar o tráfego do DNS. Ao desabilitar isso você pode dificultar a análise do tráfego</string>
     <string name="vpn_exemptions">Exceções da VPN</string>
     <string name="vpn_exemptions_summary">Excluir alguns apps da conexão VPN. O tráfego deles não será monitorado</string>
@@ -348,14 +329,10 @@
     <string name="unblock_for_n_hours">Desbloquear por %1$dh</string>
     <string name="block_new_apps">Bloquear apps recém instalados</string>
     <string name="cancel_action">Cancelar</string>
-    <string name="remote_collector_notice">Você configurou o PCAPdroid permitindo o envio de tráfego a um servidor remoto. Aquele servidor será capaz de acessar suas informações confidenciais.
-\n
-\nSe alguém te pediu para fazer isso, provavelmente é uma tentativa de fraude</string>
+    <string name="remote_collector_notice">Você configurou o PCAPdroid permitindo o envio de tráfego a um servidor remoto. Aquele servidor será capaz de acessar suas informações confidenciais. \n \nSe alguém te pediu para fazer isso, provavelmente é uma tentativa de fraude</string>
     <string name="remote_server_warning">Por razões de segurança, não é permitido enviar o tráfego ao servidor remoto \"%1$s\"</string>
     <string name="show_data_action">Mostrar dados</string>
-    <string name="payload_scams_notice">Esta visualização pode conter informações sensíveis, como suas senhas e tokens de acesso.
-\n
-\nNunca forneça estas informações a ninguém, pode ser uma tentativa de fraude</string>
+    <string name="payload_scams_notice">Esta visualização pode conter informações sensíveis, como suas senhas e tokens de acesso. \n \nNunca forneça estas informações a ninguém, pode ser uma tentativa de fraude</string>
     <string name="unblock_for_n_minutes">Desbloquear por %1$dm</string>
     <string name="app_unblocked">O %1$s app foi desbloqueado</string>
     <string name="paid_features_unlocked">Funcionalidades pagas desbloqueadas. Reinicie a captura se estiver funcionando</string>
@@ -613,4 +590,24 @@
     <string name="always_on_vpn_stop_notice">A VPN sempre ativa está ativada para o PCAPdroid, então você precisa parar a captura nas configurações do Android.\n\nDeseja abrir as configurações de VPN agora?</string>
     <string name="auto_update">Atualização automática</string>
     <string name="geo_db_auto_update_summary">Baixar automaticamente a nova base de dados todo mês</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="unlock_token" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
 </resources>

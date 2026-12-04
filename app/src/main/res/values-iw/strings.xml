@@ -260,12 +260,12 @@
     <string name="install_action">התקנה</string>
     <string name="export_action">ייצוא</string>
     <string name="export_ellipsis">ייצוא…</string>
-    <string name="install_the_mitm_addon">התקן את <a href='%1$s'>תוספת ה-mitm</a> של PCAPdroid</string>
+    <string name="install_the_mitm_addon">התקן את <a href="%1$s">תוספת ה-mitm</a> של PCAPdroid</string>
     <string name="mitm_addon_not_available">פענוח TLS דורש את תוספת ה-mitm של PCAPdroid, שאינה זמינה בגרסה זו</string>
     <string name="export_ca_certificate">ייצא את תעודת ה-CA של PCAPdroid, ואז פתח את הגדרות \"הצפנה ואישורים\" ב-Android ובחר להתקין אותה כ\"אישור CA\"</string>
     <string name="install_ca_certificate">התקן את תעודת ה-CA של PCAPdroid ובחר \"VPN ואפליקציות\". Android יבקש את נעילת המסך או את הסיסמה</string>
     <string name="checking_the_certificate">בודק את האישור…</string>
-    <string name="ca_cert_export_failed">אירעה שגיאה בייצוא תעודת ה-CA\n\nאם המכשיר שלך מריץ תוכנה כמו Autostart שמגבילה שירותי רקע, הוסף את <a href='%1$s'>PCAPdroid לרשימת ההיתר</a></string>
+    <string name="ca_cert_export_failed">אירעה שגיאה בייצוא תעודת ה-CA\n\nאם המכשיר שלך מריץ תוכנה כמו Autostart שמגבילה שירותי רקע, הוסף את <a href="%1$s">PCAPdroid לרשימת ההיתר</a></string>
     <string name="cert_exported_now_installed">האישור יוצא, כעת יש להתקין אותו מהגדרות Android</string>
     <string name="cert_installed_correctly">תעודת ה-CA מותקנת</string>
     <string name="cert_reinstall_required">תעודת ה-CA אינה מותקנת, יש להריץ את אשף הגדרת ה-mitm</string>
@@ -344,8 +344,8 @@
     <string name="block_quick">חסימת QUIC</string>
     <string name="block_private_dns">חסימת DNS פרטי</string>
     <string name="block_private_dns_summary">זיהוי ואולי חסימה של DNS פרטי כדי לבדוק תעבורת DNS. השבתת האפשרות עלולה להפריע לניתוח התעבורה</string>
-    <string name="mitm_setup_wizard_intro">אשף זה ילווה אותך בהתקנת תוספת ה-mitm של PCAPdroid ורשות האישורים, הנדרשות לביצוע <a href='%1$s'>פענוח TLS</a></string>
-    <string name="mitm_setup_wizard_done">PCAPdroid מוכן כעת לפענוח תעבורת TLS\n\nעיין ב<a href='%1$s'>מדריך למשתמש</a> כדי ללמוד על אמצעי האבטחה שעלולים למנוע פענוח וכיצד לעקוף אותם</string>
+    <string name="mitm_setup_wizard_intro">אשף זה ילווה אותך בהתקנת תוספת ה-mitm של PCAPdroid ורשות האישורים, הנדרשות לביצוע <a href="%1$s">פענוח TLS</a></string>
+    <string name="mitm_setup_wizard_done">PCAPdroid מוכן כעת לפענוח תעבורת TLS\n\nעיין ב<a href="%1$s">מדריך למשתמש</a> כדי ללמוד על אמצעי האבטחה שעלולים למנוע פענוח וכיצד לעקוף אותם</string>
     <string name="welcome_to_pcapdroid">ברוכים הבאים ל-PCAPdroid</string>
     <string name="app_intro_next_button">הבא</string>
     <string name="app_intro_skip_button">דלג</string>
@@ -353,14 +353,14 @@
     <string name="app_intro_done_button">סיום</string>
     <string name="app_intro_welcome_msg">PCAPdroid היא אפליקציה שומרת פרטיות שמאפשרת לעקוב אחרי החיבורים שהאפליקציות במכשיר מבצעות ולנתח אותם\n\nבנוסף, היא מאפשרת לייצא קובץ PCAP של התעבורה, לחלץ מטא-נתונים ועוד!</string>
     <string name="privacy_first">הפרטיות תחילה</string>
-    <string name="app_intro_privacy_msg">האפליקציה אינה משתמשת בשום תכונות מעקב, אנליטיקה או דיווח לשרת חיצוני\n\nאיך אפשר להיות בטוח? עיין ב<a href='%1$s'>מדיניות הפרטיות</a> וב<a href='%2$s'>קוד המקור</a> שלה</string>
+    <string name="app_intro_privacy_msg">האפליקציה אינה משתמשת בשום תכונות מעקב, אנליטיקה או דיווח לשרת חיצוני\n\nאיך אפשר להיות בטוח? עיין ב<a href="%1$s">מדיניות הפרטיות</a> וב<a href="%2$s">קוד המקור</a> שלה</string>
     <string name="country_and_asn">מדינה ו-ASN</string>
     <string name="app_intro_geolocation_msg">PCAPdroid יכולה לשאול מסד נתונים מקומי כדי לקבוע את המדינה של שרת מרוחק\n\nתחילה עליך להוריד את מסד נתוני המיקום מהגדרות האפליקציה</string>
     <string name="vpn_setup_msg">PCAPdroid מדמה VPN כדי ללכוד את תעבורת הרשת ללא root.\n\nכדי להתחיל את הלכידה, עליך לאשר את בקשת ה-VPN במסך הבא.\n\n<b>שימו לב:</b> כדי להמשיך, יש להשבית כל VPN תמידי מוגדר בהגדרות Android</string>
-    <string name="app_intro_traffic_inspection">בדיקת בקשות ותגובות HTTP ונתונים גולמיים היא קלה הודות למפענחים המובנים\n\nיש לך חיבור מוצפן? ניתן להפעיל את <a href='%1$s'>פענוח ה-TLS</a> כדי לקבל את הנתונים המפוענחים</string>
-    <string name="app_intro_firewall_msg">עם <a href='%1$s'>חומת האש</a> המובנית ניתן לחסום בקלות גישה לאינטרנט לאפליקציות, לדומיינים ולמדינות בודדות\n\nשלב זאת עם הנראות המובנית של התעבורה כדי לקבל את הכלי האולטימטיבי להגנת הפרטיות</string>
-    <string name="app_intro_malware_detection">שפר את אבטחת המכשיר עם תכונת <a href='%1$s'>זיהוי התוכנות הזדוניות</a>\n\nבאמצעות רשימות חסימה מעודכנות, היא מזהה, חוסמת ומתריעה על חיבורים זדוניים בזמן אמת</string>
-    <string name="app_intro_traffic_dump">PCAPdroid מציעה <a href='%1$s'>מספר דרכים</a> לשמור את התעבורה בפורמט PCAP הסטנדרטי לניתוח נוסף\n\nבאמצעות <a href='%2$s'>אפשרות ההרחבות של PCAPdroid</a> ניתן להוסיף שמות אפליקציות למנות ולהציג אותם ב-Wireshark</string>
+    <string name="app_intro_traffic_inspection">בדיקת בקשות ותגובות HTTP ונתונים גולמיים היא קלה הודות למפענחים המובנים\n\nיש לך חיבור מוצפן? ניתן להפעיל את <a href="%1$s">פענוח ה-TLS</a> כדי לקבל את הנתונים המפוענחים</string>
+    <string name="app_intro_firewall_msg">עם <a href="%1$s">חומת האש</a> המובנית ניתן לחסום בקלות גישה לאינטרנט לאפליקציות, לדומיינים ולמדינות בודדות\n\nשלב זאת עם הנראות המובנית של התעבורה כדי לקבל את הכלי האולטימטיבי להגנת הפרטיות</string>
+    <string name="app_intro_malware_detection">שפר את אבטחת המכשיר עם תכונת <a href="%1$s">זיהוי התוכנות הזדוניות</a>\n\nבאמצעות רשימות חסימה מעודכנות, היא מזהה, חוסמת ומתריעה על חיבורים זדוניים בזמן אמת</string>
+    <string name="app_intro_traffic_dump">PCAPdroid מציעה <a href="%1$s">מספר דרכים</a> לשמור את התעבורה בפורמט PCAP הסטנדרטי לניתוח נוסף\n\nבאמצעות <a href="%2$s">אפשרות ההרחבות של PCAPdroid</a> ניתן להוסיף שמות אפליקציות למנות ולהציג אותם ב-Wireshark</string>
     <string name="permission_granted">ניתנה הרשאת %1$s</string>
     <string name="permission_grant_fail">לא ניתן היה לקבל הרשאת %1$s</string>
     <string name="connection_not_found">לא נמצא החיבור המבוקש</string>
@@ -400,13 +400,13 @@
     <string name="tls_decryption_with_root_msg">היכולת להריץ פענוח TLS עם root היא תכונה ניסיונית. להלן רשימת הבאגים הידועים:\n\n- ב-PCAPdroid תראה את התעבורה כאילו נוצרה על ידי אפליקציית תוספת ה-mitm במקום האפליקציה המקורית\n\n- שמירה של יומן מפתחות ה-SSL אינה נתמכת\n\n- כאשר מוגדר מסנן אפליקציה, הפענוח יתבצע רק עבור אפליקציית היעד, אך PCAPdroid עדיין תציג את התעבורה של האפליקציות האחרות\n\n- אם הלכידה לא מצליחה להתחיל, ודא שאכן ניתן להריץ את פקודת iptables כ-root (למשל דרך termux)\n\n- ייתכן שזה לא יעבוד ב-Android 12 ואילך\n\n- אם פועלת אפליקציית VPN, יש לבחור אפליקציה מסוימת לפענוח או להחריג את תוספת ה-mitm של PCAPdroid מה-VPN, אחרת התעבורה תיכנס ללולאה\n</string>
     <string name="unlock_token_summary">אסימון שמאפשר לפתוח את התכונות בתשלום בגרסאות של האפליקציה שאינן מ-Google Play (למשל F-Droid/GitHub)</string>
     <string name="unlock_token_error">לא ניתן היה לבקש אסימון פתיחה [%1$d]: %2$s</string>
-    <string name="access_paid_features_msg">עיין ב<a href='%1$s'>מדריך למשתמש</a> כדי ללמוד כיצד לגשת לתכונות בתשלום</string>
+    <string name="access_paid_features_msg">עיין ב<a href="%1$s">מדריך למשתמש</a> כדי ללמוד כיצד לגשת לתכונות בתשלום</string>
     <string name="license_service_unavailable">שירות הרישיונות של PCAPdroid אינו זמין כרגע. נסה שוב בעוד מספר דקות</string>
     <string name="requesting_unlock_token">מבקש אסימון פתיחה, אנא המתן</string>
     <string name="show_action">הצג</string>
     <string name="show_connection">הצג חיבור</string>
     <string name="show_system_apps">הצג אפליקציות מערכת</string>
-    <string name="unlock_token_msg1">זהו אסימון הפתיחה שלך. רשום אותו, מכיוון שתזדקק לו <a href='%1$s'>כדי ליצור קודי רישיון</a></string>
+    <string name="unlock_token_msg1">זהו אסימון הפתיחה שלך. רשום אותו, מכיוון שתזדקק לו <a href="%1$s">כדי ליצור קודי רישיון</a></string>
     <string name="paid_feature">תכונה בתשלום</string>
     <string name="firewall_purchase_msg">רכוש את התכונה <i>%1$s</i> כדי להתחיל לחסום חיבורים</string>
     <string name="feature_unavailable">התכונה \"%1$s\" אינה זמינה</string>
@@ -527,7 +527,7 @@
     <string name="errno_ehostunreach">אין נתיב למארח</string>
     <string name="errno_ehostunreach_msg">המערכת אינה מוצאת נתיב למארח היעד</string>
     <string name="dns_conn_info">DNS מתרגם שם דומיין לכתובת IP. הנתונים עצמם מוחלפים בדרך כלל בחיבורי HTTPS/TLS עוקבים</string>
-    <string name="tls_conn_info">תעבורת TLS/HTTPS מוצפנת. כדי לבדוק אותה יש לפענח אותה. עיין ב<a href='%1$s'>מדריך למשתמש</a> של PCAPdroid לפרטים</string>
+    <string name="tls_conn_info">תעבורת TLS/HTTPS מוצפנת. כדי לבדוק אותה יש לפענח אותה. עיין ב<a href="%1$s">מדריך למשתמש</a> של PCAPdroid לפרטים</string>
     <string name="tls_decryption_unsupported_target">פענוח TLS דורש Android 7 ואילך ומכשיר x86_64/aarch64</string>
     <string name="filename_prefix">תחילית שם קובץ</string>
     <string name="filename_prefix_description">הגדרת התחילית של הקבצים ש-PCAPdroid מייצאת, למשל קבצי PCAP</string>
@@ -591,4 +591,24 @@
     <string name="always_on_vpn_stop_notice">VPN תמידי מופעל עבור PCAPdroid, ולכן עליך לעצור את הלכידה מהגדרות Android.\n\nלפתוח את הגדרות ה-VPN כעת?</string>
     <string name="auto_update">עדכון אוטומטי</string>
     <string name="geo_db_auto_update_summary">הורדה אוטומטית של מסד הנתונים החדש מדי חודש</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="unlock_token" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
 </resources>

@@ -7,7 +7,7 @@
     <string name="dns_server">Serveur DNS</string>
     <string name="notification_msg">%1$s capturés, %2$s connexions</string>
     <string name="title_activity_settings">Paramètres</string>
-    <string name="collector_info">Collecteur UDP : %1$s:%2$d</string>
+    <string name="collector_info">Collecteur UDP : %1$s:%2$d</string>
     <string name="rcvd_and_sent">%1$s reçus – %2$s envoyés</string>
     <string name="query">Requête</string>
     <string name="host">Hôte</string>
@@ -38,7 +38,7 @@
     <string name="apps">Applis</string>
     <string name="cannot_write_file">Impossible d\'écrire le fichier</string>
     <string name="share">Partager</string>
-    <string name="pcap_file_action">Trafic enregistré dans le fichier « %1$s » (%2$s)</string>
+    <string name="pcap_file_action">Trafic enregistré dans le fichier « %1$s » (%2$s)</string>
     <string name="delete_error">Impossible de supprimer le fichier</string>
     <string name="capture_running">Capture en cours</string>
     <string name="first_seen">Début</string>
@@ -52,13 +52,13 @@
     <string name="app_language">Langue</string>
     <string name="system_default">Paramètre par défaut du système</string>
     <string name="no_activity_file_selection">Aucune application trouvée pour gérer la sélection des fichiers</string>
-    <string name="file_saved_with_name">Fichier enregistré sous le nom de « %1$s »</string>
+    <string name="file_saved_with_name">Fichier enregistré sous le nom de « %1$s »</string>
     <string name="donate">Faire un don</string>
     <string name="search">Recherche…</string>
     <string name="app_val">Appli : %1$s</string>
-    <string name="ip_address_val">Adresse IP : %1$s</string>
-    <string name="host_val">Hôte : %1$s</string>
-    <string name="protocol_val">Protocole : %1$s</string>
+    <string name="ip_address_val">Adresse IP : %1$s</string>
+    <string name="host_val">Hôte : %1$s</string>
+    <string name="protocol_val">Protocole : %1$s</string>
     <string name="hide">Masquer…</string>
     <string name="n_selected">%1$d sélectionnés</string>
     <string name="select_all">Tout sélectionner</string>
@@ -87,7 +87,7 @@
     <string name="unknown_app">Inconnue</string>
     <string name="search_apps">Chercher des applis</string>
     <string name="pcap_file">Fichier PCAP</string>
-    <string name="disconnect_vpn_confirm">Déconnecter l\'application VPN active et continuer \?</string>
+    <string name="disconnect_vpn_confirm">Déconnecter l\'application VPN active et continuer ?</string>
     <string name="version">Version</string>
     <string name="loading_apps">Chargement des applis…</string>
     <string name="close_nav_drawer">Fermer le menu</string>
@@ -113,8 +113,7 @@
     <string name="unknown_app_info">\"Inconnu\" signale les connexions où l\'application n\'a pu être déterminée</string>
     <string name="netd_app_info">Le démon système qui gère de la résolution DNS</string>
     <string name="target_sdk">SDK cible</string>
-    <string name="ctrl_consent">Une application voudrait capturer le trafic de l\'appareil.
-\nRefusez si vous n\'est pas sûr(e)</string>
+    <string name="ctrl_consent">Une application voudrait capturer le trafic de l\'appareil. \nRefusez si vous n\'est pas sûr(e)</string>
     <string name="pending_transaction">Veuillez terminer votre transaction pour débloquer cette fonctionnalité</string>
     <string name="ctrl_consent_title">Requête de contrôle de PCAPdroid</string>
     <string name="security">Sécurité</string>
@@ -227,7 +226,7 @@
     <string name="decrypted">Décrypté</string>
     <string name="decryption">Décryption</string>
     <string name="not_decryptable">Ne peut pas être décrypté</string>
-    <string name="decryption_filter">Statut : %1$s</string>
+    <string name="decryption_filter">Statut : %1$s</string>
     <string name="network_traffic">Trafic</string>
     <string name="warn_no_app_data">Aucune donnée de l\'app n\'a été echangée</string>
     <string name="hexdump">En hexadécimal</string>
@@ -250,8 +249,8 @@
     <string name="discard_action">Ignorer</string>
     <string name="blocklist">Liste des blocages</string>
     <string name="no_rules_to_export">Aucune règle à exporter</string>
-    <string name="rules_merge_msg">Garder les règles existantes \?</string>
-    <string name="rules_delete_confirm">Supprimer les règles sélectionnées \?</string>
+    <string name="rules_merge_msg">Garder les règles existantes ?</string>
+    <string name="rules_delete_confirm">Supprimer les règles sélectionnées ?</string>
     <string name="action_block">Bloquer</string>
     <string name="app_info">Infos de l\'App</string>
     <string name="connections_blocked">Connexions bloquées</string>
@@ -306,9 +305,7 @@
     <string name="block_quick">Bloquer QUIC</string>
     <string name="paid_feature">Fonctionnalité payante</string>
     <string name="firewall_purchase_msg">Achetez la fonctionnalité <i>%1$s</i> pour commencer à bloquer des connexions</string>
-    <string name="app_intro_geolocation_msg">PCAPdroid peut demander à une base de données locale le pays du serveur distant
-\n
-\nVous devez d\'abord télécharger cette base de géolocalisation depuis les préférences de l\'application</string>
+    <string name="app_intro_geolocation_msg">PCAPdroid peut demander à une base de données locale le pays du serveur distant \n \nVous devez d\'abord télécharger cette base de géolocalisation depuis les préférences de l\'application</string>
     <string name="install_the_mitm_addon">Installer <a href="%1$s">le greffon mitm</a> de PCAPdroid</string>
     <string name="app_blocked_info">L\'application %1$s a été bloquée par le pare-feu</string>
     <string name="paid_features_unlocked">Les fonctionnalités payantes ont été débloquées. Relancez la capture si déjà lancée</string>
@@ -321,9 +318,7 @@
     <string name="remote_server_warning">Pour des raisons de sécurité, envoyer du trafic au serveur distant \"%1$s\" n\'est pas autorisé</string>
     <string name="vpn_setup_msg">PCAPdroid simule un VPN pour pouvoir capturer le trafic réseau sans être root. \n \nPour lancer la capture, vous devez accepter la requête VPN de la page suivante.\n\n<b>NOTE:</b> pour continuer, désactivez tout \"VPN permanent\" que vous auriez configuré depuis les paramètres Android</string>
     <string name="vpn_exemptions_summary">Exclure certaines applications de la connexion VPN. Leur trafic ne pourra pas être suivi</string>
-    <string name="payload_scams_notice">Cette vue peut contenir des informations sensibles, comme des mots de passe ou des jetons d\'accès.
-\n
-\nNe montrer jamais cette vue à qui que ce soit, cela peut être une tentative d\'arnaque</string>
+    <string name="payload_scams_notice">Cette vue peut contenir des informations sensibles, comme des mots de passe ou des jetons d\'accès. \n \nNe montrer jamais cette vue à qui que ce soit, cela peut être une tentative d\'arnaque</string>
     <string name="app_log">Log</string>
     <string name="no_data">Pas de données</string>
     <string name="malware_whitelist_action">Liste blanche (malware) …</string>
@@ -356,25 +351,25 @@
     <string name="rule_exists">Règle déjà définie</string>
     <string name="pcapng_format">Format Pcapng</string>
     <string name="ip_address">Adresse IP</string>
-    <string name="reset_stats_confirm">Voulez-vous réellement remettre les statistiques à zéro ?</string>
+    <string name="reset_stats_confirm">Voulez-vous réellement remettre les statistiques à zéro ?</string>
     <string name="pcapng_format_summary">Exporter les paquets au format Pcapng, qui est plus flexible et permet d\'intégrer des secrets de déchiffrement TLS</string>
     <string name="connection_error">Erreur de connexion: %1$s</string>
     <string name="qr_purchase_required">Achetez un jeton de déverrouillage pour poursuivre l’activation via le QR code</string>
     <string name="sort_by">Trier par</string>
-    <string name="qr_license_confirm">Voulez-vous générer une licence pour l\'appareil \"%1$s\" en utilisant le jeton de déverrouillage suivant ?</string>
+    <string name="qr_license_confirm">Voulez-vous générer une licence pour l\'appareil \"%1$s\" en utilisant le jeton de déverrouillage suivant ?</string>
     <string name="invalid_license">Licence invalide</string>
     <string name="activate_via_qr_code">Activer par QR code</string>
     <string name="qr_info_text">Installez PCAPdroid depuis Google Play et scannez ce QR code</string>
     <string name="remove_from_fw_whitelist">Supprimer de la liste autorisée du pare-feu</string>
     <string name="destination_port">Port de destination</string>
-    <string name="items_delete_confirm">Supprimer les éléments sélectionnés ?</string>
+    <string name="items_delete_confirm">Supprimer les éléments sélectionnés ?</string>
     <string name="ip_address_or_cidr">Adresse IP / CIDR</string>
     <string name="dns_servers">Serveurs DNS</string>
     <string name="ipv4_dns_server">Serveur DNS IPv4</string>
     <string name="ipv6_dns_server">Serveur DNS IPv6</string>
     <string name="use_system_dns_summary">Utiliser les serveurs DNS du système si possible</string>
     <string name="total_bytes">Nombre total d\'octets</string>
-    <string name="many_rules_warning">Vous essayez d\'importer de nombreuses règles, ce qui pourrait rendre l\'application non réactive lors de certaines interactions. Voulez-vous vraiment continuer ?</string>
+    <string name="many_rules_warning">Vous essayez d\'importer de nombreuses règles, ce qui pourrait rendre l\'application non réactive lors de certaines interactions. Voulez-vous vraiment continuer ?</string>
     <string name="write_ext_storage_failed">Échec de l\'écriture sur le stockage externe. Consultez le journal de l\'application pour plus de détails</string>
     <string name="username">Nom d\'utilisateur</string>
     <string name="password">Mot de passe</string>
@@ -387,7 +382,7 @@
     <string name="generate_api_key">Générer une clé d\'API</string>
     <string name="show_api_key">Montrer la clé d\'API</string>
     <string name="api_key">Clé d\'API</string>
-    <string name="api_key_discard_confirm">Voulez-vous vraiment révoquer la clé d\'API actuelle et en générer une nouvelle ?</string>
+    <string name="api_key_discard_confirm">Voulez-vous vraiment révoquer la clé d\'API actuelle et en générer une nouvelle ?</string>
     <string name="malicious_connections_notice">Les listes noires peuvent contenir des faux positifs. Assurez-vous de vérifier la réputation de l\'adresse IP/du domaine en ligne. Vous pouvez exclure des faux positifs par une liste blanche de logiciels malveillants</string>
     <string name="export_ca_certificate">Exporter le certificat du CA de PCAPdroid, puis ouvrez les paramètres Android \"Chiffrement et identifiants\" et choisissez \"Installer un certificat\" en tant que \"Certificat CA\"</string>
     <string name="tcp_collector_info">Collecteur TCP : %1$s:%2$d</string>
@@ -434,14 +429,7 @@
     <string name="port_map_exemptions_help">Sélectionnez les applications à exclure de la redirection de port. Pour éviter les boucles de trafic, vous devriez exclure les applications qui doivent joindre leurs serveurs d\'origine pour s\'initialiser (p. ex. les résolveurs DNS-over-HTTPS)</string>
     <string name="block_new_apps">Bloquer les applications récemment installées</string>
     <string name="remote_collector_notice">Vous avez configuré PCAPdroid pour envoyer le trafic à un serveur distant. Le serveur pourra accéder à vos informations sensibles.\n\nSi quelqu\'un vous a demandé de faire cela, il s\'agit probablement d\'une tentative d\'arnaque</string>
-    <string name="tls_decryption_with_root_msg">La possibilité d\'exécuter le décryptage TLS avec un accès root est une fonctionnalité expérimentale. Voici la liste des bogues connus :\n\n
-- dans PCAPdroid, vous verrez le trafic tel qu\'il a été généré par l\'application greffon mitm à la place de l\'application d\'origine\n
-- l\'extraction du keylog SSL n\'est pas prise en charge\n
-- lorsqu\'un filtre d\'application est défini, le décryptage ne se produira que pour l\'application ciblée, mais PCAPdroid affichera tout de même le trafic des autres applications\n
-- si la capture ne démarre pas, assurez-vous que vous pouvez réellement exécuter la commande iptables en root (p. ex. via termux)\n
-- cela peut ne pas fonctionner sur Android 12 et versions ultérieures\n
-- si une application VPN est en cours d\'exécution, vous devez soit cibler une application spécifique pour le décryptage, soit exclure le greffon mitm de PCAPdroid du VPN, sinon le trafic tournera en boucle
-</string>
+    <string name="tls_decryption_with_root_msg">La possibilité d\'exécuter le décryptage TLS avec un accès root est une fonctionnalité expérimentale. Voici la liste des bogues connus :\n\n - dans PCAPdroid, vous verrez le trafic tel qu\'il a été généré par l\'application greffon mitm à la place de l\'application d\'origine\n - l\'extraction du keylog SSL n\'est pas prise en charge\n - lorsqu\'un filtre d\'application est défini, le décryptage ne se produira que pour l\'application ciblée, mais PCAPdroid affichera tout de même le trafic des autres applications\n - si la capture ne démarre pas, assurez-vous que vous pouvez réellement exécuter la commande iptables en root (p. ex. via termux)\n - cela peut ne pas fonctionner sur Android 12 et versions ultérieures\n - si une application VPN est en cours d\'exécution, vous devez soit cibler une application spécifique pour le décryptage, soit exclure le greffon mitm de PCAPdroid du VPN, sinon le trafic tournera en boucle</string>
     <string name="unlock_token_summary">Un jeton qui peut être utilisé pour débloquer les fonctionnalités payantes dans les versions de l\'application hors Google Play (p. ex. F-Droid/Github)</string>
     <string name="show_connection">Afficher la connexion</string>
     <string name="show_system_apps">Afficher les applications système</string>
@@ -490,7 +478,7 @@
     <string name="root_capture_pcapd_start_failure">Échec du démarrage de la capture. Assurez-vous d\'accorder l\'accès root à PCAPdroid</string>
     <string name="pcap_read_error">Erreur lors de la lecture du fichier de capture. Consultez le journal pour plus de détails</string>
     <string name="pcap_file_load_aborted">Chargement de la capture annulé</string>
-    <string name="host_resolution_failed">"Impossible de résoudre l\'hôte %1$s</string>
+    <string name="host_resolution_failed">Impossible de résoudre l\'hôte %1$s</string>
     <string name="pcapdroid_trailer_notice">Pour afficher les applications réelles au lieu de « %1$s », assurez-vous d\'activer l\'option « %2$s » avant de générer l\'extraction</string>
     <string name="decryption_info_no_rule">Pour décrypter cette connexion, créez une règle de décryptage depuis le menu latéral gauche ou depuis le menu contextuel de la liste des connexions</string>
     <string name="tls_decryption_no_rules_notice">Le décryptage TLS n\'est appliqué qu\'aux connexions qui correspondent aux règles configurées. Voulez-vous créer des règles de décryptage maintenant ?</string>
@@ -602,4 +590,24 @@
     <string name="always_on_vpn_stop_notice">Le VPN permanent est activé pour PCAPdroid, vous devez donc arrêter la capture depuis les paramètres Android.\n\nVoulez-vous ouvrir les paramètres VPN maintenant ?</string>
     <string name="auto_update">Mise à jour automatique</string>
     <string name="geo_db_auto_update_summary">Télécharger automatiquement la nouvelle base de données chaque mois</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="unlock_token" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
 </resources>

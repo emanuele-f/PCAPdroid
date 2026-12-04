@@ -92,7 +92,7 @@
     <string name="host_val">主机: %1$s</string>
     <string name="protocol_val">协议: %1$s</string>
     <string name="hide">隐藏…</string>
-    <string name="n_selected">选中了 %1$d </string>
+    <string name="n_selected">选中了 %1$d</string>
     <string name="select_all">选择全部</string>
     <string name="app_details">应用详情</string>
     <string name="package_name">包名</string>
@@ -110,8 +110,7 @@
     <string name="packets_dropped">丢弃的数据包</string>
     <string name="capture_prefs">捕获</string>
     <string name="pending_transaction">请完成您的交易以兑换此功能</string>
-    <string name="ctrl_consent">一个应用程序想要捕获你的设备流量。
-\n如果你不确定，最好拒绝</string>
+    <string name="ctrl_consent">一个应用程序想要捕获你的设备流量。 \n如果你不确定，最好拒绝</string>
     <string name="deny">拒绝</string>
     <string name="allow">允许</string>
     <string name="ctrl_consent_title">PCAPdroid 控制请求</string>
@@ -137,7 +136,7 @@
     <string name="status_filter">HTTP 状态: %1$s</string>
     <string name="not_hidden_filter">未隐藏</string>
     <string name="copy_action">复制…</string>
-    <string name="url_val">"URL：%1$s"</string>
+    <string name="url_val">URL：%1$s</string>
     <string name="show_me">让我看看</string>
     <string name="hint">提示</string>
     <string name="once">一次</string>
@@ -157,7 +156,7 @@
     <string name="status_outdated">已过期</string>
     <string name="status_not_loaded">未加载</string>
     <string name="status_uptodate">已是最新</string>
-    <string name="blacklist_type">"类型：%1$s"</string>
+    <string name="blacklist_type">类型：%1$s</string>
     <string name="blacklist_type_ip">IP 黑名单</string>
     <string name="blacklist_type_domain">域名黑名单</string>
     <string name="n_rules">%1$s 条规则</string>
@@ -285,46 +284,28 @@
     <string name="geo_db_delete">删除数据库。定位将被关闭</string>
     <string name="no_rules_to_export">无规则可导出</string>
     <string name="keep_action">保留</string>
-    <string name="app_intro_traffic_inspection">由于内置的解码器，检查 HTTP 请求、响应和原始数据很容易
-\n
-\n加密连接怎么办？你可以启用<a href="%1$s">TLS 解密</a>获得解密的数据</string>
+    <string name="app_intro_traffic_inspection">由于内置的解码器，检查 HTTP 请求、响应和原始数据很容易 \n \n加密连接怎么办？你可以启用<a href="%1$s">TLS 解密</a>获得解密的数据</string>
     <string name="app_intro_firewall_msg">借助集成的<a href="%1$s">防火墙</a>，你可轻松阻止单个应用联网，以及对域名和国家/地区的互联网访问\n \n将此与内置的流量可见性相结合，以获得保护你隐私的终极工具</string>
-    <string name="app_intro_malware_detection">借助 <a href="%1$s">恶意软件检测</a>功能增强你设备的安全性
-\n
-\n通过使用最新的黑名单，它可以实时检测、阻止和警告恶意连接</string>
+    <string name="app_intro_malware_detection">借助 <a href="%1$s">恶意软件检测</a>功能增强你设备的安全性 \n \n通过使用最新的黑名单，它可以实时检测、阻止和警告恶意连接</string>
     <string name="app_intro_traffic_dump">PCAPdroid 提供<a href="%1$s">多种方式</a>以标准的 PCAP 格式转储流量，以便深入分析 \n \n通过 <a href="%2$s"> PCAPdroid 扩展选项</a>，可以向数据包添加应用名称，并在 Wireshark 中显示它们</string>
-    <string name="app_intro_welcome_msg">PCAPdroid 是一款隐私友好的应用，允许你追踪并分析你设备中应用所作的连接
-\n
-\n此外，它允许你导出流量的 PCAP 转储，提取元数据及其他更多功能！</string>
+    <string name="app_intro_welcome_msg">PCAPdroid 是一款隐私友好的应用，允许你追踪并分析你设备中应用所作的连接 \n \n此外，它允许你导出流量的 PCAP 转储，提取元数据及其他更多功能！</string>
     <string name="privacy_first">隐私优先</string>
-    <string name="app_intro_privacy_msg">本应用没有使用任何跟踪、分析，也不会进行与流量分析无关的网络连接
-\n
-\n如何确定所言非虚？您可检视其 <a href="%1$s">隐私政策</a>和<a href="%2$s">源代码</a></string>
+    <string name="app_intro_privacy_msg">本应用没有使用任何跟踪、分析，也不会进行与流量分析无关的网络连接 \n \n如何确定所言非虚？您可检视其 <a href="%1$s">隐私政策</a>和<a href="%2$s">源代码</a></string>
     <string name="country_and_asn">国家和 ASN</string>
-    <string name="app_intro_geolocation_msg">PCAPdroid 可查询本地数据库确定远程服务器所在国家或地区
-\n
-\n你必须先从应用设置下载地理位置数据库</string>
-    <string name="vpn_setup_msg">PCAPdroid 模拟 VPN，以便在没有获取根权限的情况下捕获网络流量。
-\n
-\n要开始捕获流量，你需要在下一个屏幕中接受 VPN 请求。
-\n
-\n<b>注：</b>要继续下一步，请在 Android 设置中禁用“始终启用 VPN”</string>
+    <string name="app_intro_geolocation_msg">PCAPdroid 可查询本地数据库确定远程服务器所在国家或地区 \n \n你必须先从应用设置下载地理位置数据库</string>
+    <string name="vpn_setup_msg">PCAPdroid 模拟 VPN，以便在没有获取根权限的情况下捕获网络流量。 \n \n要开始捕获流量，你需要在下一个屏幕中接受 VPN 请求。 \n \n<b>注：</b>要继续下一步，请在 Android 设置中禁用“始终启用 VPN”</string>
     <string name="netd_block_missed">此连接由 netd 发起，因此无法被拦截</string>
     <string name="firewall_summary">阻断应用联网，配置特定域和 IP 地址规则。仅适用于非 root 捕获</string>
     <string name="block_private_dns_summary">检测并可能阻止私人 DNS 来检查 DNS 流量。禁用此选项会妨碍流量分析</string>
     <string name="app_intro_next_button">下一步</string>
     <string name="app_intro_done_button">完毕</string>
-    <string name="ca_cert_export_failed">导出 CA 证书时出错
-\n
-\n如果你的设备部署了 Autostart 或类似软件来限制后台服务执行，请确保将 <a href="%1$s">PCAPdroid 加入白名单</a></string>
+    <string name="ca_cert_export_failed">导出 CA 证书时出错 \n \n如果你的设备部署了 Autostart 或类似软件来限制后台服务执行，请确保将 <a href="%1$s">PCAPdroid 加入白名单</a></string>
     <string name="block_quick">拦截 QUIC</string>
     <string name="block_private_dns">拦截私人 DNS</string>
     <string name="no_root_firewall">非 root 防火墙</string>
     <string name="mitm_setup_wizard_intro">该向导将指导你安装 PCAPdroid mitm 附加组件和证书颁发机构。需要这两样东西才能执行 <a href="%1$s">TLS 解密</a></string>
     <string name="welcome_to_pcapdroid">欢迎来到 PCAPdroid</string>
-    <string name="mitm_setup_wizard_done">PCAPDroid 已准备好解密 TLS 流量
-\n
-\n查看 <a href="%1$s">用户指南</a>了解更多可能防止解密的安全措施，以及如何绕过这些措施</string>
+    <string name="mitm_setup_wizard_done">PCAPDroid 已准备好解密 TLS 流量 \n \n查看 <a href="%1$s">用户指南</a>了解更多可能防止解密的安全措施，以及如何绕过这些措施</string>
     <string name="app_intro_skip_button">跳过</string>
     <string name="app_intro_back_button">返回</string>
     <string name="permission_granted">已授予 %1$s 权限</string>
@@ -338,9 +319,7 @@
     <string name="low_memory">内存不足</string>
     <string name="full_payload_disabled">完整载荷选项已被禁用</string>
     <string name="heap_usage">堆使用</string>
-    <string name="vpn_lockdown_notice">为了防止应用在 PCAPdroid 未运行时（例如重启后）访问互联网，你可以将 PCAPdroid 设为锁定模式下“永远开启的VPN”。
-\n
-\n你现在要打开 VPN 设置吗？</string>
+    <string name="vpn_lockdown_notice">为了防止应用在 PCAPdroid 未运行时（例如重启后）访问互联网，你可以将 PCAPdroid 设为锁定模式下“永远开启的VPN”。 \n \n你现在要打开 VPN 设置吗？</string>
     <string name="ip_mode">VPN IP 地址</string>
     <string name="ipv4_only">仅 IPv4</string>
     <string name="ipv6_only">仅 IPv6</string>
@@ -357,14 +336,10 @@
     <string name="show_only_cleartext">明文连接</string>
     <string name="notifications_notice">该应用程序使用通知在发生异常事件时发送警报。 在下一个屏幕授予它发送通知的权限</string>
     <string name="remote_server_warning">出于安全原因，不允许将流量发送到远程服务器“%1$s”</string>
-    <string name="payload_scams_notice">这个视图可能包含敏感信息，比如密码和访问令牌。
-\n
-\n千万不要把这个信息透露给任何人，这可能是一个骗局</string>
+    <string name="payload_scams_notice">这个视图可能包含敏感信息，比如密码和访问令牌。 \n \n千万不要把这个信息透露给任何人，这可能是一个骗局</string>
     <string name="cancel_action">取消</string>
     <string name="show_data_action">显示数据</string>
-    <string name="remote_collector_notice">你已经将 PCAPdroid 配置为将流量发送到远程服务器。该服务器将能够访问你的敏感信息。
-\n
-\n如果有人让你这样做，这可能是一个骗局</string>
+    <string name="remote_collector_notice">你已经将 PCAPdroid 配置为将流量发送到远程服务器。该服务器将能够访问你的敏感信息。 \n \n如果有人让你这样做，这可能是一个骗局</string>
     <string name="warning">警告</string>
     <string name="app_unblocked">已解除对 %1$s 应用的封锁</string>
     <string name="build_info">构建信息</string>
@@ -615,4 +590,24 @@
     <string name="always_on_vpn_stop_notice">已为 PCAPdroid 启用始终开启的 VPN，因此需要在 Android 设置中停止捕获。\n\n要现在打开 VPN 设置吗？</string>
     <string name="auto_update">自动更新</string>
     <string name="geo_db_auto_update_summary">每月自动下载新数据库</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
+    <string name="unlock_token" translatable="false"></string>
 </resources>

@@ -118,7 +118,7 @@
     <string name="netd_app_info">Demon systemowy wykonujący rozpoznawanie nazw DNS</string>
     <string name="android_app_info">System Android</string>
     <string name="phone_app_info">Usługi telefoniczne</string>
-    <string name="unknown_app_info">\„Nieznane\” oznacza połączenia, których aplikacji nie można określić</string>
+    <string name="unknown_app_info">Nieznane oznacza połączenia, których aplikacji nie można określić</string>
     <string name="packets_dropped">Pakiety upuszczone</string>
     <string name="capture_prefs">Przechytywanie</string>
     <string name="dump_extensions_how_to">Jak wyświetlić rozszerzenia zrzutu PCAPdroid w Wireshark</string>
@@ -152,7 +152,7 @@
     <string name="status_filter">HTTP Status: %1$s</string>
     <string name="not_hidden_filter">Nieukryte</string>
     <string name="copy_action">Kopiowanie…</string>
-    <string name="url_val">"URL: %1$s"</string>
+    <string name="url_val">URL: %1$s</string>
     <string name="show_me">Pokaż</string>
     <string name="hint">Wskazówka</string>
     <string name="once">Raz</string>
@@ -173,7 +173,7 @@
     <string name="status_outdated">Przestarzały</string>
     <string name="status_not_loaded">Nie załadowano</string>
     <string name="status_uptodate">Aktualne</string>
-    <string name="blacklist_type">"Typ: %1$s"</string>
+    <string name="blacklist_type">Typ: %1$s</string>
     <string name="blacklist_type_ip">Czarna lista adresów IP</string>
     <string name="blacklist_type_domain">Czarna lista domen</string>
     <string name="n_rules">%1$s reguły</string>
@@ -237,7 +237,7 @@
     <string name="install_action">Instalacja</string>
     <string name="export_action">Eksport</string>
     <string name="install_the_mitm_addon">Zainstaluj PCAPdroid <a href="%1$s">dodatek mitm</a></string>
-    <string name="export_ca_certificate">Wyeksportuj certyfikat PCAPdroid CA, a następnie otwórz ustawienia Androida \"Szyfrowanie i poświadczenia\" i wybierz zainstaluj go jako \"Certyfikat CA\""</string>
+    <string name="export_ca_certificate">Wyeksportuj certyfikat PCAPdroid CA, a następnie otwórz ustawienia Androida \"Szyfrowanie i poświadczenia\" i wybierz zainstaluj go jako \"Certyfikat CA\"</string>
     <string name="install_ca_certificate">Zainstaluj certyfikat PCAPdroid CA, wybierając \"VPN i aplikacje\". Android poprosi o ekran blokady lub hasło</string>
     <string name="checking_the_certificate">Sprawdzanie certyfikatu…</string>
     <string name="ca_cert_export_failed">Wystąpił błąd podczas eksportowania certyfikatu \n\nJeśli Twoje urządzenie obsługuje funkcję Autostart lub podobne oprogramowanie ograniczające wykonywanie usług w tle, pamiętaj o umieszczeniu <a href="%1$s"> na białej liście PCAPdroid</a></string>
@@ -322,7 +322,7 @@
     <string name="app_intro_done_button">Zrobione</string>
     <string name="app_intro_welcome_msg">PCAPdroid to przyjazna dla prywatności aplikacja, która pozwala śledzić i analizować połączenia nawiązywane przez aplikacje na Twoim urządzeniu\n\nPonadto pozwala eksportować zrzut ruchu PCAP, wyodrębniać metadane i wiele więcej!</string>
     <string name="privacy_first">Prywatność na pierwszym miejscu</string>
-    <string name="app_intro_privacy_msg">Aplikacja nie wykorzystuje żadnych funkcji śledzenia i analityki \n\nSkąd możesz mieć pewność? Sprawdź  <a href="%1$s">politykę prywatności</a> i <a href="%2$s">kod źródłowy</a></string>
+    <string name="app_intro_privacy_msg">Aplikacja nie wykorzystuje żadnych funkcji śledzenia i analityki \n\nSkąd możesz mieć pewność? Sprawdź <a href="%1$s">politykę prywatności</a> i <a href="%2$s">kod źródłowy</a></string>
     <string name="country_and_asn">Kraj i ASN</string>
     <string name="app_intro_geolocation_msg">PCAPdroid może wysłać zapytanie do lokalnej bazy danych, aby określić kraj zdalnego serwera\n\nNajpierw musisz pobrać bazę danych geolokalizacji z ustawień aplikacji</string>
     <string name="vpn_setup_msg">PCAPdroid symuluje VPN w celu przechwytywania ruchu sieciowego bez rootowania.\n\nAby rozpocząć przechwytywanie, musisz zaakceptować żądanie VPN na następnym ekranie\n\n<b>UWAGA:</b> aby kontynuować, wyłącz każdą skonfigurowaną funkcję Always-on VPN w ustawieniach Androida</string>
@@ -590,4 +590,24 @@
     <string name="always_on_vpn_stop_notice">Dla PCAPdroid włączona jest funkcja Always-on VPN, więc przechwytywanie musisz zatrzymać w ustawieniach Androida.\n\nCzy chcesz teraz otworzyć ustawienia VPN?</string>
     <string name="auto_update">Automatyczna aktualizacja</string>
     <string name="geo_db_auto_update_summary">Automatycznie pobieraj nową bazę danych co miesiąc</string>
+    <string name="pcapdroid_app_name" translatable="false"></string>
+    <string name="default_collector_host" translatable="false"></string>
+    <string name="unlock_token" translatable="false"></string>
+    <string name="method_post" translatable="false"></string>
+    <string name="installation_id" translatable="false"></string>
+    <string name="plus_n" translatable="false"></string>
+    <string name="opensource_licenses" translatable="false"></string>
+    <string name="license_code" translatable="false"></string>
+    <string name="method_get" translatable="false"></string>
+    <string name="url" translatable="false"></string>
+    <string name="ipv6_and_port" translatable="false"></string>
+    <string name="connections_csv_fields" translatable="false"></string>
+    <string name="root" translatable="false"></string>
+    <string name="whois_lookup" translatable="false"></string>
+    <string name="default_collector_port" translatable="false"></string>
+    <string name="sni" translatable="false"></string>
+    <string name="app_license" translatable="false"></string>
+    <string name="ip_and_port" translatable="false"></string>
+    <string name="wireshark_licenses" translatable="false"></string>
+    <string name="app_and_proto" translatable="false"></string>
 </resources>
