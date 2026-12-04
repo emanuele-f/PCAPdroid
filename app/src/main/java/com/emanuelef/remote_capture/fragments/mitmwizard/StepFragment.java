@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with PCAPdroid.  If not, see <http://www.gnu.org/licenses/>.
  *
- * Copyright 2022 - Emanuele Faranda
+ * Copyright 2022-26 - Emanuele Faranda
  */
 
 package com.emanuelef.remote_capture.fragments.mitmwizard;
@@ -34,6 +34,7 @@ import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.NavController;
+import androidx.navigation.NavDestination;
 import androidx.navigation.Navigation;
 
 import com.emanuelef.remote_capture.R;
@@ -76,9 +77,14 @@ public class StepFragment extends Fragment {
     protected void gotoStep(int action_or_dest) {
         boolean is_last_step = (action_or_dest <= 0);
 
-        if(!is_last_step)
-            mNavController.navigate(action_or_dest);
-        else
+        if(!is_last_step) {
+            // On double tap, the button of this step may still be clicked during the transition,
+            // after the current destination has already changed
+            NavDestination dest = mNavController.getCurrentDestination();
+
+            if((dest != null) && (dest.getAction(action_or_dest) != null))
+                mNavController.navigate(action_or_dest);
+        } else
             requireActivity().finish();
     }
 
