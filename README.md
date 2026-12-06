@@ -85,10 +85,36 @@ For the complete list of third party libraries check out the "About" page in the
 ## Building
 
 1. On Windows, install [gitforwindows](https://gitforwindows.org)
-2. Clone this repo
+2. Clone this repo and enter its directory:
+
+   ```sh
+   git clone https://github.com/emanuele-f/PCAPdroid.git
+   cd PCAPdroid
+   ```
+
 3. Inside the repo dir, run `git submodule update --init`. The `submodules` directory should get populated.
-4. Open the project in Android Studio, install the appropriate SDK and the NDK
-5. Build the app
+4. Open the project in a recent version of Android Studio, install the Android SDK and NDK versions requested by Gradle, and let Android Studio sync the project.
+5. Build the `debug` variant or run the app on a device or emulator.
+
+If Gradle cannot find the SDK or NDK, install the missing packages from **Settings → Languages & Frameworks → Android SDK** (the exact location depends on the Android Studio version). A missing `local.properties` is normally created by Android Studio after an SDK location is selected.
 
 *Note*: If you get "No valid CMake executable was found", be sure to install the CMake version used by PCAPdroid (currently [3.22.1](https://github.com/emanuele-f/PCAPdroid/blob/master/app/build.gradle)) from the SDK manager
+
+## Project layout
+
+- `app/src/main/java/`: Kotlin and Java application code, including capture, firewall, UI and export functionality.
+- `app/src/main/jni/`: native capture and packet-processing code, including `pcapd`.
+- `submodules/`: third-party native components initialized by the command above.
+- `docs/`: Markdown documentation, including the [app API](docs/app_api.md).
+- `fastlane/metadata/`: app-store descriptions and screenshots.
+- `tools/`: helper scripts used for development and releases.
+
+## Contributing
+
+1. Search the existing [issues](https://github.com/emanuele-f/PCAPdroid/issues) and pull requests before starting a change. For a new feature or a larger refactor, discuss the approach in an issue first.
+2. Fork the repository, create a focused branch from `master`, and make only the changes needed for the issue.
+3. Build and test the affected functionality. For UI or capture changes, include the Android version and device or emulator used when describing your tests.
+4. Keep commits focused and write a clear commit message. Open a pull request against `master`, link the related issue, and describe what you tested and any limitations.
+
+When reporting a build problem, include the Android Studio, Gradle, Android SDK, NDK and CMake versions plus the complete error message. For capture crashes, a logcat trace is usually more useful than a screenshot alone.
 
