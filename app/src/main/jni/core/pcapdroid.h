@@ -286,6 +286,7 @@ typedef struct pcapdroid {
         zdtun_ip_t proxy_ip;
         u_int32_t proxy_port;
         int proxy_ipver;
+        bool udp_enabled;
         char proxy_user[32];
         char proxy_pass[32];
     } socks5;

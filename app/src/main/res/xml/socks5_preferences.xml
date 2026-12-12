@@ -24,6 +24,13 @@
         app:useSimpleSummaryProvider="true" />
 
     <SwitchPreference
+        app:key="socks5_udp_enabled"
+        app:title="@string/socks5_udp"
+        app:iconSpaceReserved="false"
+        app:summary="@string/socks5_udp_summary"
+        app:defaultValue="false" />
+
+    <SwitchPreference
         app:key="socks5_auth_enabled"
         app:title="@string/socks5_auth"
         app:iconSpaceReserved="false"

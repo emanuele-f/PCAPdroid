@@ -147,6 +147,7 @@ public class CaptureService extends VpnService implements Runnable {
     private NotificationCompat.Builder mStatusBuilder;
     private NotificationCompat.Builder mMalwareBuilder;
     private Network mUnderlyingNetwork;
+    private boolean mTrackSystemDns;
     private UnderlyingNetworkTracker mNetworkTracker;
     private AppsResolver mNativeAppsResolver; // can only be accessed by native code to avoid concurrency issues
     private Geolocation mNativeGeolocation;   // only native
@@ -372,15 +373,18 @@ public class CaptureService extends VpnService implements Runnable {
             handleLinkProperties(cm.getLinkProperties(net));
 
         // The system DNS is tracked for the whole capture, as it changes with the network. The
-        // fallback DNS is only used while the system DNS is not available
-        if(Prefs.useSystemDns(mPrefs) || mSettings.root_capture) {
+        // fallback DNS is only used while the system DNS is not available.
+        //
+        // With UDP SOCKS5, never use the system DNS servers, as they may refer to local or otherwise
+        // inaccessible servers
+        mTrackSystemDns = (Prefs.useSystemDns(mPrefs) && !isSocks5UdpEnabled()) || mSettings.root_capture;
+        if(mTrackSystemDns)
             dns_server = getSystemDnsServer(cm, net);
 
-            if(!mNetworkTracker.start(this::updateSystemDns)) {
-                // the system DNS may become unreachable when the network changes
-                Log.w(TAG, "Network tracking failed, DNS server detection disabled");
-                dns_server = Prefs.getDnsServerV4(mPrefs);
-            }
+        if(!mNetworkTracker.start(this::onNetworkUpdate)) {
+            // the system DNS may become unreachable when the network changes, so use the fallback DNS
+            Log.w(TAG, "Network tracking failed, DNS and Private DNS changes won't be detected");
+            dns_server = Prefs.getDnsServerV4(mPrefs);
         }
 
         vpn_dns = VPN_VIRTUAL_DNS_SERVER;
@@ -797,6 +801,11 @@ public class CaptureService extends VpnService implements Runnable {
         }
     }
 
+    // mitmproxy only handles TCP
+    private boolean isSocks5UdpEnabled() {
+        return mSettings.socks5_enabled && mSettings.socks5_udp && !mSettings.tls_decryption;
+    }
+
     private String getSystemDnsServer(ConnectivityManager cm, Network net) {
         String server = (net != null) ? Utils.getDnsServer(cm, net) : null;
 
@@ -809,12 +818,15 @@ public class CaptureService extends VpnService implements Runnable {
         return server;
     }
 
-    // Re-evaluates the system DNS server after a network change
-    private void updateSystemDns(Network net) {
+    // Re-evaluates the Private DNS mode and the system DNS server after a network change
+    private void onNetworkUpdate(Network net) {
         ConnectivityManager cm = (ConnectivityManager) getSystemService(Service.CONNECTIVITY_SERVICE);
 
         if(net != null)
             handleLinkProperties(cm.getLinkProperties(net));
+
+        if(!mTrackSystemDns)
+            return;
 
         String server = getSystemDnsServer(cm, net);
         if(!server.equals(dns_server)) {
@@ -1528,6 +1540,8 @@ public class CaptureService extends VpnService implements Runnable {
     public String getSocks5ProxyAddress() {  return(mSocks5Address); }
 
     public int getSocks5ProxyPort() {  return(mSocks5Port);  }
+
+    public int getSocks5UdpEnabled() { return isSocks5UdpEnabled() ? 1 : 0; }
 
     public String getSocks5ProxyAuth() {  return(mSocks5Auth);  }
 

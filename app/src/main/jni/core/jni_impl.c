@@ -707,6 +707,7 @@ Java_com_emanuelef_remote_1capture_CaptureService_runPacketLoop(JNIEnv *env, jcl
                     .enabled = (bool) getIntPref(env, vpn, "getSocks5Enabled"),
                     .proxy_ip = getIPPref(env, vpn, "getSocks5ProxyAddress", &pd.socks5.proxy_ipver),
                     .proxy_port = htons(getIntPref(env, vpn, "getSocks5ProxyPort")),
+                    .udp_enabled = (bool) getIntPref(env, vpn, "getSocks5UdpEnabled"),
             },
             .malware_detection = {
                     .enabled = (bool) getIntPref(env, vpn, "malwareDetectionEnabled"),

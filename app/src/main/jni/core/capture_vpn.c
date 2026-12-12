@@ -386,7 +386,8 @@ static bool should_proxify(pcapdroid_t *pd, const zdtun_5tuple_t *tuple, pd_conn
         // proxified on the 1st packet, we proxify all the TCP connections
     }
 
-    return (tuple->ipproto == IPPROTO_TCP);
+    return (tuple->ipproto == IPPROTO_TCP) ||
+           ((tuple->ipproto == IPPROTO_UDP) && pd->socks5.udp_enabled);
 }
 
 /* ******************************************************* */
@@ -559,10 +560,8 @@ int run_vpn(pcapdroid_t *pd) {
                 if(data->sent_pkts == 0) {
                     if(pd_check_port_map(conn, data->uid))
                         data->port_mapping_applied = true;
-                    else if(should_proxify(pd, tuple, data)) {
-                        zdtun_conn_proxy(conn);
-                        data->proxied = true;
-                    }
+                    else if(should_proxify(pd, tuple, data))
+                        data->proxied = zdtun_conn_proxy(conn);
                 }
 
                 pd_init_pkt_context(&pctx, &pkt, true, tuple, data, get_pkt_timestamp(pd, &tv));

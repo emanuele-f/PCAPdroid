@@ -93,6 +93,7 @@ public class Prefs {
     public static final String PREF_MAX_DUMP_SIZE = "max_dump_size";
     public static final String PREF_SOCKS5_ENABLED_KEY = "socks5_enabled";
     public static final String PREF_SOCKS5_AUTH_ENABLED_KEY = "socks5_auth_enabled";
+    public static final String PREF_SOCKS5_UDP_ENABLED_KEY = "socks5_udp_enabled";
     public static final String PREF_SOCKS5_USERNAME_KEY = "socks5_username";
     public static final String PREF_SOCKS5_PASSWORD_KEY = "socks5_password";
     public static final String PREF_TLS_DECRYPTION_SETUP_DONE = "tls_decryption_setup_ok";
@@ -237,6 +238,7 @@ public class Prefs {
     public static String getSocks5ProxyHost(SharedPreferences p)    { return(p.getString(PREF_SOCKS5_PROXY_IP_KEY, "0.0.0.0")); }
     public static int getSocks5ProxyPort(SharedPreferences p)       { return(Integer.parseInt(p.getString(Prefs.PREF_SOCKS5_PROXY_PORT_KEY, "8080"))); }
     public static boolean isSocks5AuthEnabled(SharedPreferences p)  { return(p.getBoolean(PREF_SOCKS5_AUTH_ENABLED_KEY, false)); }
+    public static boolean isSocks5UdpEnabled(SharedPreferences p)   { return(p.getBoolean(PREF_SOCKS5_UDP_ENABLED_KEY, false)); }
     public static String getSocks5Username(SharedPreferences p)     { return(p.getString(PREF_SOCKS5_USERNAME_KEY, "")); }
     public static String getSocks5Password(SharedPreferences p)     { return(p.getString(PREF_SOCKS5_PASSWORD_KEY, "")); }
     public static Set<String> getAppFilter(SharedPreferences p)     { return(isAppFilterEnabled(p) ? getAppFilterRaw(p) : new ArraySet<>()); }
@@ -354,6 +356,7 @@ public class Prefs {
                 "\nBlockQuic: " + getBlockQuicMode(p) +
                 "\nRootCapture: " + isRootCaptureEnabled(p) +
                 "\nSocks5: " + getSocks5Enabled(p) +
+                "\nSocks5UDP: " + isSocks5UdpEnabled(p) +
                 "\nBlockPrivateDns: " + isPrivateDnsBlockingEnabled(p) +
                 "\nCaptureInterface: " + getCaptureInterface(p) +
                 "\nMalwareDetection: " + isMalwareDetectionEnabled(ctx, p) +

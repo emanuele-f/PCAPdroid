@@ -41,6 +41,7 @@ public class CaptureSettings implements Serializable {
     public boolean tls_decryption;
     public String socks5_proxy_address;
     public int socks5_proxy_port;
+    public boolean socks5_udp;
     public String socks5_username;
     public String socks5_password;
     public Prefs.IpMode ip_mode;
@@ -70,6 +71,7 @@ public class CaptureSettings implements Serializable {
         socks5_enabled = Prefs.getSocks5Enabled(prefs);
         socks5_proxy_address = Prefs.getSocks5ProxyHost(prefs);
         socks5_proxy_port = Prefs.getSocks5ProxyPort(prefs);
+        socks5_udp = Prefs.isSocks5UdpEnabled(prefs);
         socks5_username = Prefs.isSocks5AuthEnabled(prefs) ? Prefs.getSocks5Username(prefs) : "";
         socks5_password = Prefs.isSocks5AuthEnabled(prefs) ? Prefs.getSocks5Password(prefs) : "";
         ip_mode = Prefs.getIPMode(prefs);
@@ -96,6 +98,7 @@ public class CaptureSettings implements Serializable {
         socks5_proxy_address = getString(intent, Prefs.PREF_SOCKS5_PROXY_HOST_KEY,
                 getString(intent, Prefs.PREF_SOCKS5_PROXY_IP_KEY, "0.0.0.0"));
         socks5_proxy_port = getInt(intent, Prefs.PREF_SOCKS5_PROXY_PORT_KEY, 8080);
+        socks5_udp = getBool(intent, Prefs.PREF_SOCKS5_UDP_ENABLED_KEY, false);
         socks5_username = getString(intent, Prefs.PREF_SOCKS5_USERNAME_KEY, "");
         socks5_password = getString(intent, Prefs.PREF_SOCKS5_PASSWORD_KEY, "");
         ip_mode = Prefs.getIPMode(getString(intent, Prefs.PREF_IP_MODE, Prefs.IP_MODE_DEFAULT));
