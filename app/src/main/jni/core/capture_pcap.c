@@ -376,9 +376,9 @@ static void update_connection_status(pcapdroid_t *pd, pcap_conn_t *conn, zdtun_p
             (tuple->dst_port == ntohs(53))) {
           const dns_packet_t *dns = (dns_packet_t *)pkt->l7;
 
-          if((dns->flags & DNS_FLAGS_MASK) == DNS_TYPE_REQUEST)
+          if((ntohs(dns->flags) & DNS_FLAGS_MASK) == DNS_TYPE_REQUEST)
               data->pending_dns_queries++;
-          else if((dns->flags & DNS_FLAGS_MASK) == DNS_TYPE_RESPONSE) {
+          else if(data->pending_dns_queries > 0) {
               data->pending_dns_queries--;
 
               // Close the connection as soon as all the responses arrive

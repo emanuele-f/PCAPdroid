@@ -189,7 +189,7 @@ static bool check_dns_req_allowed(pcapdroid_t *pd, zdtun_conn_t *conn, pkt_conte
         if(dns_length >= sizeof(dns_packet_t)) {
             dns_packet_t *dns_data = (dns_packet_t*) pkt->l7;
 
-            if((dns_data->flags & DNS_FLAGS_MASK) != DNS_TYPE_REQUEST)
+            if((ntohs(dns_data->flags) & DNS_FLAGS_MASK) != DNS_TYPE_REQUEST)
                 return(true);
 
             pd->num_dns_requests++;
