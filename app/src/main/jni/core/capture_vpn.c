@@ -208,6 +208,16 @@ static bool check_dns_req_allowed(pcapdroid_t *pd, zdtun_conn_t *conn, pkt_conte
         }
     }
 
+    if(pd->socks5.dns_over_tcp && (tuple->ipproto == IPPROTO_TCP) && (ntohs(tuple->dst_port) == 53)) {
+        if(is_internal_dns) {
+            zdtun_ip_t ip = {0};
+            ip.ip4 = pd->vpn.ipv4.dns_server;
+            zdtun_conn_dnat(conn, &ip, htons(53), 4);
+        }
+
+        return(true);
+    }
+
     if(block_private_dns) {
         log_d("blocking packet directed to the DNS server");
         return(false);
@@ -370,6 +380,12 @@ static bool matches_decryption_whitelist(pcapdroid_t *pd, const zdtun_5tuple_t *
 
 /* ******************************************************* */
 
+static bool is_dns_to_convert(pcapdroid_t *pd, const zdtun_5tuple_t *tuple) {
+    return pd->socks5.dns_over_tcp && (tuple->ipproto == IPPROTO_UDP) && (ntohs(tuple->dst_port) == 53);
+}
+
+/* ******************************************************* */
+
 // NOTE: this handles both user-specified SOCKS5 and TLS decryption
 static bool should_proxify(pcapdroid_t *pd, const zdtun_5tuple_t *tuple, pd_conn_t *data) {
     if(!pd->socks5.enabled)
@@ -387,7 +403,8 @@ static bool should_proxify(pcapdroid_t *pd, const zdtun_5tuple_t *tuple, pd_conn
     }
 
     return (tuple->ipproto == IPPROTO_TCP) ||
-           ((tuple->ipproto == IPPROTO_UDP) && pd->socks5.udp_enabled);
+           ((tuple->ipproto == IPPROTO_UDP) && pd->socks5.udp_enabled) ||
+           is_dns_to_convert(pd, tuple);
 }
 
 /* ******************************************************* */
@@ -561,7 +578,8 @@ int run_vpn(pcapdroid_t *pd) {
                     if(pd_check_port_map(conn, data->uid))
                         data->port_mapping_applied = true;
                     else if(should_proxify(pd, tuple, data))
-                        data->proxied = zdtun_conn_proxy(conn);
+                        data->proxied = is_dns_to_convert(pd, tuple) ?
+                                zdtun_conn_proxy_dns_over_tcp(conn) : zdtun_conn_proxy(conn);
                 }
 
                 pd_init_pkt_context(&pctx, &pkt, true, tuple, data, get_pkt_timestamp(pd, &tv));

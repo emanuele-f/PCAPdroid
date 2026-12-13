@@ -135,6 +135,7 @@ As shown above, the capture settings can be specified by using intent extras. Th
 | socks5_proxy_host       | string | 90  | vpn  | the SOCKS5 proxy IP address or hostname                                                                                               |
 | collector_host          | string | 92  |      | the IP address or hostname of the collector in tcp/udp_exporter mode                                                                  |
 | socks5_udp_enabled      | bool   | 99  | vpn  | true to also redirect the UDP traffic, including DNS, to the SOCKS5 proxy, which must support UDP ASSOCIATE                           |
+| socks5_dns_over_tcp     | bool   | 99  | vpn  | true to redirect the UDP DNS queries to the SOCKS5 proxy by converting them to TCP                                                    |
 
 \*: paid feature
 

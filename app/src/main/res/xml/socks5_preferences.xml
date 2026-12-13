@@ -31,6 +31,13 @@
         app:defaultValue="false" />
 
     <SwitchPreference
+        app:key="socks5_dns_over_tcp"
+        app:title="@string/socks5_dns_over_tcp"
+        app:iconSpaceReserved="false"
+        app:summary="@string/socks5_dns_over_tcp_summary"
+        app:defaultValue="false" />
+
+    <SwitchPreference
         app:key="socks5_auth_enabled"
         app:title="@string/socks5_auth"
         app:iconSpaceReserved="false"

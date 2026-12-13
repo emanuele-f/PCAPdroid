@@ -287,6 +287,7 @@ typedef struct pcapdroid {
         u_int32_t proxy_port;
         int proxy_ipver;
         bool udp_enabled;
+        bool dns_over_tcp;
         char proxy_user[32];
         char proxy_pass[32];
     } socks5;

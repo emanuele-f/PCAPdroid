@@ -146,7 +146,9 @@
     <string name="socks5_auth">SOCKS5 authentication</string>
     <string name="socks5_auth_summary">Authenticate to the proxy via username and password</string>
     <string name="socks5_udp">Redirect UDP</string>
-    <string name="socks5_udp_summary">Also redirect the UDP traffic, including DNS. The DNS queries use the DNS server set in the DNS settings instead of the system one. Requires a proxy with UDP support</string>
+    <string name="socks5_udp_summary">Also redirect the UDP traffic, including DNS. Requires a proxy with UDP support. By default, only TCP is redirected</string>
+    <string name="socks5_dns_over_tcp">Convert DNS to TCP</string>
+    <string name="socks5_dns_over_tcp_summary">Redirect the UDP DNS queries by converting them to TCP. This can be used with proxies that don\'t support UDP</string>
     <string name="proxy_host">Proxy host</string>
     <string name="proxy_port">Proxy port</string>
     <string name="root_capture">Capture as root</string>
@@ -650,4 +652,5 @@
     <string name="select_folder">Select folder</string>
     <string name="skip_action">Skip</string>
     <string name="always_on_vpn_stop_notice">Always-on VPN is enabled for PCAPdroid, so you need to stop the capture from the Android settings.\n\nDo you want to open the VPN settings now?</string>
+    <string name="connection_redirected_socks5">Redirected to the SOCKS5 proxy</string>
 </resources>

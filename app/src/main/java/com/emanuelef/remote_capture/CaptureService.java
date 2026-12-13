@@ -375,9 +375,10 @@ public class CaptureService extends VpnService implements Runnable {
         // The system DNS is tracked for the whole capture, as it changes with the network. The
         // fallback DNS is only used while the system DNS is not available.
         //
-        // With UDP SOCKS5, never use the system DNS servers, as they may refer to local or otherwise
-        // inaccessible servers
-        mTrackSystemDns = (Prefs.useSystemDns(mPrefs) && !isSocks5UdpEnabled()) || mSettings.root_capture;
+        // When the DNS is redirected to SOCKS5, never use the system DNS servers, as they may refer to
+        // local or otherwise inaccessible servers
+        boolean socks5_dns = isSocks5UdpEnabled() || isSocks5DnsOverTcpEnabled();
+        mTrackSystemDns = (Prefs.useSystemDns(mPrefs) && !socks5_dns) || mSettings.root_capture;
         if(mTrackSystemDns)
             dns_server = getSystemDnsServer(cm, net);
 
@@ -804,6 +805,10 @@ public class CaptureService extends VpnService implements Runnable {
     // mitmproxy only handles TCP
     private boolean isSocks5UdpEnabled() {
         return mSettings.socks5_enabled && mSettings.socks5_udp && !mSettings.tls_decryption;
+    }
+
+    private boolean isSocks5DnsOverTcpEnabled() {
+        return mSettings.socks5_enabled && mSettings.socks5_dns_over_tcp && !mSettings.tls_decryption;
     }
 
     private String getSystemDnsServer(ConnectivityManager cm, Network net) {
@@ -1542,6 +1547,8 @@ public class CaptureService extends VpnService implements Runnable {
     public int getSocks5ProxyPort() {  return(mSocks5Port);  }
 
     public int getSocks5UdpEnabled() { return isSocks5UdpEnabled() ? 1 : 0; }
+
+    public int getSocks5DnsOverTcpEnabled() { return isSocks5DnsOverTcpEnabled() ? 1 : 0; }
 
     public String getSocks5ProxyAuth() {  return(mSocks5Auth);  }
 

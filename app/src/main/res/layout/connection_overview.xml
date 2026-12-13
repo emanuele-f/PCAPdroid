@@ -590,5 +590,18 @@
         tools:visibility="visible"
         tools:text="The client may not trust certificate" />
 
+    <TextView
+        android:id="@+id/socks5_msg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/error_msg"
+        android:textColor="@color/colorTabText"
+        android:textIsSelectable="true"
+        android:layout_marginTop="8dp"
+        android:visibility="gone"
+        tools:visibility="visible"
+        android:text="@string/connection_redirected_socks5" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

@@ -78,6 +78,15 @@
                     android:src="@drawable/reply" />
 
                 <ImageView
+                    android:id="@+id/socks5_proxied"
+                    android:layout_width="wrap_content"
+                    android:layout_height="12sp"
+                    android:layout_marginEnd="5dp"
+                    app:tint="@color/colorTabText"
+                    android:contentDescription="@string/connection_redirected_socks5"
+                    android:src="@drawable/ic_call_split" />
+
+                <ImageView
                     android:id="@+id/blacklisted"
                     android:layout_width="wrap_content"
                     android:layout_height="12sp"

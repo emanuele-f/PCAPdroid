@@ -169,11 +169,13 @@ static jobject getConnUpdate(pcapdroid_t *pd, const conn_and_tuple_t *conn) {
 
     if(data->update_type & CONN_UPDATE_STATS) {
         bool blocked = data->to_block && pd->vpn_capture; // currently can only block connections in non-root mode
+        bool socks5_proxied = data->proxied && !pd->tls_decryption.enabled;
 
         (*env)->CallVoidMethod(env, update, mids.connUpdateSetStats, data->last_seen,
                                data->payload_length, data->sent_bytes, data->rcvd_bytes, data->sent_pkts, data->rcvd_pkts, data->blocked_pkts,
                                (data->tcp_flags[0] << 8) | data->tcp_flags[1],
                                (data->error << 16) /* 8 bits are enough for socket errno */ |
+                                    (socks5_proxied << 14) |
                                     (data->port_mapping_applied << 13) |
                                     (data->decryption_ignored << 12) |
                                     (data->netd_block_missed << 11) |
@@ -708,6 +710,7 @@ Java_com_emanuelef_remote_1capture_CaptureService_runPacketLoop(JNIEnv *env, jcl
                     .proxy_ip = getIPPref(env, vpn, "getSocks5ProxyAddress", &pd.socks5.proxy_ipver),
                     .proxy_port = htons(getIntPref(env, vpn, "getSocks5ProxyPort")),
                     .udp_enabled = (bool) getIntPref(env, vpn, "getSocks5UdpEnabled"),
+                    .dns_over_tcp = (bool) getIntPref(env, vpn, "getSocks5DnsOverTcpEnabled"),
             },
             .malware_detection = {
                     .enabled = (bool) getIntPref(env, vpn, "malwareDetectionEnabled"),

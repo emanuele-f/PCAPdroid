@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with PCAPdroid.  If not, see <http://www.gnu.org/licenses/>.
  *
- * Copyright 2020-22 - Emanuele Faranda
+ * Copyright 2020-26 - Emanuele Faranda
  */
 
 package com.emanuelef.remote_capture.fragments;
@@ -69,6 +69,7 @@ public class ConnectionOverview extends Fragment implements ConnectionDetailsAct
     private TextView mLastSeen;
     //private TextView mTcpFlags;
     private TextView mError;
+    private View mSocks5Msg;
     private TextView mSocketErrno;
     private View mSocketErrnoRow;
     private View mSocketErrnoInfo;
@@ -131,6 +132,7 @@ public class ConnectionOverview extends Fragment implements ConnectionDetailsAct
         mLastSeen = view.findViewById(R.id.last_seen);
         //mTcpFlags = view.findViewById(R.id.tcp_flags);
         mError = view.findViewById(R.id.error_msg);
+        mSocks5Msg = view.findViewById(R.id.socks5_msg);
         mSocketErrno = view.findViewById(R.id.detail_errno);
         mSocketErrnoRow = view.findViewById(R.id.error_row);
         mSocketErrnoInfo = view.findViewById(R.id.error_info);
@@ -296,6 +298,7 @@ public class ConnectionOverview extends Fragment implements ConnectionDetailsAct
         //mTcpFlags.setText(Utils.tcpFlagsToStr(mConn.getRcvdTcpFlags()) + " <- " + Utils.tcpFlagsToStr(mConn.getSentTcpFlags()));
         mBlacklistedIp.setVisibility(mConn.isBlacklistedIp() ? View.VISIBLE : View.GONE);
         mBlacklistedHost.setVisibility(mConn.isBlacklistedHost() ? View.VISIBLE : View.GONE);
+        mSocks5Msg.setVisibility((mConn.isSocks5Proxied() && !mConn.is_blocked) ? View.VISIBLE : View.GONE);
 
         if (mConn.error > 0) {
             mSocketErrnoRow.setVisibility(View.VISIBLE);

@@ -38,6 +38,7 @@ public class Socks5Settings extends SettingsSubFragment {
     private EditTextPreference mPassword;
     private SwitchPreference mSocks5AuthEnabled;
     private SwitchPreference mSocks5Udp;
+    private SwitchPreference mSocks5DnsOverTcp;
 
     @Override
     public void onCreatePreferences(@Nullable Bundle savedInstanceState, @Nullable String rootKey) {
@@ -54,6 +55,7 @@ public class Socks5Settings extends SettingsSubFragment {
         mProxyPort.setOnPreferenceChangeListener((preference, newValue) -> Utils.validatePort(newValue.toString()));
 
         mSocks5Udp = Objects.requireNonNull(findPreference(Prefs.PREF_SOCKS5_UDP_ENABLED_KEY));
+        mSocks5DnsOverTcp = Objects.requireNonNull(findPreference(Prefs.PREF_SOCKS5_DNS_OVER_TCP_KEY));
         mUsername = Objects.requireNonNull(findPreference(Prefs.PREF_SOCKS5_USERNAME_KEY));
         mPassword = Objects.requireNonNull(findPreference(Prefs.PREF_SOCKS5_PASSWORD_KEY));
         SwitchPreference socks5Enabled = Objects.requireNonNull(findPreference(Prefs.PREF_SOCKS5_ENABLED_KEY));
@@ -75,6 +77,7 @@ public class Socks5Settings extends SettingsSubFragment {
         mProxyHost.setVisible(socks5_enabled);
         mProxyPort.setVisible(socks5_enabled);
         mSocks5Udp.setVisible(socks5_enabled);
+        mSocks5DnsOverTcp.setVisible(socks5_enabled);
         mSocks5AuthEnabled.setVisible(socks5_enabled);
 
         mUsername.setVisible(socks5_enabled && auth_enabled);
