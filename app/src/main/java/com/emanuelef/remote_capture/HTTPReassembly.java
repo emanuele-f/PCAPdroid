@@ -42,6 +42,7 @@ public class HTTPReassembly {
     private int mContentLength;
     private int mHeadersSize;
     private int mBodySize;
+    private int mChunkCrlfToSkip;
     private final ArrayList<PayloadChunk> mHeaders = new ArrayList<>();
     private final ArrayList<PayloadChunk> mBody = new ArrayList<>();
     private final ReassemblyListener mListener;
@@ -88,6 +89,7 @@ public class HTTPReassembly {
         mContentLength = -1;
         mFirstChunk = null;
         mHeadersSize = 0;
+        mChunkCrlfToSkip = 0;
         mHeaders.clear();
         mBody.clear();
 
@@ -319,6 +321,13 @@ public class HTTPReassembly {
             int body_size = payload.length - body_start;
             int new_body_start = -1;
 
+            if((mChunkCrlfToSkip > 0) && (body_size > 0)) {
+                int to_skip = Math.min(mChunkCrlfToSkip, body_size);
+                body_start += to_skip;
+                body_size -= to_skip;
+                mChunkCrlfToSkip -= to_skip;
+            }
+
             if(mChunkedEncoding && (mContentLength < 0) && (body_size > 0)) {
                 try(BufferedReader reader = new BufferedReader(new InputStreamReader(new ByteArrayInputStream(payload, body_start, body_size)))) {
                     String line = reader.readLine();
@@ -359,9 +368,13 @@ public class HTTPReassembly {
                         new_body_start = body_start + mContentLength;
                         mContentLength = -1;
 
-                        // With chunked encoding, skip the trailing \r\n
-                        if(mChunkedEncoding)
+                        // With chunked encoding, skip the trailing \r\n, which may be in the next chunk
+                        if(mChunkedEncoding) {
                             new_body_start += 2;
+
+                            if(new_body_start > payload.length)
+                                mChunkCrlfToSkip = new_body_start - payload.length;
+                        }
                     }
                 }
 

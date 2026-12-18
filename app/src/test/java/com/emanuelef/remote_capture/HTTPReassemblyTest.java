@@ -173,6 +173,43 @@ public class HTTPReassemblyTest {
     }
 
     @Test
+    public void testChunkCrlfInNextSegment() {
+        HTTPReassembly ra = newReassembly();
+        ra.handleChunk(makeChunk("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nHello", false));
+        ra.handleChunk(makeChunk("\r\n0\r\n\r\n", false));
+        assertEquals(1, reassembled.size());
+        assertEquals("Hello", getBody(reassembled.get(0)));
+        assertEquals(5, reassembled.get(0).httpBodyLength);
+
+        ra.handleChunk(makeChunk("HTTP/1.1 404 Not Found\r\nContent-Length: 4\r\n\r\nMiss", false));
+        assertEquals(2, reassembled.size());
+        assertEquals(404, reassembled.get(1).httpResponseCode);
+        assertEquals("Miss", getBody(reassembled.get(1)));
+    }
+
+    @Test
+    public void testChunkCrlfSplit() {
+        HTTPReassembly ra = newReassembly();
+        ra.handleChunk(makeChunk("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nHello\r", false));
+        ra.handleChunk(makeChunk("\n6\r\n world\r\n0\r\n\r\n", false));
+        assertEquals(1, reassembled.size());
+        assertEquals("Hello world", getBody(reassembled.get(0)));
+        assertEquals(11, reassembled.get(0).httpBodyLength);
+    }
+
+    @Test
+    public void testChunkDataAcrossSegments() {
+        HTTPReassembly ra = newReassembly();
+        ra.handleChunk(makeChunk("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nHel", false));
+        ra.handleChunk(makeChunk("lo", false));
+        ra.handleChunk(makeChunk("\r\n", false));
+        ra.handleChunk(makeChunk("0\r\n\r\n", false));
+        assertEquals(1, reassembled.size());
+        assertEquals("Hello", getBody(reassembled.get(0)));
+        assertEquals(5, reassembled.get(0).httpBodyLength);
+    }
+
+    @Test
     public void testChunkedTrailers() {
         HTTPReassembly ra = newReassembly();
         String data = "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n" +
