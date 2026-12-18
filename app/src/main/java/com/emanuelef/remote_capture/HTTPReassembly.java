@@ -140,6 +140,21 @@ public class HTTPReassembly {
             return;
         }
 
+        if (mReassembleChunks && mReadingHeaders && (mHeadersSize == 0)) {
+            // Ignore the empty lines before the start line (RFC 9112, Section 2.2), e.g. the
+            // final \r\n of a chunked message, when received separately from the last chunk
+            int start = 0;
+            while (((start + 1) < chunk.payload.length) && (chunk.payload[start] == '\r') && (chunk.payload[start + 1] == '\n'))
+                start += 2;
+
+            if (start > 0) {
+                if (start == chunk.payload.length)
+                    return;
+
+                chunk = chunk.subchunk(start, chunk.payload.length - start);
+            }
+        }
+
         int body_start = 0;
         byte[] payload = chunk.payload;
         boolean chunked_complete = false;
@@ -316,8 +331,18 @@ public class HTTPReassembly {
 
                             log_d("Chunk length: " + mContentLength);
 
-                            if(mContentLength == 0)
+                            if(mContentLength == 0) {
                                 chunked_complete = true;
+
+                                // The last chunk is followed by the optional trailers and by a final \r\n,
+                                // which are not part of the body
+                                if((body_size >= 2) && (payload[body_start] == '\r') && (payload[body_start + 1] == '\n'))
+                                    new_body_start = body_start + 2;
+                                else
+                                    new_body_start = Utils.getEndOfHTTPHeaders(payload, body_start);
+
+                                body_size = 0;
+                            }
                         } catch (NumberFormatException ignored) {}
                     }
                 } catch (IOException ignored) {}

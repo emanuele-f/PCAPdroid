@@ -1490,7 +1490,11 @@ public class Utils {
 
     /* Detects and returns the end of the HTTP request/response headers. 0 is returned if not found. */
     public static int getEndOfHTTPHeaders(byte[] buf) {
-        for(int i = 0; i <= (buf.length - 4); i++) {
+        return getEndOfHTTPHeaders(buf, 0);
+    }
+
+    public static int getEndOfHTTPHeaders(byte[] buf, int start) {
+        for(int i = start; i <= (buf.length - 4); i++) {
             if((buf[i] == '\r') && (buf[i+1] == '\n') && (buf[i+2] == '\r') && (buf[i+3] == '\n'))
                 return i+4;
         }

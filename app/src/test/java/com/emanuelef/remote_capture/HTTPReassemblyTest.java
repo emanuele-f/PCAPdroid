@@ -48,6 +48,23 @@ public class HTTPReassemblyTest {
         return new PayloadChunk(data.getBytes(), PayloadChunk.ChunkType.HTTP, is_sent, 0, 0);
     }
 
+    private PayloadChunk makeChunk(byte[] data, boolean is_sent) {
+        return new PayloadChunk(data, PayloadChunk.ChunkType.HTTP, is_sent, 0, 0);
+    }
+
+    private static byte[] concat(byte[]... parts) {
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        for (byte[] part : parts)
+            bos.write(part, 0, part.length);
+        return bos.toByteArray();
+    }
+
+    private static String getBody(PayloadChunk chunk) {
+        int body_start = Utils.getEndOfHTTPHeaders(chunk.payload);
+        assertTrue(body_start > 0);
+        return new String(chunk.payload, body_start, chunk.payload.length - body_start);
+    }
+
     @Test
     public void testSimpleGetRequest() {
         HTTPReassembly ra = newReassembly();
@@ -123,6 +140,108 @@ public class HTTPReassemblyTest {
         ra.handleChunk(makeChunk(data, false));
 
         assertEquals(1, reassembled.size());
+        assertEquals("Hello", getBody(reassembled.get(0)));
+        assertEquals(5, reassembled.get(0).httpBodyLength);
+    }
+
+    @Test
+    public void testChunkedTerminatorSeparateChunk() {
+        HTTPReassembly ra = newReassembly();
+        ra.handleChunk(makeChunk("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n", false));
+        ra.handleChunk(makeChunk("5\r\nHello\r\n", false));
+        assertEquals(0, reassembled.size());
+
+        ra.handleChunk(makeChunk("0\r\n\r\n", false));
+        assertEquals(1, reassembled.size());
+        assertEquals("Hello", getBody(reassembled.get(0)));
+        assertEquals(5, reassembled.get(0).httpBodyLength);
+    }
+
+    @Test
+    public void testChunkedFinalCrlfSeparateChunk() {
+        HTTPReassembly ra = newReassembly();
+        ra.handleChunk(makeChunk("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nHello\r\n0\r\n", false));
+        assertEquals(1, reassembled.size());
+        assertEquals("Hello", getBody(reassembled.get(0)));
+
+        // the final \r\n must not be considered part of the next response
+        ra.handleChunk(makeChunk("\r\n", false));
+        ra.handleChunk(makeChunk("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n", false));
+        assertEquals(2, reassembled.size());
+        assertEquals(404, reassembled.get(1).httpResponseCode);
+        assertTrue(new String(reassembled.get(1).payload).startsWith("HTTP/1.1 404"));
+    }
+
+    @Test
+    public void testChunkedTrailers() {
+        HTTPReassembly ra = newReassembly();
+        String data = "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n" +
+                "5\r\nHello\r\n0\r\nX-Foo: bar\r\n\r\n";
+        ra.handleChunk(makeChunk(data, false));
+
+        assertEquals(1, reassembled.size());
+        assertEquals("Hello", getBody(reassembled.get(0)));
+        assertEquals(5, reassembled.get(0).httpBodyLength);
+    }
+
+    @Test
+    public void testChunkedPipelined() {
+        HTTPReassembly ra = newReassembly();
+        String data = "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n" +
+                "5\r\nHello\r\n0\r\n\r\n" +
+                "HTTP/1.1 404 Not Found\r\nContent-Length: 4\r\n\r\nMiss";
+        ra.handleChunk(makeChunk(data, false));
+
+        assertEquals(2, reassembled.size());
+        assertEquals("Hello", getBody(reassembled.get(0)));
+        assertEquals(404, reassembled.get(1).httpResponseCode);
+        assertEquals("Miss", getBody(reassembled.get(1)));
+    }
+
+    @Test
+    public void testChunkedGzip() throws IOException {
+        HTTPReassembly ra = newReassembly();
+
+        String body = "Hello, chunked and gzipped world!";
+        byte[] compressed;
+        try (ByteArrayOutputStream bos = new ByteArrayOutputStream();
+             GZIPOutputStream gos = new GZIPOutputStream(bos)) {
+            gos.write(body.getBytes());
+            gos.finish();
+            compressed = bos.toByteArray();
+        }
+
+        ra.handleChunk(makeChunk("HTTP/1.1 200 OK\r\nContent-Encoding: gzip\r\nTransfer-Encoding: chunked\r\n\r\n", false));
+        ra.handleChunk(makeChunk(concat((Integer.toHexString(compressed.length) + "\r\n").getBytes(),
+                compressed, "\r\n".getBytes()), false));
+        ra.handleChunk(makeChunk("0\r\n\r\n", false));
+
+        assertEquals(1, reassembled.size());
+        assertEquals(body, getBody(reassembled.get(0)));
+        assertEquals(compressed.length, reassembled.get(0).httpBodyLength);
+    }
+
+    @Test
+    public void testChunkedBrotli() {
+        HTTPReassembly ra = newReassembly();
+
+        // brotli-compressed "Hello, brotli compressed world! Hello, brotli compressed world!"
+        byte[] compressed = new byte[] {
+            0x1f, 0x3e, 0x00, (byte)0xf8, (byte)0x9d, 0x09, 0x76, (byte)0xac,
+            0x3b, (byte)0xf0, 0x0d, 0x1b, 0x5e, 0x22, (byte)0x89, (byte)0x8d,
+            0x25, 0x48, 0x1b, 0x5d, (byte)0xbd, (byte)0xc9, 0x75, 0x48,
+            0x1a, (byte)0xdb, (byte)0x9b, 0x1c, (byte)0xa4, (byte)0x9b, (byte)0x82, (byte)0x9a,
+            (byte)0x85, 0x17, (byte)0xee, (byte)0xb9, (byte)0x89, (byte)0x9d, 0x3a, (byte)0xfd,
+            (byte)0xb4, (byte)0xf2, 0x20, (byte)0x80
+        };
+
+        ra.handleChunk(makeChunk("HTTP/1.1 200 OK\r\nContent-Encoding: br\r\nTransfer-Encoding: chunked\r\n\r\n", false));
+        ra.handleChunk(makeChunk(concat((Integer.toHexString(compressed.length) + "\r\n").getBytes(),
+                compressed, "\r\n".getBytes()), false));
+        ra.handleChunk(makeChunk("0\r\n\r\n", false));
+
+        assertEquals(1, reassembled.size());
+        assertEquals("Hello, brotli compressed world! Hello, brotli compressed world!", getBody(reassembled.get(0)));
     }
 
     @Test
