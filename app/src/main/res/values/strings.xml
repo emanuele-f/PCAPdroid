@@ -653,4 +653,5 @@
     <string name="skip_action">Skip</string>
     <string name="always_on_vpn_stop_notice">Always-on VPN is enabled for PCAPdroid, so you need to stop the capture from the Android settings.\n\nDo you want to open the VPN settings now?</string>
     <string name="connection_redirected_socks5">Redirected to the SOCKS5 proxy</string>
+    <string name="socks5_system_dns_warning">If the system DNS server is a local one (e.g. your router), the proxy may be unable to reach it, causing the DNS resolution to fail. Consider disabling \"%1$s\" in the DNS settings and set a public DNS server</string>
 </resources>

@@ -37,6 +37,14 @@
         app:summary="@string/socks5_dns_over_tcp_summary"
         app:defaultValue="false" />
 
+    <Preference
+        app:key="dns_settings"
+        app:title="@string/warning"
+        app:iconSpaceReserved="false"
+        app:isPreferenceVisible="false"
+        app:persistent="false"
+        app:fragment="com.emanuelef.remote_capture.fragments.prefs.DnsSettings" />
+
     <SwitchPreference
         app:key="socks5_auth_enabled"
         app:title="@string/socks5_auth"

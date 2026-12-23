@@ -374,11 +374,7 @@ public class CaptureService extends VpnService implements Runnable {
 
         // The system DNS is tracked for the whole capture, as it changes with the network. The
         // fallback DNS is only used while the system DNS is not available.
-        //
-        // When the DNS is redirected to SOCKS5, never use the system DNS servers, as they may refer to
-        // local or otherwise inaccessible servers
-        boolean socks5_dns = isSocks5UdpEnabled() || isSocks5DnsOverTcpEnabled();
-        mTrackSystemDns = (Prefs.useSystemDns(mPrefs) && !socks5_dns) || mSettings.root_capture;
+        mTrackSystemDns = Prefs.useSystemDns(mPrefs) || mSettings.root_capture;
         if(mTrackSystemDns)
             dns_server = getSystemDnsServer(cm, net);
 
