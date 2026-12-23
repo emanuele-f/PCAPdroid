@@ -34,7 +34,7 @@ A basic setup for a vpn performance measurement requires:
 - a phone with good wifi hw. Again, it should not be the bottleneck
 - a pc connected to the same network via gigabit ethernet
 
-Since the VPN mode only captures connections initiaded from the device, the iperf3 client must be run on the Android device. To run commands more easily, it's adviced to run an sshd daemon via termux and connect to it from the pc.
+Since the VPN mode only captures connections initiaded from the device, the iperf3 client must be run on the Android device. To run commands more easily, it's advised to run an sshd daemon via termux and connect to it from the pc.
 
 Here are the commands to run on the phone to perform the different tests with a given bandwidth, assuming iperf3 server running on 192.168.1.10.
 
