@@ -300,13 +300,14 @@ public class ConnectionOverview extends Fragment implements ConnectionDetailsAct
         mBlacklistedHost.setVisibility(mConn.isBlacklistedHost() ? View.VISIBLE : View.GONE);
         mSocks5Msg.setVisibility((mConn.isSocks5Proxied() && !mConn.is_blocked) ? View.VISIBLE : View.GONE);
 
-        if (mConn.error > 0) {
+        if ((mConn.error > 0) || (mConn.socks5_error > 0)) {
             mSocketErrnoRow.setVisibility(View.VISIBLE);
 
-            Pair<Integer, Integer> errnoInfo = getSocketErrnoInfo(mConn.error);
-            mSocketErrno.setText(context.getString(R.string.error_code_with_text,
-                    context.getString((errnoInfo != null) ? errnoInfo.first : R.string.unknown_app),
-                    mConn.error));
+            boolean is_socks5 = (mConn.socks5_error > 0);
+            Pair<Integer, Integer> errnoInfo = is_socks5 ? getSocks5ErrorInfo(mConn.socks5_error) : getSocketErrnoInfo(mConn.error);
+            String errorText = context.getString((errnoInfo != null) ? errnoInfo.first : R.string.unknown_app);
+            mSocketErrno.setText(is_socks5 ? errorText :
+                    context.getString(R.string.error_code_with_text, errorText, mConn.error));
 
             if (errnoInfo != null) {
                 final int msgId = errnoInfo.second;
@@ -356,6 +357,37 @@ public class ConnectionOverview extends Fragment implements ConnectionDetailsAct
             mError.setVisibility(View.VISIBLE);
         } else
             mError.setVisibility(View.GONE);
+    }
+
+    // see zdtun_socks5_error_t
+    private Pair<Integer, Integer> getSocks5ErrorInfo(int error) {
+        return switch (error) {
+            case 1 -> /* SOCKS5_ERR_GENERAL_FAILURE */
+                    new Pair<>(R.string.socks5_err_general, R.string.socks5_err_general_msg);
+            case 2 -> /* SOCKS5_ERR_NOT_ALLOWED_BY_RULESET */
+                    new Pair<>(R.string.socks5_err_not_allowed, R.string.socks5_err_not_allowed_msg);
+            case 3 -> /* SOCKS5_ERR_NETWORK_UNREACHABLE */
+                    new Pair<>(R.string.errno_enetunreach, R.string.socks5_err_unreachable_msg);
+            case 4 -> /* SOCKS5_ERR_HOST_UNREACHABLE */
+                    new Pair<>(R.string.errno_ehostunreach, R.string.socks5_err_unreachable_msg);
+            case 5 -> /* SOCKS5_ERR_CONNECTION_REFUSED */
+                    new Pair<>(R.string.errno_econnrefused, R.string.errno_econnrefused_msg);
+            case 6 -> /* SOCKS5_ERR_TTL_EXPIRED */
+                    new Pair<>(R.string.socks5_err_ttl_expired, R.string.socks5_err_unreachable_msg);
+            case 7 -> /* SOCKS5_ERR_COMMAND_UNSUPPORTED */
+                    new Pair<>(R.string.socks5_err_command, R.string.socks5_err_command_msg);
+            case 8 -> /* SOCKS5_ERR_ADDRTYPE_UNSUPPORTED */
+                    new Pair<>(R.string.socks5_err_addrtype, R.string.socks5_err_addrtype_msg);
+            case 9 -> /* SOCKS5_ERR_AUTH_METHOD_REJECTED */
+                    new Pair<>(R.string.socks5_err_auth_method, R.string.socks5_err_auth_method_msg);
+            case 10 -> /* SOCKS5_ERR_AUTH_FAILED */
+                    new Pair<>(R.string.socks5_err_auth_failed, R.string.socks5_err_auth_failed_msg);
+            case 11 -> /* SOCKS5_ERR_INVALID_REPLY */
+                    new Pair<>(R.string.socks5_err_invalid_reply, R.string.socks5_err_invalid_reply_msg);
+            case 12 -> /* SOCKS5_ERR_CONNECTION_CLOSED */
+                    new Pair<>(R.string.socks5_err_closed, R.string.socks5_err_closed_msg);
+            default -> null;
+        };
     }
 
     private Pair<Integer, Integer> getSocketErrnoInfo(int errno) {

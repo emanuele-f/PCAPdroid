@@ -121,6 +121,7 @@ public class ConnectionDescriptor implements HTTPReassembly.ReassemblyListener {
     private boolean internal_decrypt;
     public int status;
     public int error;
+    public int socks5_error;
     private int tcp_flags;
     private boolean blacklisted_ip;
     private boolean blacklisted_host;
@@ -182,6 +183,7 @@ public class ConnectionDescriptor implements HTTPReassembly.ReassemblyListener {
             blocked_pkts = update.blocked_pkts;
             status = (update.status & 0x00FF);
             error = (update.status & 0xFF0000) >> 16;
+            socks5_error = (update.status & 0x0F000000) >> 24;
             socks5_proxied = (update.status & 0x4000) != 0;
             port_mapping_applied = (update.status & 0x2000) != 0;
             decryption_ignored = (update.status & 0x1000) != 0;

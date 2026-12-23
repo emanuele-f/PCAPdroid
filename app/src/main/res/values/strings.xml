@@ -654,4 +654,22 @@
     <string name="always_on_vpn_stop_notice">Always-on VPN is enabled for PCAPdroid, so you need to stop the capture from the Android settings.\n\nDo you want to open the VPN settings now?</string>
     <string name="connection_redirected_socks5">Redirected to the SOCKS5 proxy</string>
     <string name="socks5_system_dns_warning">If the system DNS server is a local one (e.g. your router), the proxy may be unable to reach it, causing the DNS resolution to fail. Consider disabling \"%1$s\" in the DNS settings and set a public DNS server</string>
+    <string name="socks5_err_general">Proxy failure</string>
+    <string name="socks5_err_general_msg">The SOCKS5 proxy reported a generic failure while handling the request</string>
+    <string name="socks5_err_not_allowed">Not allowed by the proxy</string>
+    <string name="socks5_err_not_allowed_msg">The SOCKS5 proxy blocked this connection. It may require authentication</string>
+    <string name="socks5_err_unreachable_msg">The SOCKS5 proxy could not reach the destination</string>
+    <string name="socks5_err_ttl_expired">TTL expired</string>
+    <string name="socks5_err_command">Command not supported</string>
+    <string name="socks5_err_command_msg">The SOCKS5 proxy may not support UDP</string>
+    <string name="socks5_err_addrtype">Address type not supported</string>
+    <string name="socks5_err_addrtype_msg">The SOCKS5 proxy does not support this type of address, e.g. IPv6</string>
+    <string name="socks5_err_auth_method">Authentication method rejected</string>
+    <string name="socks5_err_auth_method_msg">The SOCKS5 proxy rejected the authentication method. It may require a username and password</string>
+    <string name="socks5_err_auth_failed">Authentication failed</string>
+    <string name="socks5_err_auth_failed_msg">The SOCKS5 proxy rejected the username or password</string>
+    <string name="socks5_err_invalid_reply">Invalid proxy reply</string>
+    <string name="socks5_err_invalid_reply_msg">The server sent an unexpected reply. Check that the configured address and port belong to a SOCKS5 proxy</string>
+    <string name="socks5_err_closed">Closed by the proxy</string>
+    <string name="socks5_err_closed_msg">The SOCKS5 proxy closed the connection before completing the request</string>
 </resources>

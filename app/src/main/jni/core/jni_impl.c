@@ -174,7 +174,8 @@ static jobject getConnUpdate(pcapdroid_t *pd, const conn_and_tuple_t *conn) {
         (*env)->CallVoidMethod(env, update, mids.connUpdateSetStats, data->last_seen,
                                data->payload_length, data->sent_bytes, data->rcvd_bytes, data->sent_pkts, data->rcvd_pkts, data->blocked_pkts,
                                (data->tcp_flags[0] << 8) | data->tcp_flags[1],
-                               (data->error << 16) /* 8 bits are enough for socket errno */ |
+                               (data->socks5_error << 24) /* 4 bits */ |
+                                    (data->error << 16) /* 8 bits are enough for socket errno */ |
                                     (socks5_proxied << 14) |
                                     (data->port_mapping_applied << 13) |
                                     (data->decryption_ignored << 12) |

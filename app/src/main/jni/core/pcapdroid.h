@@ -108,6 +108,7 @@ typedef struct {
     jint blocked_pkts;
     zdtun_conn_status_t status;
     int error;
+    zdtun_socks5_error_t socks5_error;
     char *info;
     jint uid;
     char country_code[3];
