@@ -182,23 +182,26 @@ static bool check_dns_req_allowed(pcapdroid_t *pd, zdtun_conn_t *conn, pkt_conte
     if(!is_dns_server)
         return(true);
 
-    if((tuple->ipproto == IPPROTO_UDP) && (ntohs(tuple->dst_port) == 53)) {
+    if(ntohs(tuple->dst_port) == 53) {
         zdtun_pkt_t *pkt = pctx->pkt;
-        int dns_length = pkt->l7_len;
+        bool is_dns = false;
 
-        if(dns_length >= sizeof(dns_packet_t)) {
-            dns_packet_t *dns_data = (dns_packet_t*) pkt->l7;
+        if(tuple->ipproto == IPPROTO_TCP) {
+            // no payload to check in the SYN, assume DNS
+            is_dns = true;
+        } else if(tuple->ipproto == IPPROTO_UDP) {
+            if(pkt->l7_len >= sizeof(dns_packet_t)) {
+                dns_packet_t *dns_data = (dns_packet_t*) pkt->l7;
 
-            if((ntohs(dns_data->flags) & DNS_FLAGS_MASK) != DNS_TYPE_REQUEST)
-                return(true);
+                if((ntohs(dns_data->flags) & DNS_FLAGS_MASK) != DNS_TYPE_REQUEST)
+                    return(true);
 
-            pd->num_dns_requests++;
+                is_dns = true;
+            }
+        }
 
+        if(is_dns) {
             if(is_internal_dns) {
-                /*
-                 * Direct the packet to the public DNS server. Checksum recalculation is not strictly necessary
-                 * here as zdtun will pd the connection.
-                 */
                 zdtun_ip_t ip = {0};
                 ip.ip4 = pd->vpn.ipv4.dns_server;
                 zdtun_conn_dnat(conn, &ip, htons(53), 4);
@@ -208,16 +211,6 @@ static bool check_dns_req_allowed(pcapdroid_t *pd, zdtun_conn_t *conn, pkt_conte
         }
     }
 
-    if(pd->socks5.dns_over_tcp && (tuple->ipproto == IPPROTO_TCP) && (ntohs(tuple->dst_port) == 53)) {
-        if(is_internal_dns) {
-            zdtun_ip_t ip = {0};
-            ip.ip4 = pd->vpn.ipv4.dns_server;
-            zdtun_conn_dnat(conn, &ip, htons(53), 4);
-        }
-
-        return(true);
-    }
-
     if(block_private_dns) {
         log_d("blocking packet directed to the DNS server");
         return(false);
@@ -225,6 +218,26 @@ static bool check_dns_req_allowed(pcapdroid_t *pd, zdtun_conn_t *conn, pkt_conte
 
     // allow
     return(true);
+}
+
+/* ******************************************************* */
+
+static void count_dns_request(pcapdroid_t *pd, pkt_context_t *pctx) {
+    zdtun_pkt_t *pkt = pctx->pkt;
+    pd_conn_t *data = pctx->data;
+
+    if((data->l7proto != NDPI_PROTOCOL_DNS) || (data->blocked_pkts > 0))
+        return;
+
+    // DNS over TCP messages are prefixed by a 2-bytes length.
+    // For simplicity, assume one message per segment.
+    int offset = (pctx->tuple->ipproto == IPPROTO_TCP) ? 2 : 0;
+    if(pkt->l7_len < (int)(offset + sizeof(dns_packet_t)))
+        return;
+
+    const dns_packet_t *dns_data = (const dns_packet_t*) (pkt->l7 + offset);
+    if((ntohs(dns_data->flags) & DNS_FLAGS_MASK) == DNS_TYPE_REQUEST)
+        pd->num_dns_requests++;
 }
 
 /* ******************************************************* */
@@ -599,6 +612,8 @@ int run_vpn(pcapdroid_t *pd) {
                         }
                     }
                 }
+
+                count_dns_request(pd, &pctx);
 
                 if(data->to_block) {
                     data->blocked_pkts++;
