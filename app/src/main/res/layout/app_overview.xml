@@ -261,14 +261,55 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/table" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/trackers_report"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawableEnd="@drawable/ic_external"
+        android:minWidth="0dp"
+        android:paddingHorizontal="5dp"
+        android:text="@string/trackers_report"
+        android:textSize="12sp"
+        app:drawableTint="@color/colorPrimary" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/privacy_report"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawableEnd="@drawable/ic_external"
+        android:minWidth="0dp"
+        android:paddingHorizontal="5dp"
+        android:text="@string/privacy_report"
+        android:textSize="12sp"
+        app:drawableTint="@color/colorPrimary" />
+
+    <!-- Wraps the buttons on multiple lines when the translated labels are too long -->
+    <androidx.constraintlayout.helper.widget.Flow
+        android:id="@+id/report_buttons"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:visibility="gone"
+        app:constraint_referenced_ids="trackers_report,privacy_report"
+        app:flow_horizontalBias="0"
+        app:flow_horizontalGap="10dp"
+        app:flow_horizontalStyle="packed"
+        app:flow_wrapMode="chain"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/table"
+        tools:visibility="visible" />
+
     <TextView
         android:id="@+id/permissions_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="8dp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/table"
+        app:layout_constraintTop_toBottomOf="@id/report_buttons"
         android:text="@string/permissions"/>
 
     <HorizontalScrollView
