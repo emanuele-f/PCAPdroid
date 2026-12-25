@@ -158,7 +158,7 @@ public class AppOverview extends Fragment implements MenuProvider {
             if(!Utils.isTv(ctx)) {
                 view.findViewById(R.id.report_buttons).setVisibility(View.VISIBLE);
                 view.findViewById(R.id.trackers_report).setOnClickListener(v ->
-                        openUrl("https://reports.exodus-privacy.eu.org/en/reports/" + mPinfo.packageName + "/latest"));
+                        openUrl("https://reports.exodus-privacy.eu.org/reports/" + mPinfo.packageName + "/latest"));
                 view.findViewById(R.id.privacy_report).setOnClickListener(v ->
                         openUrl("https://unlock-my-data.com/en/app/" + mPinfo.packageName));
             }
