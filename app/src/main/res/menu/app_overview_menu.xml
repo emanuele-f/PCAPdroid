@@ -7,7 +7,7 @@
         android:id="@+id/app_info"
         android:title="@string/app_info"
         android:orderInCategory="5"
-        android:icon="@drawable/ic_settings"
+        android:icon="@drawable/ic_external_large"
         app:showAsAction="ifRoom" />
 
     <item

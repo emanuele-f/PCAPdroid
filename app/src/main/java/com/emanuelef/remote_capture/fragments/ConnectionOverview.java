@@ -44,6 +44,7 @@ import com.emanuelef.remote_capture.CaptureService;
 import com.emanuelef.remote_capture.ConnectionsRegister;
 import com.emanuelef.remote_capture.R;
 import com.emanuelef.remote_capture.Utils;
+import com.emanuelef.remote_capture.activities.AppDetailsActivity;
 import com.emanuelef.remote_capture.activities.ConnectionDetailsActivity;
 import com.emanuelef.remote_capture.activities.MainActivity;
 import com.emanuelef.remote_capture.activities.MenuActionHandler;
@@ -207,10 +208,18 @@ public class ConnectionOverview extends Fragment implements ConnectionDetailsAct
 
             String uid_str = Integer.toString(mConn.uid);
             AppDescriptor app = (new AppsResolver(mActivity)).getAppByUid(mConn.uid, 0);
-            if(app != null)
+            View appDetails = view.findViewById(R.id.app_details);
+            if(app != null) {
                 appLabel.setText(String.format(getResources().getString(R.string.app_and_proto), app.getName(), uid_str));
-            else
+                appDetails.setOnClickListener(v -> {
+                    Intent intent = new Intent(mActivity, AppDetailsActivity.class);
+                    intent.putExtra(AppDetailsActivity.APP_UID_EXTRA, mConn.uid);
+                    startActivity(intent);
+                });
+            } else {
                 appLabel.setText(uid_str);
+                appDetails.setVisibility(View.GONE);
+            }
 
             view.findViewById(R.id.decryption_status_row)
                     .setVisibility(CaptureService.isDecryptingTLS() ? View.VISIBLE : View.GONE);

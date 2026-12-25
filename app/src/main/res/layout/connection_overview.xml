@@ -30,14 +30,38 @@
                 android:textAlignment="viewStart"
                 android:textStyle="bold"
                 android:text="@string/app" />
-            <TextView
-                android:id="@+id/detail_app"
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="0.75"
-                android:textAlignment="viewStart"
-                android:textIsSelectable="true"
-                tools:text="com.emanuelef.remote_capture (14503)" />
+                android:layout_weight="0.75">
+                <TextView
+                    android:id="@+id/detail_app"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAlignment="viewStart"
+                    android:textIsSelectable="true"
+                    app:layout_constrainedWidth="true"
+                    app:layout_constraintHorizontal_bias="0"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/app_details"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    tools:text="com.emanuelef.remote_capture (14503)" />
+                <ImageView
+                    android:id="@+id/app_details"
+                    android:layout_width="21dp"
+                    android:layout_height="21dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:paddingTop="1sp"
+                    android:paddingStart="2sp"
+                    android:src="@drawable/ic_arrow_circle_right"
+                    android:contentDescription="@string/app_details"
+                    app:layout_constraintStart_toEndOf="@id/detail_app"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </TableRow>
 
         <TableRow
