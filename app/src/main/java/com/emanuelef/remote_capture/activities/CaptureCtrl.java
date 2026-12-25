@@ -23,6 +23,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -48,6 +49,7 @@ import com.emanuelef.remote_capture.Billing;
 import com.emanuelef.remote_capture.BuildConfig;
 import com.emanuelef.remote_capture.CaptureHelper;
 import com.emanuelef.remote_capture.CaptureService;
+import com.emanuelef.remote_capture.ConnectionsRegister;
 import com.emanuelef.remote_capture.Log;
 import com.emanuelef.remote_capture.PCAPdroid;
 import com.emanuelef.remote_capture.PersistableUriPermission;
@@ -55,16 +57,23 @@ import com.emanuelef.remote_capture.R;
 import com.emanuelef.remote_capture.Utils;
 import com.emanuelef.remote_capture.model.AppDescriptor;
 import com.emanuelef.remote_capture.model.CaptureSettings;
+import com.emanuelef.remote_capture.model.ConnectionDescriptor;
 import com.emanuelef.remote_capture.model.CtrlPermissions;
 import com.emanuelef.remote_capture.model.CaptureStats;
 import com.emanuelef.remote_capture.model.Prefs;
 
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class CaptureCtrl extends AppCompatActivity {
     public static final String ACTION_START = "start";
     public static final String ACTION_STOP = "stop";
     public static final String ACTION_STATUS = "get_status";
+    public static final String ACTION_EXPORT_CSV = "export_csv";
     public static final String ACTION_PEER_INFO = "get_peer_info";
     public static final String ACTION_NOTIFY_STATUS = "com.emanuelef.remote_capture.CaptureStatus";
     private static final String TAG = "CaptureCtrl";
@@ -274,6 +283,7 @@ public class CaptureCtrl extends AppCompatActivity {
             }
 
             PCAPdroid.getInstance().setIsDecryptingPcap(false);
+            PCAPdroid.getInstance().setLoadedPcapBasename(null);
 
             if(!settings.pcap_uri.isEmpty()) {
                 persistableUriPermission.checkPermission(settings.pcap_uri, settings.pcapng_format, granted_uri -> {
@@ -307,6 +317,9 @@ public class CaptureCtrl extends AppCompatActivity {
             res.putExtra("version_code", BuildConfig.VERSION_CODE);
 
             putStats(res, CaptureService.getStats());
+        } else if(action.equals(ACTION_EXPORT_CSV)) {
+            exportCsv(req_intent);
+            return;
         } else {
             Log.e(TAG, "unknown action: " + action);
             abort();
@@ -315,6 +328,69 @@ public class CaptureCtrl extends AppCompatActivity {
 
         setResult(RESULT_OK, res);
         finish();
+    }
+
+    private void exportCsv(Intent req_intent) {
+        ConnectionsRegister reg = CaptureService.getConnsRegister();
+        if(reg == null) {
+            Log.e(TAG, "no connections to export");
+            abort(false);
+            return;
+        }
+
+        String csv_name = req_intent.getStringExtra("csv_name");
+        if((csv_name == null) || csv_name.isEmpty())
+            csv_name = Utils.getExportFileName(this, "csv");
+        else if(csv_name.contains("/")) {
+            // prevent writing outside the downloads folder
+            Log.e(TAG, "invalid csv_name: " + csv_name);
+            abort(false);
+            return;
+        }
+
+        final String fname = csv_name;
+        final Context ctx = getApplicationContext();
+        final List<ConnectionDescriptor> conns = reg.getConnections();
+        Log.d(TAG, "Exporting " + conns.size() + " connections to " + fname);
+
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        executor.execute(() -> {
+            String saved_name = writeCsv(ctx, fname, conns);
+
+            runOnUiThread(() -> {
+                if(saved_name != null) {
+                    Intent res = new Intent();
+                    res.putExtra("csv_name", saved_name);
+                    setResult(RESULT_OK, res);
+                } else {
+                    Utils.showToast(this, R.string.cannot_write_file);
+                    setResult(RESULT_CANCELED, null);
+                }
+
+                finish();
+            });
+        });
+        executor.shutdown();
+    }
+
+    // returns the name of the written file, or null on failure
+    private static @Nullable String writeCsv(Context ctx, String fname, List<ConnectionDescriptor> conns) {
+        Uri uri = Utils.getDownloadsUri(ctx, fname);
+        if(uri == null)
+            return null;
+
+        try(OutputStream out = ctx.getContentResolver().openOutputStream(uri, "rwt")) {
+            if(out == null)
+                return null;
+
+            out.write(ConnectionsRegister.dumpCsv(ctx, conns).getBytes(StandardCharsets.UTF_8));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+
+        Utils.UriStat stat = Utils.getUriStat(ctx, uri);
+        return ((stat != null) && (stat.name != null)) ? stat.name : fname;
     }
 
     public static void notifyCaptureStopped(Context ctx, CaptureStats stats) {

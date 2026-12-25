@@ -473,52 +473,16 @@ public class ConnectionsAdapter extends RecyclerView.Adapter<ConnectionsAdapter.
     }
 
     public String dumpConnectionsCsv(boolean selectedOnly) {
-        StringBuilder builder = new StringBuilder();
-        AppsResolver resolver = new AppsResolver(mContext);
-        boolean malwareDetection = CaptureService.isMalwareDetectionEnabled();
-
-        String header = mContext.getString(R.string.connections_csv_fields);
-        builder.append(header);
-        if(malwareDetection)
-            builder.append(",Malicious");
-        builder.append("\n");
+        ArrayList<ConnectionDescriptor> conns = new ArrayList<>();
 
         for(int i = 0; i < getItemCount(); i++) {
             ConnectionDescriptor conn = getItem(i);
 
-            if((conn != null) && (!selectedOnly || mSelectedItems.contains(conn.incr_id))) {
-                AppDescriptor app = resolver.getAppByUid(conn.uid, 0);
-
-                builder.append(conn.ipproto);                               builder.append(",");
-                builder.append(conn.src_ip);                                builder.append(",");
-                builder.append(conn.src_port);                              builder.append(",");
-                builder.append(conn.dst_ip);                                builder.append(",");
-                builder.append(conn.dst_port);                              builder.append(",");
-                builder.append(conn.uid);                                   builder.append(",");
-                builder.append((app != null) ? app.getName() : "");         builder.append(",");
-                builder.append((app != null) ? app.getPackageName() : "");  builder.append(",");
-                builder.append(conn.l7proto);                               builder.append(",");
-                builder.append(conn.getStatusLabel(mContext));              builder.append(",");
-                builder.append((conn.info != null) ? conn.info : "");       builder.append(",");
-                builder.append(conn.sent_bytes);                            builder.append(",");
-                builder.append(conn.rcvd_bytes);                            builder.append(",");
-                builder.append(conn.sent_pkts);                             builder.append(",");
-                builder.append(conn.rcvd_pkts);                             builder.append(",");
-                builder.append(Utils.formatMillisIso8601(mContext, conn.first_seen));                            builder.append(",");
-                builder.append(Utils.formatMillisIso8601(mContext, conn.last_seen));
-
-                if(malwareDetection) {
-                    builder.append(",");
-
-                    if(conn.isBlacklisted())
-                        builder.append("yes");
-                }
-
-                builder.append("\n");
-            }
+            if((conn != null) && (!selectedOnly || mSelectedItems.contains(conn.incr_id)))
+                conns.add(conn);
         }
 
-        return builder.toString();
+        return ConnectionsRegister.dumpCsv(mContext, conns);
     }
 
     public void toggleSelection(int position) {

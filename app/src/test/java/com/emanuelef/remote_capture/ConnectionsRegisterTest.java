@@ -35,6 +35,7 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -106,6 +107,45 @@ public class ConnectionsRegisterTest {
         assertEquals(2, reg.getConn(0).incr_id);
         // newest should be id=9
         assertEquals(9, reg.getConn(MAX_CONNECTIONS - 1).incr_id);
+    }
+
+    @Test
+    public void testGetConnections() {
+        assertTrue(reg.getConnections().isEmpty());
+
+        for (int i = 0; i < MAX_CONNECTIONS + 2; i++)
+            reg.newConnections(new ConnectionDescriptor[]{newConn(1000)});
+
+        List<ConnectionDescriptor> conns = reg.getConnections();
+        assertEquals(MAX_CONNECTIONS, conns.size());
+
+        for (int i = 0; i < MAX_CONNECTIONS; i++)
+            assertEquals(i + 2, conns.get(i).incr_id);
+    }
+
+    @Test
+    public void testDumpCsv() {
+        ConnectionDescriptor conn = newConn(1000);
+        conn.info = "example.org";
+        reg.newConnections(new ConnectionDescriptor[]{conn, newConn(1000)});
+
+        Context context = ApplicationProvider.getApplicationContext();
+        String[] lines = ConnectionsRegister.dumpCsv(context, reg.getConnections()).split("\n");
+        assertEquals(3, lines.length);
+        assertEquals(context.getString(R.string.connections_csv_fields), lines[0]);
+        assertTrue(lines[1].startsWith("6,1.1.1.1,51234,2.2.2.2,80,1000,"));
+        assertTrue(lines[1].contains(",example.org,"));
+        assertEquals(lines[0].split(",").length, lines[1].split(",").length);
+    }
+
+    @Test
+    public void testDumpCsvEscaping() {
+        ConnectionDescriptor conn = newConn(1000);
+        conn.info = "a,\"b\"";
+        reg.newConnections(new ConnectionDescriptor[]{conn});
+
+        String csv = ConnectionsRegister.dumpCsv(ApplicationProvider.getApplicationContext(), reg.getConnections());
+        assertTrue(csv.contains(",\"a,\"\"b\"\"\","));
     }
 
     @Test

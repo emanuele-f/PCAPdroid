@@ -14,6 +14,7 @@ where ACTION is one of:
   - `start`: starts the capture with the specified parameters
   - `stop`: stops the capture
   - `get_status`: get the capture status
+  - `export_csv`: export the connections to a CSV file, see [Exporting the connections](#exporting-the-connections)
 
 The `api_key` parameter usage is described in the [User Consent section](#user-consent) below.
 
@@ -193,6 +194,20 @@ In the result of the `stop` and `get_status` actions and in the broadcast of `Ca
 | pkts_dropped        | int    |  50 | in root mode, number of packets not analyzed and not dumped        |
 | ipv6_bytes_sent     | long   |  74 | IPv6 bytes sent (from the device to the Internet)                  |
 | ipv6_bytes_recv     | long   |  74 | IPv6 bytes received (from the Internet to the device)              |
+
+## Exporting the connections
+
+Since version 99, the `export_csv` action can be used to export the connections to a CSV file in the `Download/PCAPdroid` directory:
+
+```bash
+adb shell am start -e action export_csv -e api_key [API_KEY] -e csv_name connections.csv -n com.emanuelef.remote_capture/.activities.CaptureCtrl
+```
+
+The optional `csv_name` parameter specifies the file name, without any path. If not set, a unique name is generated. On success, the result Intent contains the actual file name in the `csv_name` extra. If another file with the same name was already created by PCAPdroid, it is overwritten.
+
+The CSV has the same format as the one exported from the PCAPdroid UI, and it always contains all the connections in memory, regardless of the filters set in the UI. When many connections are captured, the oldest ones are discarded and won't be exported.
+
+The connections can be exported both while the capture is running and after it is stopped, until a new capture is started or PCAPdroid is terminated. If there is no capture data, the action fails.
 
 ## Dumping PCAP to file
 

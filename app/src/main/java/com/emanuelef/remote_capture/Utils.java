@@ -814,6 +814,14 @@ public class Utils {
         return fname;
     }
 
+    // Quotes the value if needed, according to RFC 4180
+    public static String escapeCsv(String val) {
+        if (!val.contains(",") && !val.contains("\"") && !val.contains("\n") && !val.contains("\r"))
+            return val;
+
+        return "\"" + val.replace("\"", "\"\"") + "\"";
+    }
+
     // Returns the export filename with the given extension.
     // If a PCAP file was loaded by the user, uses that filename as base.
     // Otherwise, generates a unique filename based on date/time.

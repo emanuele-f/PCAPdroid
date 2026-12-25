@@ -345,6 +345,61 @@ public class ConnectionsRegister {
         return mItemsRing[pos];
     }
 
+    // returns a snapshot of the connections, from the oldest to the newest
+    public synchronized List<ConnectionDescriptor> getConnections() {
+        ArrayList<ConnectionDescriptor> rv = new ArrayList<>(mCurItems);
+
+        for(int i=0; i<mCurItems; i++)
+            rv.add(getConn(i));
+
+        return rv;
+    }
+
+    public static String dumpCsv(Context context, List<ConnectionDescriptor> conns) {
+        StringBuilder builder = new StringBuilder();
+        AppsResolver resolver = new AppsResolver(context);
+        boolean malwareDetection = CaptureService.isMalwareDetectionEnabled();
+
+        String header = context.getString(R.string.connections_csv_fields);
+        builder.append(header);
+        if(malwareDetection)
+            builder.append(",Malicious");
+        builder.append("\n");
+
+        for(ConnectionDescriptor conn: conns) {
+            AppDescriptor app = resolver.getAppByUid(conn.uid, 0);
+
+            builder.append(conn.ipproto);                               builder.append(",");
+            builder.append(conn.src_ip);                                builder.append(",");
+            builder.append(conn.src_port);                              builder.append(",");
+            builder.append(conn.dst_ip);                                builder.append(",");
+            builder.append(conn.dst_port);                              builder.append(",");
+            builder.append(conn.uid);                                   builder.append(",");
+            builder.append((app != null) ? Utils.escapeCsv(app.getName()) : "");    builder.append(",");
+            builder.append((app != null) ? app.getPackageName() : "");  builder.append(",");
+            builder.append(Utils.escapeCsv(conn.l7proto));              builder.append(",");
+            builder.append(Utils.escapeCsv(conn.getStatusLabel(context)));          builder.append(",");
+            builder.append((conn.info != null) ? Utils.escapeCsv(conn.info) : "");  builder.append(",");
+            builder.append(conn.sent_bytes);                            builder.append(",");
+            builder.append(conn.rcvd_bytes);                            builder.append(",");
+            builder.append(conn.sent_pkts);                             builder.append(",");
+            builder.append(conn.rcvd_pkts);                             builder.append(",");
+            builder.append(Utils.formatMillisIso8601(context, conn.first_seen));    builder.append(",");
+            builder.append(Utils.formatMillisIso8601(context, conn.last_seen));
+
+            if(malwareDetection) {
+                builder.append(",");
+
+                if(conn.isBlacklisted())
+                    builder.append("yes");
+            }
+
+            builder.append("\n");
+        }
+
+        return builder.toString();
+    }
+
     public synchronized int getConnPositionById(int incr_id) {
         if(mCurItems <= 0)
             return -1;
