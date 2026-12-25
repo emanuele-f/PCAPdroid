@@ -672,4 +672,6 @@
     <string name="socks5_err_invalid_reply_msg">The server sent an unexpected reply. Check that the configured address and port belong to a SOCKS5 proxy</string>
     <string name="socks5_err_closed">Closed by the proxy</string>
     <string name="socks5_err_closed_msg">The SOCKS5 proxy closed the connection before completing the request</string>
+    <string name="trackers_report">Trackers report</string>
+    <string name="privacy_report">Privacy report</string>
 </resources>

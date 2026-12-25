@@ -20,9 +20,11 @@
 package com.emanuelef.remote_capture.fragments;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -151,6 +153,15 @@ public class AppOverview extends Fragment implements MenuProvider {
                 view.findViewById(R.id.permissions_label).setVisibility(View.GONE);
                 view.findViewById(R.id.permissions).setVisibility(View.GONE);
             }
+
+            // the buttons cannot be focused on TV, see above
+            if(!Utils.isTv(ctx)) {
+                view.findViewById(R.id.report_buttons).setVisibility(View.VISIBLE);
+                view.findViewById(R.id.trackers_report).setOnClickListener(v ->
+                        openUrl("https://reports.exodus-privacy.eu.org/en/reports/" + mPinfo.packageName + "/latest"));
+                view.findViewById(R.id.privacy_report).setOnClickListener(v ->
+                        openUrl("https://unlock-my-data.com/en/app/" + mPinfo.packageName));
+            }
         } else {
             // This is a virtual App
             if(!dsc.getDescription().isEmpty()) {
@@ -233,6 +244,10 @@ public class AppOverview extends Fragment implements MenuProvider {
         }
 
         return false;
+    }
+
+    private void openUrl(String url) {
+        Utils.startActivity(requireContext(), new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
     }
 
     private void updateStatus() {

@@ -261,6 +261,47 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/table" />
 
+    <LinearLayout
+        android:id="@+id/report_buttons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/table"
+        tools:visibility="visible">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/trackers_report"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:paddingHorizontal="8dp"
+            android:text="@string/trackers_report"
+            android:textColor="@color/colorTabText"
+            android:textSize="12sp"
+            app:icon="@drawable/ic_external"
+            app:iconGravity="textEnd"
+            app:iconTint="@color/colorTabText" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/privacy_report"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="8dp"
+            android:text="@string/privacy_report"
+            android:textColor="@color/colorTabText"
+            android:textSize="12sp"
+            app:icon="@drawable/ic_external"
+            app:iconGravity="textEnd"
+            app:iconTint="@color/colorTabText" />
+    </LinearLayout>
+
     <TextView
         android:id="@+id/permissions_label"
         android:layout_width="wrap_content"
@@ -268,7 +309,7 @@
         android:layout_marginTop="16dp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/table"
+        app:layout_constraintTop_toBottomOf="@id/report_buttons"
         android:text="@string/permissions"/>
 
     <HorizontalScrollView
