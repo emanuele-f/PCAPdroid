@@ -22,4 +22,4 @@ If AI was used:
 
 ## Screenshots
 
-<!-- Consider addding the relevant screenshots. Remove this section otherwise -->
+<!-- Consider adding the relevant screenshots. Remove this section otherwise -->
