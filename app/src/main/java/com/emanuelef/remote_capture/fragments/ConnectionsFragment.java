@@ -395,6 +395,10 @@ public class ConnectionsFragment extends Fragment implements ConnectionsListener
         // Register for service status
         CaptureService.observeStatus(getViewLifecycleOwner(), serviceStatus -> {
             if(serviceStatus == CaptureService.ServiceStatus.STARTED) {
+                // the adapter still has the items count of the previous register
+                if (!isResumed())
+                    mAdapter.connectionsChanges(0);
+
                 // register the new connection register
                 updateConnsListener();
 
