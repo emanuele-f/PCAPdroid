@@ -18,12 +18,18 @@
  */
 
 package com.emanuelef.remote_capture.fragments.prefs;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.InputType;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ImageSpan;
+import android.util.TypedValue;
 import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.preference.DropDownPreference;
 import androidx.preference.EditTextPreference;
 import androidx.preference.Preference;
@@ -77,6 +83,7 @@ public class ProxySettings extends SettingsSubFragment {
         mProxyType = Objects.requireNonNull(findPreference(Prefs.PREF_PROXY_TYPE_KEY));
         mSystemDnsWarning = Objects.requireNonNull(findPreference("dns_settings"));
         mSystemDnsWarning.setSummary(getString(R.string.proxy_system_dns_warning, getString(R.string.use_system_dns)));
+        addWarningIcon(mSystemDnsWarning);
 
         mProxyType.setOnPreferenceChangeListener((preference, newValue) -> {
             refreshVisibility(Prefs.getProxyType(newValue.toString()));
@@ -124,6 +131,19 @@ public class ProxySettings extends SettingsSubFragment {
         pref.setOnBindEditTextListener(editText -> editText.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED));
         pref.setOnPreferenceChangeListener((preference, newValue) -> Utils.validatePort(newValue.toString()));
         return pref;
+    }
+
+    private void addWarningIcon(Preference pref) {
+        Drawable warningIcon = Objects.requireNonNull(ContextCompat.getDrawable(requireContext(), R.drawable.ic_exclamation_triangle_solid)).mutate();
+        warningIcon.setTint(ContextCompat.getColor(requireContext(), R.color.warning));
+
+        int iconHeight = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 14, getResources().getDisplayMetrics());
+        int iconWidth = iconHeight * warningIcon.getIntrinsicWidth() / warningIcon.getIntrinsicHeight();
+        warningIcon.setBounds(0, 0, iconWidth, iconHeight);
+
+        SpannableStringBuilder warningTitle = new SpannableStringBuilder("  ").append(pref.getTitle());
+        warningTitle.setSpan(new ImageSpan(warningIcon, ImageSpan.ALIGN_BASELINE), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        pref.setTitle(warningTitle);
     }
 
     private void refreshVisibility(Prefs.ProxyType proxy_type) {
