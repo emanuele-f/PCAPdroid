@@ -1,0 +1,116 @@
+<PreferenceScreen
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <DropDownPreference
+        app:key="proxy_type"
+        app:title="@string/proxy_redirection"
+        android:entries="@array/proxy_type_labels"
+        android:entryValues="@array/proxy_type"
+        app:iconSpaceReserved="false"
+        app:defaultValue="none"
+        app:useSimpleSummaryProvider="true" />
+
+    <Preference
+        app:key="http_proxy_note"
+        app:summary="@string/http_proxy_note"
+        app:iconSpaceReserved="false"
+        app:isPreferenceVisible="false"
+        app:selectable="false"
+        app:persistent="false" />
+
+    <EditTextPreference
+        app:key="socks5_proxy_ip_address"
+        app:title="@string/proxy_host"
+        app:defaultValue="0.0.0.0"
+        app:iconSpaceReserved="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:key="http_proxy_host"
+        app:title="@string/proxy_host"
+        app:defaultValue="0.0.0.0"
+        app:iconSpaceReserved="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:key="socks5_proxy_port"
+        app:title="@string/proxy_port"
+        app:iconSpaceReserved="false"
+        app:defaultValue="1080"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:key="http_proxy_port"
+        app:title="@string/proxy_port"
+        app:iconSpaceReserved="false"
+        app:defaultValue="8080"
+        app:useSimpleSummaryProvider="true" />
+
+    <SwitchPreference
+        app:key="socks5_udp_enabled"
+        app:title="@string/proxy_udp"
+        app:iconSpaceReserved="false"
+        app:summary="@string/proxy_udp_summary"
+        app:defaultValue="false" />
+
+    <SwitchPreference
+        app:key="socks5_dns_over_tcp"
+        app:title="@string/proxy_dns_over_tcp"
+        app:iconSpaceReserved="false"
+        app:summary="@string/proxy_dns_over_tcp_summary"
+        app:defaultValue="false" />
+
+    <SwitchPreference
+        app:key="http_proxy_dns_over_tcp"
+        app:title="@string/proxy_dns_over_tcp"
+        app:iconSpaceReserved="false"
+        app:summary="@string/proxy_dns_over_tcp_summary"
+        app:defaultValue="false" />
+
+    <Preference
+        app:key="dns_settings"
+        app:title="@string/warning"
+        app:iconSpaceReserved="false"
+        app:isPreferenceVisible="false"
+        app:persistent="false"
+        app:fragment="com.emanuelef.remote_capture.fragments.prefs.DnsSettings" />
+
+    <SwitchPreference
+        app:key="socks5_auth_enabled"
+        app:title="@string/proxy_auth"
+        app:iconSpaceReserved="false"
+        app:summary="@string/proxy_auth_summary"
+        app:defaultValue="false" />
+
+    <SwitchPreference
+        app:key="http_proxy_auth_enabled"
+        app:title="@string/proxy_auth"
+        app:iconSpaceReserved="false"
+        app:summary="@string/proxy_auth_summary"
+        app:defaultValue="false" />
+
+    <EditTextPreference
+        app:key="socks5_username"
+        app:title="@string/username"
+        app:iconSpaceReserved="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:key="http_proxy_username"
+        app:title="@string/username"
+        app:iconSpaceReserved="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:key="socks5_password"
+        app:title="@string/password"
+        app:iconSpaceReserved="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:key="http_proxy_password"
+        app:title="@string/password"
+        app:iconSpaceReserved="false"
+        app:useSimpleSummaryProvider="true" />
+</PreferenceScreen>

@@ -250,10 +250,10 @@ public class CaptureCtrl extends AppCompatActivity {
                 !Prefs.getCollectorHost(prefs).equals(settings.collector_address))
             return settings.collector_address;
 
-        if(settings.socks5_enabled &&
-                !Utils.isLocalNetworkAddress(settings.socks5_proxy_address) &&
-                !Prefs.getSocks5ProxyHost(prefs).equals(settings.socks5_proxy_address))
-            return settings.socks5_proxy_address;
+        if((settings.proxy_type != Prefs.ProxyType.NONE) &&
+                !Utils.isLocalNetworkAddress(settings.proxy_host) &&
+                !Prefs.getProxyHost(prefs, settings.proxy_type).equals(settings.proxy_host))
+            return settings.proxy_host;
 
         // ok
         return null;

@@ -87,6 +87,8 @@ public class PCAPdroid extends Application {
         }
         builder.apply();
 
+        Prefs.migrate(PreferenceManager.getDefaultSharedPreferences(this));
+
         mInstance = new WeakReference<>(this);
         mLocalizedContext = createConfigurationContext(Utils.getLocalizedConfig(this));
         mIsUsharkAvailable = CaptureService.isUsharkAvailable(this);

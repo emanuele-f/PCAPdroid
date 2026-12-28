@@ -116,7 +116,6 @@
     <string name="country">Land</string>
     <string name="other_prefs">Annet</string>
     <string name="system_default">System</string>
-    <string name="socks5_proxy">Skru på SOCKS5-mellomtjener</string>
     <string name="blacklists">Svartelister</string>
     <string name="status_not_loaded">Ikke innlastet</string>
     <string name="allow">Tillat</string>
@@ -169,7 +168,6 @@
     <string name="capture_prefs">Trafikkfangst</string>
     <string name="root_capture_summary">Lar PCAPdroid kjøre med andre VPN-programmer</string>
     <string name="netd_app_info">Systemnissen som utfører DNS-oppslag</string>
-    <string name="enable_socks5_proxy_summary">Videresend alle TCP-tilkoblinger til angitt SOCKS5-mellomtjener</string>
     <string name="unknown_app_info">«Ukjent» tilkjennegir tilkoblinger hvis program ikke kunne fastsettes.</string>
     <string name="root_capture">Fangst med rot-tilgang</string>
     <string name="ctrl_consent">Et program vil fane din enhetstrafikk.
@@ -251,7 +249,7 @@
     <string name="traffic_dump">Trafikk-dump</string>
     <string name="conn_status_active">Aktiv</string>
     <string name="phone_app">Telefonprogram</string>
-    <string name="socks5_info">SOCKS5-mellomtjener: %1$s:%2$d</string>
+    <string name="socks5_proxy_info">SOCKS5-mellomtjener: %1$s:%2$d</string>
     <string name="phone_app_info">Telefonitjenester</string>
     <string name="unblock">Avblokker …</string>
     <string name="traffic_inspection">Trafikk-inspeksjon</string>

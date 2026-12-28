@@ -615,7 +615,7 @@
         tools:text="The client may not trust certificate" />
 
     <TextView
-        android:id="@+id/socks5_msg"
+        android:id="@+id/proxy_msg"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="parent"
@@ -625,7 +625,7 @@
         android:layout_marginTop="8dp"
         android:visibility="gone"
         tools:visibility="visible"
-        android:text="@string/connection_redirected_socks5" />
+        android:text="@string/connection_redirected_proxy" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

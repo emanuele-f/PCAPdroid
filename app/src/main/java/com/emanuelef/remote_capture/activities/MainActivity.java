@@ -944,8 +944,8 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
                 (Prefs.getDumpMode(mPrefs) == Prefs.DumpMode.TCP_EXPORTER);
 
         if((exporterEnabled && !Utils.isLocalNetworkAddress(Prefs.getCollectorHost(mPrefs))) ||
-                (Prefs.getSocks5Enabled(mPrefs) && !Utils.isLocalNetworkAddress(Prefs.getSocks5ProxyHost(mPrefs)))) {
-            Log.i(TAG, "Showing possible scan notice");
+                ((Prefs.getProxyType(mPrefs) != Prefs.ProxyType.NONE) && !Utils.isLocalNetworkAddress(Prefs.getProxyHost(mPrefs, Prefs.getProxyType(mPrefs))))) {
+            Log.i(TAG, "Showing possible scam notice");
 
             AlertDialog dialog = new AlertDialog.Builder(this)
                     .setTitle(R.string.warning)

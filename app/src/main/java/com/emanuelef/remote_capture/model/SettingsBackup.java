@@ -276,6 +276,8 @@ public class SettingsBackup {
         }
 
         editor.commit();
+
+        Prefs.migrate(prefs);
     }
 
     public long getCreationTime() {

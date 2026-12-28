@@ -275,12 +275,12 @@ static bool spoof_dns_reply(pcapdroid_t *pd, zdtun_conn_t *conn, pkt_context_t *
 
     const zdtun_5tuple_t *tuple = pctx->tuple;
     uint8_t alen = (qtype == 0x01) ? 4 : 16;
-    int iplen = zdtun_iphdr_len(pd->zdt, conn);
+    int iplen = zdtun_iphdr_len(conn);
     unsigned int len = iplen + 8 /* UDP */ + sizeof(dns_packet_t) + qlen + 5 /* type, ... */ + 12 /* answer */ + alen;
     char buf[len];
     memset(buf, 0, len);
 
-    zdtun_make_iphdr(pd->zdt, conn, buf, len - iplen);
+    zdtun_make_iphdr(conn, buf, len - iplen);
 
     struct udphdr *udp = (struct udphdr*)(buf + iplen);
     udp->uh_sport = tuple->dst_port;
@@ -309,7 +309,7 @@ static bool spoof_dns_reply(pcapdroid_t *pd, zdtun_conn_t *conn, pkt_context_t *
 
     // checksum
     udp->uh_sum = 0;
-    udp->uh_sum = zdtun_l3_checksum(pd->zdt, conn, buf, (char*)udp, len - iplen);
+    udp->uh_sum = zdtun_l3_checksum(conn, buf, (char*)udp, len - iplen);
 
     //hexdump(buf, len);
     write(pd->vpn.tunfd, buf, len);
@@ -359,7 +359,7 @@ static void connection_closed(zdtun_t *zdt, const zdtun_conn_t *conn_info) {
     pd_giveup_dpi(pd, data, tuple);
     data->status = zdtun_conn_get_status(conn_info);
     data->error = zdtun_conn_get_error(conn_info);
-    data->socks5_error = zdtun_conn_get_socks5_error(conn_info);
+    data->proxy_error = zdtun_conn_get_proxy_error(conn_info);
     data->to_purge = true;
 }
 
@@ -375,7 +375,7 @@ static void update_conn_status(zdtun_t *zdt, const zdtun_pkt_t *pkt, uint8_t fro
     if(data->status >= CONN_STATUS_CLOSED) {
         data->to_purge = true;
         data->error = zdtun_conn_get_error(conn_info);
-        data->socks5_error = zdtun_conn_get_socks5_error(conn_info);
+        data->proxy_error = zdtun_conn_get_proxy_error(conn_info);
     }
 }
 
@@ -396,14 +396,14 @@ static bool matches_decryption_whitelist(pcapdroid_t *pd, const zdtun_5tuple_t *
 /* ******************************************************* */
 
 static bool is_dns_to_convert(pcapdroid_t *pd, const zdtun_5tuple_t *tuple) {
-    return pd->socks5.dns_over_tcp && (tuple->ipproto == IPPROTO_UDP) && (ntohs(tuple->dst_port) == 53);
+    return pd->proxy.dns_over_tcp && (tuple->ipproto == IPPROTO_UDP) && (ntohs(tuple->dst_port) == 53);
 }
 
 /* ******************************************************* */
 
-// NOTE: this handles both user-specified SOCKS5 and TLS decryption
+// NOTE: this handles both user-specified SOCKS5/HTTP proxy and TLS decryption
 static bool should_proxify(pcapdroid_t *pd, const zdtun_5tuple_t *tuple, pd_conn_t *data) {
-    if(!pd->socks5.enabled)
+    if(!pd->proxy.enabled)
         return false;
 
     if (pd->tls_decryption.list) {
@@ -418,7 +418,7 @@ static bool should_proxify(pcapdroid_t *pd, const zdtun_5tuple_t *tuple, pd_conn
     }
 
     return (tuple->ipproto == IPPROTO_TCP) ||
-           ((tuple->ipproto == IPPROTO_UDP) && pd->socks5.udp_enabled) ||
+           ((tuple->ipproto == IPPROTO_UDP) && pd->proxy.udp_enabled) ||
            is_dns_to_convert(pd, tuple);
 }
 
@@ -493,11 +493,20 @@ int run_vpn(pcapdroid_t *pd) {
 
     pd->zdt = zdt;
 
-    if(pd->socks5.enabled) {
-        zdtun_set_socks5_proxy(zdt, &pd->socks5.proxy_ip, pd->socks5.proxy_port, pd->socks5.proxy_ipver);
+    if(pd->proxy.enabled) {
+        bool has_auth = pd->proxy.user[0] && (pd->proxy.pass[0] || pd->proxy.is_http);
 
-        if(pd->socks5.proxy_user[0] && pd->socks5.proxy_pass[0])
-            zdtun_set_socks5_userpass(zdt, pd->socks5.proxy_user, pd->socks5.proxy_pass);
+        if(pd->proxy.is_http) {
+            zdtun_set_http_proxy(zdt, &pd->proxy.ip, pd->proxy.port, pd->proxy.ipver);
+
+            if(has_auth)
+                zdtun_set_http_proxy_userpass(zdt, pd->proxy.user, pd->proxy.pass);
+        } else {
+            zdtun_set_socks5_proxy(zdt, &pd->proxy.ip, pd->proxy.port, pd->proxy.ipver);
+
+            if(has_auth)
+                zdtun_set_socks5_proxy_userpass(zdt, pd->proxy.user, pd->proxy.pass);
+        }
     }
 
     pd_refresh_time(pd);
@@ -610,7 +619,7 @@ int run_vpn(pcapdroid_t *pd) {
                         // spoof a reply with an invalid IP.
                         if((data->l7proto == NDPI_PROTOCOL_DNS) && (tuple->ipproto == IPPROTO_UDP)) {
                             spoof_dns_reply(pd, conn, &pctx);
-                            zdtun_conn_close(zdt, conn, CONN_STATUS_CLOSED);
+                            zdtun_conn_close(conn, CONN_STATUS_CLOSED);
                         }
                     }
                 }
@@ -626,7 +635,7 @@ int run_vpn(pcapdroid_t *pd) {
 
                 // NOTE: zdtun_forward will call remote2vpn
                 data->vpn.fw_pctx = &pctx;
-                if(zdtun_forward(zdt, &pkt, conn) != 0) {
+                if(zdtun_forward(conn, &pkt) != 0) {
                     char buf[512];
                     zdtun_conn_status_t status = zdtun_conn_get_status(conn);
 
@@ -638,7 +647,7 @@ int run_vpn(pcapdroid_t *pd) {
                     } else
                         log_w("%s: net/host unreachable", zdtun_5tuple2str(&pkt.tuple, buf, sizeof(buf)));
 
-                    zdtun_conn_close(zdt, conn, CONN_STATUS_ERROR);
+                    zdtun_conn_close(conn, CONN_STATUS_ERROR);
                     goto housekeeping;
                 } else {
                     // zdtun_forward was successful

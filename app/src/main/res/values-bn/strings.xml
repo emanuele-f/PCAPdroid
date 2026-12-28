@@ -86,13 +86,8 @@
     <string name="system_default">সিস্টেমের ডিফল্ট</string>
     <string name="no_activity_file_selection">ফাইল নির্বাচন পরিচালনার জন্য কোনো অ্যাপ পাওয়া যায়নি</string>
     <string name="file_saved_with_name">ফাইলটি \"%1$s\" নামে সংরক্ষিত হয়েছে</string>
-    <string name="socks5_proxy">SOCKS5</string>
-    <string name="socks5_redirection">SOCKS5 পুনর্নির্দেশ</string>
-    <string name="socks5_summary">SOCKS5 প্রক্সিতে পুনর্নির্দেশ কনফিগার করুন</string>
-    <string name="enable_socks5_proxy_summary">সব TCP সংযোগ একটি SOCKS5 প্রক্সিতে পুনর্নির্দেশ করুন</string>
-    <string name="socks5_info">SOCKS5 প্রক্সি: %1$s:%2$d</string>
-    <string name="socks5_auth">SOCKS5 প্রমাণীকরণ</string>
-    <string name="socks5_auth_summary">ব্যবহারকারীর নাম ও পাসওয়ার্ডের মাধ্যমে প্রক্সিতে প্রমাণীকরণ করুন</string>
+    <string name="socks5_proxy_info">SOCKS5 প্রক্সি: %1$s:%2$d</string>
+    <string name="proxy_auth_summary">ব্যবহারকারীর নাম ও পাসওয়ার্ডের মাধ্যমে প্রক্সিতে প্রমাণীকরণ করুন</string>
     <string name="proxy_host">প্রক্সি হোস্ট</string>
     <string name="proxy_port">প্রক্সি পোর্ট</string>
     <string name="root_capture">রুট হিসেবে ক্যাপচার করুন</string>

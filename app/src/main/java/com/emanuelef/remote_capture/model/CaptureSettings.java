@@ -37,14 +37,14 @@ public class CaptureSettings implements Serializable {
     public String collector_address;
     public int collector_port;
     public int http_server_port;
-    public boolean socks5_enabled;
+    public Prefs.ProxyType proxy_type;
     public boolean tls_decryption;
-    public String socks5_proxy_address;
-    public int socks5_proxy_port;
-    public boolean socks5_udp;
-    public boolean socks5_dns_over_tcp;
-    public String socks5_username;
-    public String socks5_password;
+    public String proxy_host;
+    public int proxy_port;
+    public boolean proxy_udp;
+    public boolean proxy_dns_over_tcp;
+    public String proxy_username;
+    public String proxy_password;
     public Prefs.IpMode ip_mode;
     public String input_pcap_path;
     public boolean root_capture;
@@ -69,13 +69,13 @@ public class CaptureSettings implements Serializable {
         collector_address = Prefs.getCollectorHost(prefs);
         collector_port = Prefs.getCollectorPort(prefs);
         http_server_port = Prefs.getHttpServerPort(prefs);
-        socks5_enabled = Prefs.getSocks5Enabled(prefs);
-        socks5_proxy_address = Prefs.getSocks5ProxyHost(prefs);
-        socks5_proxy_port = Prefs.getSocks5ProxyPort(prefs);
-        socks5_udp = Prefs.isSocks5UdpEnabled(prefs);
-        socks5_dns_over_tcp = Prefs.isSocks5DnsOverTcpEnabled(prefs);
-        socks5_username = Prefs.isSocks5AuthEnabled(prefs) ? Prefs.getSocks5Username(prefs) : "";
-        socks5_password = Prefs.isSocks5AuthEnabled(prefs) ? Prefs.getSocks5Password(prefs) : "";
+        proxy_type = Prefs.getProxyType(prefs);
+        proxy_host = Prefs.getProxyHost(prefs, proxy_type);
+        proxy_port = Prefs.getProxyPort(prefs, proxy_type);
+        proxy_udp = Prefs.isProxyUdpEnabled(prefs, proxy_type);
+        proxy_dns_over_tcp = Prefs.isProxyDnsOverTcpEnabled(prefs, proxy_type);
+        proxy_username = Prefs.isProxyAuthEnabled(prefs, proxy_type) ? Prefs.getProxyUsername(prefs, proxy_type) : "";
+        proxy_password = Prefs.isProxyAuthEnabled(prefs, proxy_type) ? Prefs.getProxyPassword(prefs, proxy_type) : "";
         ip_mode = Prefs.getIPMode(prefs);
         root_capture = Prefs.isRootCaptureEnabled(prefs);
         capture_interface = Prefs.getCaptureInterface(prefs);
@@ -96,14 +96,7 @@ public class CaptureSettings implements Serializable {
                 getString(intent, Prefs.PREF_COLLECTOR_IP_KEY, "127.0.0.1"));
         collector_port = getInt(intent, Prefs.PREF_COLLECTOR_PORT_KEY, 1234);
         http_server_port = getInt(intent, Prefs.PREF_HTTP_SERVER_PORT, 8080);
-        socks5_enabled = getBool(intent, Prefs.PREF_SOCKS5_ENABLED_KEY, false);
-        socks5_proxy_address = getString(intent, Prefs.PREF_SOCKS5_PROXY_HOST_KEY,
-                getString(intent, Prefs.PREF_SOCKS5_PROXY_IP_KEY, "0.0.0.0"));
-        socks5_proxy_port = getInt(intent, Prefs.PREF_SOCKS5_PROXY_PORT_KEY, 8080);
-        socks5_udp = getBool(intent, Prefs.PREF_SOCKS5_UDP_ENABLED_KEY, false);
-        socks5_dns_over_tcp = getBool(intent, Prefs.PREF_SOCKS5_DNS_OVER_TCP_KEY, false);
-        socks5_username = getString(intent, Prefs.PREF_SOCKS5_USERNAME_KEY, "");
-        socks5_password = getString(intent, Prefs.PREF_SOCKS5_PASSWORD_KEY, "");
+        loadProxySettings(intent);
         ip_mode = Prefs.getIPMode(getString(intent, Prefs.PREF_IP_MODE, Prefs.IP_MODE_DEFAULT));
         root_capture = getBool(intent, Prefs.PREF_ROOT_CAPTURE, false);
         capture_interface = getString(intent, Prefs.PREF_CAPTURE_INTERFACE, "@inet");
@@ -123,6 +116,23 @@ public class CaptureSettings implements Serializable {
         sslkeylog_name = getString(intent, "sslkeylog_name", "");
         decryption_rules_json = getDecryptionRulesFromIntent(intent);
         api_capture = true;
+    }
+
+    private void loadProxySettings(Intent intent) {
+        // the socks5_* extras are deprecated aliases of the generic proxy_* ones
+        boolean socks5_enabled = getBool(intent, "socks5_enabled", false);
+        proxy_type = Prefs.getProxyType(getString(intent, "proxy_type",
+                socks5_enabled ? Prefs.PROXY_TYPE_SOCKS5 : Prefs.PROXY_TYPE_NONE));
+        proxy_host = getString(intent, "proxy_host",
+                getString(intent, Prefs.PREF_SOCKS5_PROXY_HOST_KEY,
+                        getString(intent, Prefs.PREF_SOCKS5_PROXY_IP_KEY, "0.0.0.0")));
+        proxy_port = getInt(intent, "proxy_port", getInt(intent, Prefs.PREF_SOCKS5_PROXY_PORT_KEY,
+                (proxy_type == Prefs.ProxyType.HTTP) ? 8080 : 1080));
+
+        proxy_udp = (proxy_type == Prefs.ProxyType.SOCKS5) && getBool(intent, "proxy_udp_enabled", false);
+        proxy_dns_over_tcp = getBool(intent, "proxy_dns_over_tcp", false);
+        proxy_username = getString(intent, "proxy_username", getString(intent, Prefs.PREF_SOCKS5_USERNAME_KEY, ""));
+        proxy_password = getString(intent, "proxy_password", getString(intent, Prefs.PREF_SOCKS5_PASSWORD_KEY, ""));
     }
 
     private String getDecryptionRulesFromIntent(Intent intent){

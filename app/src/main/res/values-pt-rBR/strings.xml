@@ -75,7 +75,6 @@
     <string name="app_language">Idioma do app</string>
     <string name="system_default">Padrão do Sistema</string>
     <string name="no_activity_file_selection">Não foi encontrado nenhum app de seleção de arquivos</string>
-    <string name="socks5_proxy">SOCKS5</string>
     <string name="proxy_port">Porta do proxy</string>
     <string name="root_capture">Capturar como root</string>
     <string name="donate">Doar</string>
@@ -181,7 +180,6 @@
     <string name="malicious_connection_filter">Malicioso</string>
     <string name="status_filter">HTTP Status: %1$s</string>
     <string name="file_saved_with_name">Arquivo salvo como \"%1$s\"</string>
-    <string name="enable_socks5_proxy_summary">Redirecionar todas as conexões TCP para o proxy SOCKS5 especificado</string>
     <string name="malware_detection_summary">Detectar as conexões com hosts maliciosos conhecidos via lista de proibidos de terceiros</string>
     <string name="send_report">Enviar relatório</string>
     <string name="start_at_boot">Executar ao iniciar</string>
@@ -239,7 +237,7 @@
     <string name="traffic_dump">Dump do tráfego</string>
     <string name="conn_status_active">Ativo</string>
     <string name="phone_app">Telefone</string>
-    <string name="socks5_info">Proxy de SOCKS5: %1$s:%2$d</string>
+    <string name="socks5_proxy_info">Proxy de SOCKS5: %1$s:%2$d</string>
     <string name="phone_app_info">Serviço de telefonia</string>
     <string name="unblock">Desbloquear…</string>
     <string name="tls_decryption">Decriptação do TLS</string>
@@ -376,11 +374,8 @@
     <string name="unlock_token_msg1">Este é seu token de desbloqueio. Anote-o, porque será preciso <a href="%1$s">para gerar seus códigos de licença</a></string>
     <string name="app_log">Log</string>
     <string name="no_data">Sem dados</string>
-    <string name="socks5_auth_summary">Faça a autenticação para o proxy via nome de usuário e senha</string>
-    <string name="socks5_auth">Autenticação SOCKS5</string>
+    <string name="proxy_auth_summary">Faça a autenticação para o proxy via nome de usuário e senha</string>
     <string name="ipv6_bytes_percentage">Porcentagem de bytes IPv6</string>
-    <string name="socks5_summary">Configurar o redirecionamento para um proxy SOCKS5</string>
-    <string name="socks5_redirection">Redirecionamento de SOCKS5</string>
     <string name="copy_error">Não foi possível salvar o arquivo</string>
     <string name="proxy_host">Endereço da Proxy</string>
     <string name="ipv6_bytes_sent">Bytes IPv6 enviados</string>

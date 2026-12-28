@@ -166,11 +166,11 @@ public class CaptureService extends VpnService implements Runnable {
     private MatchList mFirewallWhitelist;
     private MatchList mDecryptionList;
     private SparseArray<String> mIfIndexToName;
-    private boolean mSocks5Enabled;
-    private String mSocks5Address;
+    private boolean mProxyEnabled;
+    private String mProxyAddress;
     private String mCollectorAddress;
-    private int mSocks5Port;
-    private String mSocks5Auth;
+    private int mProxyPort;
+    private String mProxyAuth;
     private static final MutableLiveData<CaptureStats> lastStats = new MutableLiveData<>();
     private static final MutableLiveData<ServiceStatus> serviceStatus = new MutableLiveData<>();
     private volatile boolean mLowMemory;
@@ -324,7 +324,7 @@ public class CaptureService extends VpnService implements Runnable {
             // Disable incompatible settings
             mSettings.dump_mode = Prefs.DumpMode.NONE;
             mSettings.app_filter.clear();
-            mSettings.socks5_enabled = false;
+            mSettings.proxy_type = Prefs.ProxyType.NONE;
             mSettings.tls_decryption = false;
             mSettings.root_capture = false;
             mSettings.auto_block_private_dns = false;
@@ -417,16 +417,16 @@ public class CaptureService extends VpnService implements Runnable {
                 (mSettings.dump_mode == Prefs.DumpMode.TCP_EXPORTER))
             mCollectorAddress = mSettings.collector_address;
 
-        mSocks5Address = "";
-        mSocks5Enabled = mSettings.socks5_enabled || mSettings.tls_decryption;
-        if(mSocks5Enabled) {
+        mProxyAddress = "";
+        mProxyEnabled = (mSettings.proxy_type != Prefs.ProxyType.NONE) || mSettings.tls_decryption;
+        if(mProxyEnabled) {
             if(mSettings.tls_decryption) {
                 // Built-in decryption
-                mSocks5Address = "127.0.0.1";
-                mSocks5Port = MitmReceiver.TLS_DECRYPTION_PROXY_PORT;
-                mSocks5Auth = Utils.genRandomString(8) + ":" + Utils.genRandomString(8);
+                mProxyAddress = "127.0.0.1";
+                mProxyPort = MitmReceiver.TLS_DECRYPTION_PROXY_PORT;
+                mProxyAuth = Utils.genRandomString(8) + ":" + Utils.genRandomString(8);
 
-                mMitmReceiver = new MitmReceiver(this, mSettings, mSocks5Auth);
+                mMitmReceiver = new MitmReceiver(this, mSettings, mProxyAuth);
                 try {
                     if(!mMitmReceiver.start())
                         return abortStart();
@@ -435,14 +435,16 @@ public class CaptureService extends VpnService implements Runnable {
                     return abortStart();
                 }
             } else {
-                // SOCKS5 proxy
-                mSocks5Address = mSettings.socks5_proxy_address;
-                mSocks5Port = mSettings.socks5_proxy_port;
+                // SOCKS5/HTTP proxy
+                mProxyAddress = mSettings.proxy_host;
+                mProxyPort = mSettings.proxy_port;
 
-                if(!mSettings.socks5_username.isEmpty() && !mSettings.socks5_password.isEmpty())
-                    mSocks5Auth = mSettings.socks5_username + ":" + mSettings.socks5_password;
+                // HTTP proxies may use a token as the username, with an empty password
+                if(!mSettings.proxy_username.isEmpty() &&
+                        (!mSettings.proxy_password.isEmpty() || (mSettings.proxy_type == Prefs.ProxyType.HTTP)))
+                    mProxyAuth = mSettings.proxy_username + ":" + mSettings.proxy_password;
                 else
-                    mSocks5Auth = null;
+                    mProxyAuth = null;
             }
         }
 
@@ -799,12 +801,12 @@ public class CaptureService extends VpnService implements Runnable {
     }
 
     // mitmproxy only handles TCP
-    private boolean isSocks5UdpEnabled() {
-        return mSettings.socks5_enabled && mSettings.socks5_udp && !mSettings.tls_decryption;
+    private boolean isProxyUdpEnabled() {
+        return (mSettings.proxy_type != Prefs.ProxyType.NONE) && mSettings.proxy_udp && !mSettings.tls_decryption;
     }
 
-    private boolean isSocks5DnsOverTcpEnabled() {
-        return mSettings.socks5_enabled && mSettings.socks5_dns_over_tcp && !mSettings.tls_decryption;
+    private boolean isProxyDnsOverTcpEnabled() {
+        return (mSettings.proxy_type != Prefs.ProxyType.NONE) && mSettings.proxy_dns_over_tcp && !mSettings.tls_decryption;
     }
 
     private String getSystemDnsServer(ConnectivityManager cm, Network net) {
@@ -1171,17 +1173,17 @@ public class CaptureService extends VpnService implements Runnable {
     // Resolve hostnames that the native code needs as IPs.
     // Uses the underlying (non-VPN) network to avoid routing through the VPN tunnel.
     private boolean resolveHosts() {
-        if(mSocks5Enabled && !mSettings.tls_decryption && !mSocks5Address.isEmpty()
-                && !Utils.validateIpAddress(mSocks5Address))
+        if(mProxyEnabled && !mSettings.tls_decryption && !mProxyAddress.isEmpty()
+                && !Utils.validateIpAddress(mProxyAddress))
         {
-            String resolved = resolveHost(mSocks5Address);
+            String resolved = resolveHost(mProxyAddress);
             if(resolved == null) {
-                Log.e(TAG, "Could not resolve SOCKS5 proxy: " + mSocks5Address);
-                mHandler.post(() -> Utils.showToastLong(this, R.string.host_resolution_failed, mSocks5Address));
+                Log.e(TAG, "Could not resolve proxy: " + mProxyAddress);
+                mHandler.post(() -> Utils.showToastLong(this, R.string.host_resolution_failed, mProxyAddress));
                 return false;
             }
-            Log.i(TAG, "Resolved SOCKS5 proxy: " + mSocks5Address + " -> " + resolved);
-            mSocks5Address = resolved;
+            Log.i(TAG, "Resolved proxy: " + mProxyAddress + " -> " + resolved);
+            mProxyAddress = resolved;
         }
 
         if(!mCollectorAddress.isEmpty() && !Utils.validateIpAddress(mCollectorAddress)) {
@@ -1536,17 +1538,22 @@ public class CaptureService extends VpnService implements Runnable {
 
     public String getIpv6DnsServer() { return(Prefs.getDnsServerV6(mPrefs)); }
 
-    public int getSocks5Enabled() { return mSocks5Enabled ? 1 : 0; }
+    public int getProxyEnabled() { return mProxyEnabled ? 1 : 0; }
 
-    public String getSocks5ProxyAddress() {  return(mSocks5Address); }
+    public int isHttpProxy() {
+        // the mitm addon always uses SOCKS5
+        return ((mSettings.proxy_type == Prefs.ProxyType.HTTP) && !mSettings.tls_decryption) ? 1 : 0;
+    }
 
-    public int getSocks5ProxyPort() {  return(mSocks5Port);  }
+    public String getProxyAddress() {  return(mProxyAddress); }
 
-    public int getSocks5UdpEnabled() { return isSocks5UdpEnabled() ? 1 : 0; }
+    public int getProxyPort() {  return(mProxyPort);  }
 
-    public int getSocks5DnsOverTcpEnabled() { return isSocks5DnsOverTcpEnabled() ? 1 : 0; }
+    public int getProxyUdpEnabled() { return isProxyUdpEnabled() ? 1 : 0; }
 
-    public String getSocks5ProxyAuth() {  return(mSocks5Auth);  }
+    public int getProxyDnsOverTcpEnabled() { return isProxyDnsOverTcpEnabled() ? 1 : 0; }
+
+    public String getProxyAuth() {  return(mProxyAuth);  }
 
     public int getIPv4Enabled() { return((mSettings.ip_mode != Prefs.IpMode.IPV6_ONLY) ? 1 : 0); }
 

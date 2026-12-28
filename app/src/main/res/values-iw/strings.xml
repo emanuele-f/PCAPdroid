@@ -88,13 +88,8 @@
     <string name="system_default">ברירת המחדל של המערכת</string>
     <string name="no_activity_file_selection">לא נמצאה אפליקציה לבחירת קבצים</string>
     <string name="file_saved_with_name">הקובץ נשמר בשם \"%1$s\"</string>
-    <string name="socks5_proxy">SOCKS5</string>
-    <string name="socks5_redirection">הפניה ל-SOCKS5</string>
-    <string name="socks5_summary">הגדרת הפניית התעבורה לשרת SOCKS5</string>
-    <string name="enable_socks5_proxy_summary">הפניית כל חיבורי ה-TCP לשרת SOCKS5</string>
-    <string name="socks5_info">שרת SOCKS5: %1$s:%2$d</string>
-    <string name="socks5_auth">אימות SOCKS5</string>
-    <string name="socks5_auth_summary">אימות מול השרת באמצעות שם משתמש וסיסמה</string>
+    <string name="socks5_proxy_info">שרת SOCKS5: %1$s:%2$d</string>
+    <string name="proxy_auth_summary">אימות מול השרת באמצעות שם משתמש וסיסמה</string>
     <string name="proxy_host">מארח השרת</string>
     <string name="proxy_port">פורט השרת</string>
     <string name="root_capture">לכידה כ-root</string>

@@ -97,7 +97,6 @@
     <string name="app_language">Bahasa</string>
     <string name="no_activity_file_selection">Tidak ada aplikasi yang ditemukan untuk menangani pemilihan file</string>
     <string name="file_saved_with_name">File disimpan sebagai \"%1$s\"</string>
-    <string name="enable_socks5_proxy_summary">Arahkan ulang semua koneksi TCP ke proxy SOCKS5</string>
     <string name="proxy_port">Port proksi</string>
     <string name="root_capture">Capture dengan akses root</string>
     <string name="donate">Donasi</string>
@@ -254,8 +253,7 @@
     <string name="traffic_dump">Pembuangan lalu lintas</string>
     <string name="conn_status_active">Aktif</string>
     <string name="phone_app">Telepon</string>
-    <string name="socks5_proxy">SOCKS5</string>
-    <string name="socks5_info">Proksi SOCKS5: %1$s:%2$d</string>
+    <string name="socks5_proxy_info">Proksi SOCKS5: %1$s:%2$d</string>
     <string name="phone_app_info">Layanan telepon</string>
     <string name="unblock">Buka blokir…</string>
     <string name="tls_decryption">Dekripsi TLS</string>
@@ -389,9 +387,7 @@
     <string name="paid_features_unlocked">Fitur berbayar tidak terkunci. Mulai ulang penangkapan jika berjalan</string>
     <string name="build_info">Info build</string>
     <string name="paid_feature">Fitur berbayar</string>
-    <string name="socks5_summary">Konfigurasikan pengarahan ulang ke proxy SOCKS5</string>
     <string name="copy_error">Tidak dapat menulis berkas</string>
-    <string name="socks5_redirection">Pengarahan ulang SOCKS5</string>
     <string name="firewall_whitelist_notice">Dalam mode ini semua koneksi akan diblokir, kecuali jika dimasukkan ke dalam daftar putih secara manual. Anda mungkin melewatkan notifikasi push tanpa daftar putih yang tepat</string>
     <string name="host_resolution_failed">Tidak dapat menyelesaikan host %1$s</string>
     <string name="dns_servers_summary">Mengonfigurasi server DNS yang akan digunakan selama pencatatan</string>
@@ -414,7 +410,7 @@
     <string name="activate_via_qr_code">Aktivasi melalui kode QR</string>
     <string name="qr_code_expired">Kode QR kedaluwarsa. Buat kode QR baru dan coba lagi</string>
     <string name="license_limit_reached">Anda telah mencapai batas lisensi untuk token buka kunci ini. Beli token baru untuk membuat lebih banyak lisensi</string>
-    <string name="socks5_auth_summary">Autentikasi ke proxy melalui nama pengguna dan kata sandi</string>
+    <string name="proxy_auth_summary">Autentikasi ke proxy melalui nama pengguna dan kata sandi</string>
     <string name="mitm_addon_error">Kesalahan saat memulai addon mitm. Periksa log untuk detailnya</string>
     <string name="username">Nama pengguna (username)</string>
     <string name="total_bytes">Total bytes</string>
@@ -429,7 +425,6 @@
     <string name="port_mapping_summary">Mengkonfigurasi aturan pemetaan port untuk mengalihkan koneksi ke host atau port yang berbeda</string>
     <string name="write_ext_storage_failed">Gagal menyimpan ke penyimpanan eksternal. Periksa riwayat log aplikasi untuk detailnya</string>
     <string name="mitmproxy_opts_description">Menyediakan opsi tambahan untuk mitmproxy</string>
-    <string name="socks5_auth">Autentikasi SOCKS5</string>
     <string name="decryption_info_no_rule">Untuk mendekripsi koneksi ini, buat aturan dekripsi dari menu kiri atau dari menu kontekstual di daftar Sambungan</string>
     <string name="pcapng_format_summary">Buang paket dalam format dump Pcapng, yang lebih fleksibel dan memungkinkan penyisipan rahasia dekripsi TLS</string>
     <string name="dont_decrypt_action">Jangan mendekripsi…</string>

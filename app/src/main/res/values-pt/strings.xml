@@ -80,13 +80,8 @@
     <string name="system_default">Padrão do Sistema</string>
     <string name="no_activity_file_selection">Nenhuma app de seleção de ficheiros foi encontrada</string>
     <string name="file_saved_with_name">Ficheiro gravado como \"%1$s\"</string>
-    <string name="socks5_proxy">SOCKS5</string>
-    <string name="socks5_redirection">Redirecionamento de SOCKS5</string>
-    <string name="socks5_summary">Configurar o redirecionamento para um proxy SOCKS5</string>
-    <string name="enable_socks5_proxy_summary">Redirecionar todas as conexões TCP para o proxy SOCKS5 especificado</string>
-    <string name="socks5_info">Proxy de SOCKS5: %1$s:%2$d</string>
-    <string name="socks5_auth">Autenticação SOCKS5</string>
-    <string name="socks5_auth_summary">Faça a autenticação para o proxy via nome de utilizador e palavra-passe</string>
+    <string name="socks5_proxy_info">Proxy de SOCKS5: %1$s:%2$d</string>
+    <string name="proxy_auth_summary">Faça a autenticação para o proxy via nome de utilizador e palavra-passe</string>
     <string name="proxy_host">Endereço da Proxy</string>
     <string name="proxy_port">Porta do proxy</string>
     <string name="root_capture">Capturar como root</string>

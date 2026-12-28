@@ -75,12 +75,10 @@
     <string name="conn_status_unreachable">도달할 수 없음</string>
     <string name="app_language">앱 언어</string>
     <string name="no_activity_file_selection">선택한 파일을 처리할 수 있는 앱을 찾을 수 없습니다</string>
-    <string name="socks5_proxy">SOCKS5</string>
     <string name="system_default">시스템 기본값</string>
     <string name="file_saved_with_name">파일이 \"%1$s\"로 저장되었습니다</string>
-    <string name="enable_socks5_proxy_summary">모든 TCP 커넥션을 지정된 SOCKS5 프록시로 리다이렉트합니다</string>
     <string name="root_capture">루트로 캡처하기</string>
-    <string name="socks5_info">SOCKS5 프록시: %1$s:%2$d</string>
+    <string name="socks5_proxy_info">SOCKS5 프록시: %1$s:%2$d</string>
     <string name="search">검색…</string>
     <string name="packets_dropped">버려진 패킷</string>
     <string name="proxy_port">프록시 포트</string>
@@ -184,10 +182,7 @@
     <string name="older_connections_notice">이전 커넥션 %1$d개가 표시되지 않음</string>
     <string name="get_app">받기:</string>
     <string name="phone_app">전화</string>
-    <string name="socks5_redirection">SOCKS5 리다이렉션</string>
-    <string name="socks5_summary">SOCKS5 프록시로의 리다이렉션을 설정합니다</string>
-    <string name="socks5_auth">SOCKS5 인증</string>
-    <string name="socks5_auth_summary">사용자 이름과 비밀번호로 프록시에 인증합니다</string>
+    <string name="proxy_auth_summary">사용자 이름과 비밀번호로 프록시에 인증합니다</string>
     <string name="proxy_host">프록시 호스트</string>
     <string name="app_log">로그</string>
     <string name="no_data">데이터 없음</string>

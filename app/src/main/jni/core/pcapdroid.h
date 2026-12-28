@@ -108,7 +108,7 @@ typedef struct {
     jint blocked_pkts;
     zdtun_conn_status_t status;
     int error;
-    zdtun_socks5_error_t socks5_error;
+    zdtun_proxy_error_t proxy_error;
     char *info;
     jint uid;
     char country_code[3];
@@ -284,14 +284,15 @@ typedef struct pcapdroid {
 
     struct {
         bool enabled;
-        zdtun_ip_t proxy_ip;
-        u_int32_t proxy_port;
-        int proxy_ipver;
+        bool is_http;
+        zdtun_ip_t ip;
+        u_int32_t port;
+        int ipver;
         bool udp_enabled;
         bool dns_over_tcp;
-        char proxy_user[32];
-        char proxy_pass[32];
-    } socks5;
+        char user[32];
+        char pass[32];
+    } proxy;
 
     struct {
         bool enabled;

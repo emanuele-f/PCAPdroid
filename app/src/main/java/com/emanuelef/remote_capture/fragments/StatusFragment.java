@@ -418,9 +418,9 @@ public class StatusFragment extends Fragment implements AppStateListener, MenuPr
 
                     mInterfaceInfo.setText(String.format(getResources().getString(R.string.capturing_from), capiface));
                     mInterfaceInfo.setVisibility(View.VISIBLE);
-                } else if(service.getSocks5Enabled() == 1) {
-                    mInterfaceInfo.setText(String.format(getResources().getString(R.string.socks5_info),
-                            service.getSocks5ProxyAddress(), service.getSocks5ProxyPort()));
+                } else if(service.getProxyEnabled() == 1) {
+                    mInterfaceInfo.setText(String.format(getResources().getString((service.isHttpProxy() == 1) ? R.string.http_proxy_info : R.string.socks5_proxy_info),
+                            service.getProxyAddress(), service.getProxyPort()));
                     mInterfaceInfo.setVisibility(View.VISIBLE);
                 } else
                     mInterfaceInfo.setVisibility(View.GONE);

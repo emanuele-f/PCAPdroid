@@ -52,6 +52,11 @@ public class Prefs {
     public static final String BLOCK_QUIC_MODE_TO_DECRYPT = "to_decrypt";
     public static final String BLOCK_QUIC_MODE_DEFAULT = BLOCK_QUIC_MODE_NEVER;
 
+    public static final String PROXY_TYPE_NONE = "none";
+    public static final String PROXY_TYPE_SOCKS5 = "socks5";
+    public static final String PROXY_TYPE_HTTP = "http";
+    public static final String PROXY_TYPE_DEFAULT = PROXY_TYPE_NONE;
+
     public static final String PAYLOAD_MODE_NONE = "none";
     public static final String PAYLOAD_MODE_MINIMAL = "minimal";
     public static final String PAYLOAD_MODE_FULL = "full";
@@ -68,6 +73,8 @@ public class Prefs {
     public static final String PREF_SOCKS5_PROXY_IP_KEY = "socks5_proxy_ip_address";
     public static final String PREF_SOCKS5_PROXY_HOST_KEY = "socks5_proxy_host";
     public static final String PREF_SOCKS5_PROXY_PORT_KEY = "socks5_proxy_port";
+    public static final String PREF_HTTP_PROXY_HOST_KEY = "http_proxy_host";
+    public static final String PREF_HTTP_PROXY_PORT_KEY = "http_proxy_port";
     public static final String PREF_CAPTURE_INTERFACE = "capture_interface";
     public static final String PREF_MALWARE_DETECTION = "malware_detection";
     public static final String PREF_FIREWALL = "firewall";
@@ -91,12 +98,17 @@ public class Prefs {
     public static final String PREF_SNAPLEN = "snaplen";
     public static final String PREF_MAX_PKTS_PER_FLOW = "max_pkts_per_flow";
     public static final String PREF_MAX_DUMP_SIZE = "max_dump_size";
-    public static final String PREF_SOCKS5_ENABLED_KEY = "socks5_enabled";
+    public static final String PREF_SOCKS5_ENABLED_KEY = "socks5_enabled"; // deprecated, see migrate
+    public static final String PREF_PROXY_TYPE_KEY = "proxy_type";
     public static final String PREF_SOCKS5_AUTH_ENABLED_KEY = "socks5_auth_enabled";
     public static final String PREF_SOCKS5_UDP_ENABLED_KEY = "socks5_udp_enabled";
     public static final String PREF_SOCKS5_DNS_OVER_TCP_KEY = "socks5_dns_over_tcp";
     public static final String PREF_SOCKS5_USERNAME_KEY = "socks5_username";
     public static final String PREF_SOCKS5_PASSWORD_KEY = "socks5_password";
+    public static final String PREF_HTTP_PROXY_AUTH_ENABLED_KEY = "http_proxy_auth_enabled";
+    public static final String PREF_HTTP_PROXY_DNS_OVER_TCP_KEY = "http_proxy_dns_over_tcp";
+    public static final String PREF_HTTP_PROXY_USERNAME_KEY = "http_proxy_username";
+    public static final String PREF_HTTP_PROXY_PASSWORD_KEY = "http_proxy_password";
     public static final String PREF_TLS_DECRYPTION_SETUP_DONE = "tls_decryption_setup_ok";
     public static final String PREF_CA_INSTALLATION_SKIPPED = "ca_install_skipped";
     public static final String PREF_FULL_PAYLOAD = "full_payload";
@@ -161,6 +173,12 @@ public class Prefs {
         TO_DECRYPT
     }
 
+    public enum ProxyType {
+        NONE,
+        SOCKS5,
+        HTTP
+    }
+
     public enum PayloadMode {
         NONE,
         MINIMAL,
@@ -193,6 +211,14 @@ public class Prefs {
         }
     }
 
+    public static ProxyType getProxyType(String pref) {
+        switch (pref) {
+            case PROXY_TYPE_SOCKS5:     return ProxyType.SOCKS5;
+            case PROXY_TYPE_HTTP:       return ProxyType.HTTP;
+            default:                    return ProxyType.NONE;
+        }
+    }
+
     public static PayloadMode getPayloadMode(String pref) {
         switch (pref) {
             case PAYLOAD_MODE_MINIMAL:  return PayloadMode.MINIMAL;
@@ -207,6 +233,18 @@ public class Prefs {
 
     public static void refreshAppVersion(SharedPreferences p) {
         p.edit().putInt(PREF_APP_VERSION, BuildConfig.VERSION_CODE).apply();
+    }
+
+    // converts the prefs written by older versions, also when restored from a settings backup
+    public static void migrate(SharedPreferences p) {
+        if (p.contains(PREF_SOCKS5_ENABLED_KEY)) {
+            boolean socks5_enabled = p.getBoolean(PREF_SOCKS5_ENABLED_KEY, false);
+
+            p.edit()
+                    .putString(PREF_PROXY_TYPE_KEY, socks5_enabled ? PROXY_TYPE_SOCKS5 : PROXY_TYPE_NONE)
+                    .remove(PREF_SOCKS5_ENABLED_KEY)
+                    .apply();
+        }
     }
 
     public static void setLockdownVpnNoticeShown(SharedPreferences p) {
@@ -235,14 +273,14 @@ public class Prefs {
     public static DumpMode getDumpMode(SharedPreferences p)  { return(getDumpMode(p.getString(PREF_PCAP_DUMP_MODE, DEFAULT_DUMP_MODE))); }
     public static int getHttpServerPort(SharedPreferences p) { return(Integer.parseInt(p.getString(Prefs.PREF_HTTP_SERVER_PORT, "8080"))); }
     public static boolean getTlsDecryptionEnabled(SharedPreferences p) { return(p.getBoolean(PREF_TLS_DECRYPTION_KEY, false)); }
-    public static boolean getSocks5Enabled(SharedPreferences p)     { return(p.getBoolean(PREF_SOCKS5_ENABLED_KEY, false)); }
-    public static String getSocks5ProxyHost(SharedPreferences p)    { return(p.getString(PREF_SOCKS5_PROXY_IP_KEY, "0.0.0.0")); }
-    public static int getSocks5ProxyPort(SharedPreferences p)       { return(Integer.parseInt(p.getString(Prefs.PREF_SOCKS5_PROXY_PORT_KEY, "8080"))); }
-    public static boolean isSocks5AuthEnabled(SharedPreferences p)  { return(p.getBoolean(PREF_SOCKS5_AUTH_ENABLED_KEY, false)); }
-    public static boolean isSocks5UdpEnabled(SharedPreferences p)   { return(p.getBoolean(PREF_SOCKS5_UDP_ENABLED_KEY, false)); }
-    public static boolean isSocks5DnsOverTcpEnabled(SharedPreferences p) { return(p.getBoolean(PREF_SOCKS5_DNS_OVER_TCP_KEY, false)); }
-    public static String getSocks5Username(SharedPreferences p)     { return(p.getString(PREF_SOCKS5_USERNAME_KEY, "")); }
-    public static String getSocks5Password(SharedPreferences p)     { return(p.getString(PREF_SOCKS5_PASSWORD_KEY, "")); }
+    public static ProxyType getProxyType(SharedPreferences p)       { return(getProxyType(p.getString(PREF_PROXY_TYPE_KEY, PROXY_TYPE_DEFAULT))); }
+    public static String getProxyHost(SharedPreferences p, ProxyType t) { return(p.getString((t == ProxyType.HTTP) ? PREF_HTTP_PROXY_HOST_KEY : PREF_SOCKS5_PROXY_IP_KEY, "0.0.0.0")); }
+    public static int getProxyPort(SharedPreferences p, ProxyType t) { return(Integer.parseInt(p.getString((t == ProxyType.HTTP) ? PREF_HTTP_PROXY_PORT_KEY : PREF_SOCKS5_PROXY_PORT_KEY, (t == ProxyType.HTTP) ? "8080" : "1080"))); }
+    public static boolean isProxyAuthEnabled(SharedPreferences p, ProxyType t) { return(p.getBoolean((t == ProxyType.HTTP) ? PREF_HTTP_PROXY_AUTH_ENABLED_KEY : PREF_SOCKS5_AUTH_ENABLED_KEY, false)); }
+    public static boolean isProxyUdpEnabled(SharedPreferences p, ProxyType t) { return((t == ProxyType.SOCKS5) && p.getBoolean(PREF_SOCKS5_UDP_ENABLED_KEY, false)); }
+    public static boolean isProxyDnsOverTcpEnabled(SharedPreferences p, ProxyType t) { return(p.getBoolean((t == ProxyType.HTTP) ? PREF_HTTP_PROXY_DNS_OVER_TCP_KEY : PREF_SOCKS5_DNS_OVER_TCP_KEY, false)); }
+    public static String getProxyUsername(SharedPreferences p, ProxyType t) { return(p.getString((t == ProxyType.HTTP) ? PREF_HTTP_PROXY_USERNAME_KEY : PREF_SOCKS5_USERNAME_KEY, "")); }
+    public static String getProxyPassword(SharedPreferences p, ProxyType t) { return(p.getString((t == ProxyType.HTTP) ? PREF_HTTP_PROXY_PASSWORD_KEY : PREF_SOCKS5_PASSWORD_KEY, "")); }
     public static Set<String> getAppFilter(SharedPreferences p)     { return(isAppFilterEnabled(p) ? getAppFilterRaw(p) : new ArraySet<>()); }
     public static Set<String> getAppFilterRaw(SharedPreferences p)  { return(getStringSet(p, PREF_APP_FILTER)); }
     public static boolean isAppFilterEnabled(SharedPreferences p)   { return(p.getBoolean(PREF_APP_FILTER_ENABLED, true)); }
@@ -357,9 +395,9 @@ public class Prefs {
                 "\nCAInstallSkipped: " + MitmAddon.isCAInstallationSkipped(ctx) +
                 "\nBlockQuic: " + getBlockQuicMode(p) +
                 "\nRootCapture: " + isRootCaptureEnabled(p) +
-                "\nSocks5: " + getSocks5Enabled(p) +
-                "\nSocks5UDP: " + isSocks5UdpEnabled(p) +
-                "\nSocks5DnsOverTcp: " + isSocks5DnsOverTcpEnabled(p) +
+                "\nProxyType: " + getProxyType(p) +
+                "\nProxyUDP: " + isProxyUdpEnabled(p, getProxyType(p)) +
+                "\nProxyDnsOverTcp: " + isProxyDnsOverTcpEnabled(p, getProxyType(p)) +
                 "\nBlockPrivateDns: " + isPrivateDnsBlockingEnabled(p) +
                 "\nCaptureInterface: " + getCaptureInterface(p) +
                 "\nMalwareDetection: " + isMalwareDetectionEnabled(ctx, p) +

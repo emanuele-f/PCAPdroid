@@ -47,8 +47,6 @@
     <string name="domain_rules">Các luật cho tên miền</string>
     <string name="start_at_boot">Khởi động cùng hệ thống</string>
     <string name="start_at_boot_summary">Tự động khởi động bắt gói tin sau khi khởi động máy</string>
-    <string name="socks5_summary">Tùy chỉnh việc chuyển hướng đến máy chủ chuyển tiếp SOCKS5</string>
-    <string name="enable_socks5_proxy_summary">Chuyển hướng tất cả các kết nối TCP đến máy chủ proxy SOCKS5</string>
     <string name="status_outdated">Hết hạn</string>
     <string name="no_dump">Không kết xuất</string>
     <string name="receiver_port">Cổng thu</string>
@@ -93,11 +91,8 @@
     <string name="system_default">Mặc định của hệ thống</string>
     <string name="no_activity_file_selection">Không tìm thấy ứng dụng nào để xử lý việc chọn tệp</string>
     <string name="file_saved_with_name">Đã lưu tệp thành \"%1$s\"</string>
-    <string name="socks5_proxy">SOCKS5</string>
-    <string name="socks5_redirection">Chuyển hướng SOCKS5</string>
-    <string name="socks5_info">Proxy SOCKS5: %1$s:%2$d</string>
-    <string name="socks5_auth">Xác thực SOCKS5</string>
-    <string name="socks5_auth_summary">Xác thực với proxy bằng tên người dùng và mật khẩu</string>
+    <string name="socks5_proxy_info">Proxy SOCKS5: %1$s:%2$d</string>
+    <string name="proxy_auth_summary">Xác thực với proxy bằng tên người dùng và mật khẩu</string>
     <string name="proxy_host">Host proxy</string>
     <string name="proxy_port">Cổng proxy</string>
     <string name="root_capture">Bắt gói tin bằng quyền root</string>

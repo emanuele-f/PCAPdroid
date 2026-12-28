@@ -169,14 +169,14 @@ static jobject getConnUpdate(pcapdroid_t *pd, const conn_and_tuple_t *conn) {
 
     if(data->update_type & CONN_UPDATE_STATS) {
         bool blocked = data->to_block && pd->vpn_capture; // currently can only block connections in non-root mode
-        bool socks5_proxied = data->proxied && !pd->tls_decryption.enabled;
+        bool proxied = data->proxied && !pd->tls_decryption.enabled;
 
         (*env)->CallVoidMethod(env, update, mids.connUpdateSetStats, data->last_seen,
                                data->payload_length, data->sent_bytes, data->rcvd_bytes, data->sent_pkts, data->rcvd_pkts, data->blocked_pkts,
                                (data->tcp_flags[0] << 8) | data->tcp_flags[1],
-                               (data->socks5_error << 24) /* 4 bits */ |
+                               (data->proxy_error << 24) /* 4 bits */ |
                                     (data->error << 16) /* 8 bits are enough for socket errno */ |
-                                    (socks5_proxied << 14) |
+                                    (proxied << 14) |
                                     (data->port_mapping_applied << 13) |
                                     (data->decryption_ignored << 12) |
                                     (data->netd_block_missed << 11) |
@@ -576,23 +576,23 @@ static void getLibprogPath(pcapdroid_t *pd, const char *prog_name, char *buf, in
 
 /* ******************************************************* */
 
-static void getSocks5ProxyAuth(pcapdroid_t *pd) {
+static void getProxyAuth(pcapdroid_t *pd) {
     char buf[64];
     buf[0] = '\0';
 
-    getStringPref(pd, "getSocks5ProxyAuth", buf, sizeof(buf));
+    getStringPref(pd, "getProxyAuth", buf, sizeof(buf));
     char *sep = strchr(buf, ':');
 
     if(!sep)
         return;
 
     *sep = '\0';
-    strncpy(pd->socks5.proxy_user, buf, sizeof(pd->socks5.proxy_user) - 1);
-    pd->socks5.proxy_user[sizeof(pd->socks5.proxy_user) - 1] = '\0';
-    strncpy(pd->socks5.proxy_pass, sep + 1, sizeof(pd->socks5.proxy_pass) - 1);
-    pd->socks5.proxy_pass[sizeof(pd->socks5.proxy_pass) - 1] = '\0';
+    strncpy(pd->proxy.user, buf, sizeof(pd->proxy.user) - 1);
+    pd->proxy.user[sizeof(pd->proxy.user) - 1] = '\0';
+    strncpy(pd->proxy.pass, sep + 1, sizeof(pd->proxy.pass) - 1);
+    pd->proxy.pass[sizeof(pd->proxy.pass) - 1] = '\0';
 
-    //log_d("SOCKS5: user=%s pass=%s", pd->socks5.proxy_user, pd->socks5.proxy_pass);
+    //log_d("Proxy: user=%s pass=%s", pd->proxy.user, pd->proxy.pass);
 }
 
 static void init_jni(JNIEnv *env) {
@@ -706,12 +706,13 @@ Java_com_emanuelef_remote_1capture_CaptureService_runPacketLoop(JNIEnv *env, jcl
                     .max_pkts_per_flow = getIntPref(env, vpn, "getMaxPktsPerFlow"),
                     .max_dump_size = getIntPref(env, vpn, "getMaxDumpSize"),
             },
-            .socks5 = {
-                    .enabled = (bool) getIntPref(env, vpn, "getSocks5Enabled"),
-                    .proxy_ip = getIPPref(env, vpn, "getSocks5ProxyAddress", &pd.socks5.proxy_ipver),
-                    .proxy_port = htons(getIntPref(env, vpn, "getSocks5ProxyPort")),
-                    .udp_enabled = (bool) getIntPref(env, vpn, "getSocks5UdpEnabled"),
-                    .dns_over_tcp = (bool) getIntPref(env, vpn, "getSocks5DnsOverTcpEnabled"),
+            .proxy = {
+                    .enabled = (bool) getIntPref(env, vpn, "getProxyEnabled"),
+                    .is_http = (bool) getIntPref(env, vpn, "isHttpProxy"),
+                    .ip = getIPPref(env, vpn, "getProxyAddress", &pd.proxy.ipver),
+                    .port = htons(getIntPref(env, vpn, "getProxyPort")),
+                    .udp_enabled = (bool) getIntPref(env, vpn, "getProxyUdpEnabled"),
+                    .dns_over_tcp = (bool) getIntPref(env, vpn, "getProxyDnsOverTcpEnabled"),
             },
             .malware_detection = {
                     .enabled = (bool) getIntPref(env, vpn, "malwareDetectionEnabled"),
@@ -724,8 +725,8 @@ Java_com_emanuelef_remote_1capture_CaptureService_runPacketLoop(JNIEnv *env, jcl
             }
     };
 
-    if(pd.socks5.enabled)
-        getSocks5ProxyAuth(&pd);
+    if(pd.proxy.enabled)
+        getProxyAuth(&pd);
 
     if(pd.vpn_capture)
         pd.vpn.tunfd = tunfd;

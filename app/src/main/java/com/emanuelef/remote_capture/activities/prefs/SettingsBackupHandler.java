@@ -187,6 +187,7 @@ public class SettingsBackupHandler {
 
     private static boolean isSafeValue(String key, String value) {
         boolean is_host = key.equals(Prefs.PREF_COLLECTOR_HOST_KEY) || key.equals(Prefs.PREF_SOCKS5_PROXY_IP_KEY)
+                || key.equals(Prefs.PREF_HTTP_PROXY_HOST_KEY)
                 || key.equals(Prefs.PREF_DNS_SERVER_V4) || key.equals(Prefs.PREF_DNS_SERVER_V6);
 
         if (is_host && Utils.isLocalhost(value))

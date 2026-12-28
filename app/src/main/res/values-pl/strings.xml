@@ -82,13 +82,8 @@
     <string name="system_default">domyślne systemu</string>
     <string name="no_activity_file_selection">Nie znaleziono aplikacji obsługującej wybór plików</string>
     <string name="file_saved_with_name">Plik zapisany jako \"%1$s\"</string>
-    <string name="socks5_proxy">SOCKS5</string>
-    <string name="socks5_redirection">Przekierowanie SOCKS5</string>
-    <string name="socks5_summary">Skonfiguruj przekierowanie do serwera proxy SOCKS5</string>
-    <string name="enable_socks5_proxy_summary">Przekieruj wszystkie połączenia TCP do serwera proxy SOCKS5</string>
-    <string name="socks5_info">Proxy SOCKS5: %1$s:%2$d</string>
-    <string name="socks5_auth">Uwierzytelnianie SOCKS5n</string>
-    <string name="socks5_auth_summary">Uwierzytelnij serwer proxy za pomocą nazwy użytkownika i hasła</string>
+    <string name="socks5_proxy_info">Proxy SOCKS5: %1$s:%2$d</string>
+    <string name="proxy_auth_summary">Uwierzytelnij serwer proxy za pomocą nazwy użytkownika i hasła</string>
     <string name="proxy_port">Port proxy</string>
     <string name="root_capture">Przechwyć jako root</string>
     <string name="root_capture_summary">Pozwala PCAPdroid działać z innymi aplikacjami VPN</string>

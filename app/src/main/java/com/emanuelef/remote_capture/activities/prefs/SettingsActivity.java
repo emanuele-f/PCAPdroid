@@ -59,7 +59,7 @@ import com.emanuelef.remote_capture.activities.MainActivity;
 import com.emanuelef.remote_capture.activities.MitmSetupWizard;
 import com.emanuelef.remote_capture.fragments.prefs.DnsSettings;
 import com.emanuelef.remote_capture.fragments.prefs.GeoipSettings;
-import com.emanuelef.remote_capture.fragments.prefs.Socks5Settings;
+import com.emanuelef.remote_capture.fragments.prefs.ProxySettings;
 import com.emanuelef.remote_capture.interfaces.FragmentViewCreatedListener;
 import com.emanuelef.remote_capture.model.Prefs;
 import com.emanuelef.remote_capture.R;
@@ -146,8 +146,8 @@ public class SettingsActivity extends BaseActivity implements PreferenceFragment
             targetFragment = new GeoipSettings();
         else if(prefKey.equals("dns_settings"))
             targetFragment = new DnsSettings();
-        else if(prefKey.equals("socks5_settings"))
-            targetFragment = new Socks5Settings();
+        else if(prefKey.equals("proxy_settings"))
+            targetFragment = new ProxySettings();
 
         if(targetFragment != null) {
             getSupportFragmentManager()
@@ -177,8 +177,8 @@ public class SettingsActivity extends BaseActivity implements PreferenceFragment
             setTitle(R.string.geolocation);
         else if (f instanceof DnsSettings)
             setTitle(R.string.dns_servers);
-        else if (f instanceof Socks5Settings)
-            setTitle(R.string.socks5_proxy);
+        else if (f instanceof ProxySettings)
+            setTitle(R.string.proxy);
 
         if (mLangRestartCallback != null)
             mLangRestartCallback.setEnabled(atRoot);
@@ -195,7 +195,7 @@ public class SettingsActivity extends BaseActivity implements PreferenceFragment
         private DropDownPreference mBlockQuic;
         private DropDownPreference mConnectionsLogSize;
         private Preference mVpnExceptions;
-        private Preference mSocks5Settings;
+        private Preference mProxySettings;
         private Preference mDnsSettings;
         private Preference mPortMapping;
         private Preference mMitmWizard;
@@ -222,7 +222,7 @@ public class SettingsActivity extends BaseActivity implements PreferenceFragment
             setupOtherPrefs();
             setupBackupPrefs();
 
-            socks5ProxyHideShow(mTlsDecryption.isChecked(), rootCaptureEnabled());
+            proxyHideShow(mTlsDecryption.isChecked(), rootCaptureEnabled());
             mBlockQuic.setVisible(!rootCaptureEnabled());
             rootCaptureHideShow(rootCaptureEnabled());
 
@@ -403,7 +403,7 @@ public class SettingsActivity extends BaseActivity implements PreferenceFragment
 
                     mMitmWizard.setVisible((boolean) newValue);
                     mMitmproxyOpts.setVisible((boolean) newValue);
-                    socks5ProxyHideShow((boolean) newValue, rootCaptureEnabled());
+                    proxyHideShow((boolean) newValue, rootCaptureEnabled());
                     return true;
                 });
 
@@ -441,7 +441,7 @@ public class SettingsActivity extends BaseActivity implements PreferenceFragment
                 return true;
             });
 
-            mSocks5Settings = requirePreference("socks5_settings");
+            mProxySettings = requirePreference("proxy_settings");
 
             setupConnectionsLogSizePref();
         }
@@ -469,8 +469,8 @@ public class SettingsActivity extends BaseActivity implements PreferenceFragment
                         PreferenceManager.getDefaultSharedPreferences(requireContext()))));
         }
 
-        private void socks5ProxyHideShow(boolean tlsDecryption, boolean rootEnabled) {
-            mSocks5Settings.setVisible(!tlsDecryption && !rootEnabled);
+        private void proxyHideShow(boolean tlsDecryption, boolean rootEnabled) {
+            mProxySettings.setVisible(!tlsDecryption && !rootEnabled);
         }
 
         private void setupAppLanguagePref() {
@@ -574,11 +574,11 @@ public class SettingsActivity extends BaseActivity implements PreferenceFragment
             if(enabled) {
                 mAutoBlockPrivateDNS.setVisible(false);
                 mBlockQuic.setVisible(false);
-                mSocks5Settings.setVisible(false);
+                mProxySettings.setVisible(false);
             } else {
                 mAutoBlockPrivateDNS.setVisible(true);
                 mBlockQuic.setVisible(true);
-                socks5ProxyHideShow(mTlsDecryption.isChecked(), false);
+                proxyHideShow(mTlsDecryption.isChecked(), false);
             }
 
             mRestartOnDisconnect.setVisible(!enabled);

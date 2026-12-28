@@ -70,8 +70,7 @@
     <string name="older_connections_notice">%1$d اتصالات قديمة غير معروضة</string>
     <string name="about_text">PCAPdroid هي أداة التقاط ومراقبة للشبكة مفتوحة المصدر تعمل بدون امتيازات الجذر</string>
     <string name="delete_error">لا يمكن حذف الملف</string>
-    <string name="socks5_auth">مصادقة SOCKS5</string>
-    <string name="socks5_auth_summary">قم بالمصادقة على الوكيل عبر اسم المستخدم وكلمة المرور</string>
+    <string name="proxy_auth_summary">قم بالمصادقة على الوكيل عبر اسم المستخدم وكلمة المرور</string>
     <string name="proxy_port">منفذ الوكيل</string>
     <string name="select_all">اختيار الكل</string>
     <string name="target_sdk">SDK المستهدفة</string>
@@ -105,7 +104,7 @@
     <string name="use_system_dns">استخدم نظام DNS</string>
     <string name="total_bytes">إجمالي البيتات</string>
     <string name="password">كلمة المرور</string>
-    <string name="socks5_info">وكيل SOCKS5 : %1$s:%2$d</string>
+    <string name="socks5_proxy_info">وكيل SOCKS5 : %1$s:%2$d</string>
     <string name="app_language">لغة التطبيق</string>
     <string name="phone_app">تطبيق الهاتف</string>
     <string name="unknown_app">غير معروف</string>
@@ -114,9 +113,6 @@
     <string name="conn_status_unreachable">لا يمكن الوصول إليه</string>
     <string name="no_activity_file_selection">لم يتم العثور على تطبيق للتعامل مع الملف المُختار</string>
     <string name="file_saved_with_name">تم حفظ الملف باسم \"%1$s\"</string>
-    <string name="socks5_redirection">إعادة توجيه SOCKS5</string>
-    <string name="socks5_summary">قم بتكوين إعادة التوجيه إلى وكيل SOCKS5</string>
-    <string name="enable_socks5_proxy_summary">إعادة توجيه كافة اتصالات TCP إلى وكيل SOCKS5</string>
     <string name="search">البحث…</string>
     <string name="ip_address_val">عنوان IP: %1$s</string>
     <string name="proxy_host">مضيف الوكيل</string>
@@ -274,7 +270,6 @@
     <string name="pcapdroid_trailer_notice">لإظهار التطبيقات الفعلية بدلاً من \"%1$s\"، تأكد من تمكين الخيار \"%2$s\" قبل توليد التفريغ</string>
     <string name="decryption_info_no_rule">لفك تعمية هذا الاتصال، أنشئ قاعدة فك التعمية من الدرج الأيسر أو من القائمة السياقية في قائمة الاتصالات</string>
     <string name="error">خطأ</string>
-    <string name="socks5_proxy">SOCKS5</string>
     <string name="name_value">%1$s: %2$s</string>
     <string name="asn">ASN</string>
     <string name="export_ca_certificate">صدّر شهادة PCAPdroid CA، افتح إعدادات \"التشفير وبيانات الاعتماد\" لنظام Android واختر تثبيتها كـ \"شهادة CA\"</string>

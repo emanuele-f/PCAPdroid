@@ -104,9 +104,7 @@
     <string name="about_text">PCAPdroid est un outil open-source de capture et de suivi de réseau qui fonctionne sans un compte administrateur</string>
     <string name="proxy_port">Port de proxy</string>
     <string name="root_capture">Capturer comme administrateur</string>
-    <string name="enable_socks5_proxy_summary">Rediriger toutes les connexions TCP vers un proxy SOCKS5</string>
     <string name="root_capture_summary">Autorise le lancement de PCAPdroid avec d\'autres applications de VPN</string>
-    <string name="socks5_proxy">Activer le proxy SOCKS5</string>
     <string name="capture_prefs">Capture</string>
     <string name="packets_dropped">Paquets ignorés</string>
     <string name="android_app_info">Le système Android</string>
@@ -282,7 +280,7 @@
     <string name="app_intro_back_button">Retour</string>
     <string name="app_intro_done_button">Terminé</string>
     <string name="welcome_to_pcapdroid">Bienvenue sur PCAPdroid</string>
-    <string name="socks5_info">Proxy SOCKS5 : %1$s:%2$d</string>
+    <string name="socks5_proxy_info">Proxy SOCKS5 : %1$s:%2$d</string>
     <string name="cancel_action">Annuler</string>
     <string name="warning">Attention</string>
     <string name="ipv6_only">IPv6 uniquement</string>
@@ -330,10 +328,7 @@
     <string name="full_payload_disabled">L\'option charge utile complète a été désactivée</string>
     <string name="tls_decryption_summary">Déchiffrer le trafic SSL/TLS en opérant en MitM. Cela fonctionne maintenant avec certaines applications, vérifiez le guide de l\'utilisateur</string>
     <string name="cert_reinstall_required">Le certificat de l\'Autorité de Certification (AC) n\'est pas installé, lancez l\'assistant de paramétrage du MitM</string>
-    <string name="socks5_redirection">Redirection SOCKS5</string>
-    <string name="socks5_summary">Configurer la redirection vers un proxy SOCKS5</string>
-    <string name="socks5_auth">Authentification SOCKS5</string>
-    <string name="socks5_auth_summary">S\'authentifier sur le proxy par nom d\'utilisateur et mot de passe</string>
+    <string name="proxy_auth_summary">S\'authentifier sur le proxy par nom d\'utilisateur et mot de passe</string>
     <string name="copy_error">Impossible d\'écrire dans le fichier</string>
     <string name="proxy_host">Nom d\'hôte du proxy</string>
     <string name="pcap_load_in_progress">Chargement de la capture en cours, merci de patienter</string>

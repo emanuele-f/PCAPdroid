@@ -121,13 +121,13 @@ public class ConnectionDescriptor implements HTTPReassembly.ReassemblyListener {
     private boolean internal_decrypt;
     public int status;
     public int error;
-    public int socks5_error;
+    public int proxy_error;
     private int tcp_flags;
     private boolean blacklisted_ip;
     private boolean blacklisted_host;
     public boolean is_blocked;
     private boolean port_mapping_applied;
-    private boolean socks5_proxied;
+    private boolean proxied;
     private boolean decryption_ignored;
     public boolean netd_block_missed;
     private boolean payload_truncated;
@@ -183,8 +183,8 @@ public class ConnectionDescriptor implements HTTPReassembly.ReassemblyListener {
             blocked_pkts = update.blocked_pkts;
             status = (update.status & 0x00FF);
             error = (update.status & 0xFF0000) >> 16;
-            socks5_error = (update.status & 0x0F000000) >> 24;
-            socks5_proxied = (update.status & 0x4000) != 0;
+            proxy_error = (update.status & 0x0F000000) >> 24;
+            proxied = (update.status & 0x4000) != 0;
             port_mapping_applied = (update.status & 0x2000) != 0;
             decryption_ignored = (update.status & 0x1000) != 0;
             netd_block_missed = (update.status & 0x0800) != 0;
@@ -378,7 +378,7 @@ public class ConnectionDescriptor implements HTTPReassembly.ReassemblyListener {
 
     public boolean isPayloadTruncated() { return payload_truncated; }
     public boolean isPortMappingApplied() { return port_mapping_applied; }
-    public boolean isSocks5Proxied() { return socks5_proxied; }
+    public boolean isProxied() { return proxied; }
     public boolean hasWebsocketData() { return has_websocket_data; }
 
     public boolean isMitmDecrypt()      { return mitm_decrypt; }

@@ -111,7 +111,7 @@ public class SettingsBackupTest {
 
         assertTrue(prefs.getBoolean(Prefs.PREF_ROOT_CAPTURE, false));
         assertEquals("8081", prefs.getString(Prefs.PREF_HTTP_SERVER_PORT, ""));
-        assertEquals("p4ssw0rd", Prefs.getSocks5Password(prefs));
+        assertEquals("p4ssw0rd", Prefs.getProxyPassword(prefs, Prefs.ProxyType.SOCKS5));
         assertEquals(1, prefs.getInt(Prefs.PREF_FIREWALL_WHITELIST_INIT_VER, 0));
         assertEquals(setOf("com.foo", "com.bar"), Prefs.getAppFilterRaw(prefs));
     }
@@ -222,7 +222,7 @@ public class SettingsBackupTest {
         assertEquals("local", Prefs.getApiKey(prefs));
 
         // a key which is not in the bundle is dropped, as the import replaces the settings
-        assertEquals("", Prefs.getSocks5Password(prefs));
+        assertEquals("", Prefs.getProxyPassword(prefs, Prefs.ProxyType.SOCKS5));
     }
 
     @Test
@@ -289,6 +289,7 @@ public class SettingsBackupTest {
         assertSkipped(entry(Prefs.PREF_DNS_SERVER_V6, "string", "\"1.1.1.1\""), Prefs.PREF_DNS_SERVER_V6);
         assertSkipped(entry(Prefs.PREF_IP_MODE, "string", "\"ipv5\""), Prefs.PREF_IP_MODE);
         assertSkipped(entry(Prefs.PREF_PCAP_DUMP_MODE, "string", "\"foo\""), Prefs.PREF_PCAP_DUMP_MODE);
+        assertSkipped(entry(Prefs.PREF_PROXY_TYPE_KEY, "string", "\"socks4\""), Prefs.PREF_PROXY_TYPE_KEY);
         assertSkipped(entry(Prefs.PREF_CONNECTIONS_LOG_SIZE, "string", "\"-1\""), Prefs.PREF_CONNECTIONS_LOG_SIZE);
         assertSkipped(entry("unknown_pref", "boolean", "true"), "unknown_pref");
     }
@@ -315,6 +316,7 @@ public class SettingsBackupTest {
         SettingsBackup backup = SettingsBackup.fromJson(backupJson(
                 entry(Prefs.PREF_COLLECTOR_HOST_KEY, "string", "\"example.org\"") + ", " +
                 entry(Prefs.PREF_SOCKS5_PROXY_IP_KEY, "string", "\"::1\"") + ", " +
+                entry(Prefs.PREF_PROXY_TYPE_KEY, "string", "\"http\"") + ", " +
                 entry(Prefs.PREF_DNS_SERVER_V6, "string", "\"2001:db8::1\"") + ", " +
                 entry(Prefs.PREF_BLOCK_QUIC, "string", "\"always\"") + ", " +
                 entry(Prefs.PREF_PORT_MAPPING, "string", "\"[]\"") + ", " +
@@ -323,7 +325,8 @@ public class SettingsBackupTest {
         backup.apply(prefs);
 
         assertEquals("example.org", Prefs.getCollectorHost(prefs));
-        assertEquals("::1", Prefs.getSocks5ProxyHost(prefs));
+        assertEquals("::1", Prefs.getProxyHost(prefs, Prefs.ProxyType.SOCKS5));
+        assertEquals(Prefs.ProxyType.HTTP, Prefs.getProxyType(prefs));
         assertEquals("2001:db8::1", Prefs.getDnsServerV6(prefs));
         assertEquals(Prefs.BlockQuicMode.ALWAYS, Prefs.getBlockQuicMode(prefs));
         assertEquals("[]", prefs.getString(Prefs.PREF_PORT_MAPPING, null));

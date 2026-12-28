@@ -70,7 +70,7 @@ public class ConnectionOverview extends Fragment implements ConnectionDetailsAct
     private TextView mLastSeen;
     //private TextView mTcpFlags;
     private TextView mError;
-    private View mSocks5Msg;
+    private View mProxyMsg;
     private TextView mSocketErrno;
     private View mSocketErrnoRow;
     private View mSocketErrnoInfo;
@@ -133,7 +133,7 @@ public class ConnectionOverview extends Fragment implements ConnectionDetailsAct
         mLastSeen = view.findViewById(R.id.last_seen);
         //mTcpFlags = view.findViewById(R.id.tcp_flags);
         mError = view.findViewById(R.id.error_msg);
-        mSocks5Msg = view.findViewById(R.id.socks5_msg);
+        mProxyMsg = view.findViewById(R.id.proxy_msg);
         mSocketErrno = view.findViewById(R.id.detail_errno);
         mSocketErrnoRow = view.findViewById(R.id.error_row);
         mSocketErrnoInfo = view.findViewById(R.id.error_info);
@@ -307,15 +307,15 @@ public class ConnectionOverview extends Fragment implements ConnectionDetailsAct
         //mTcpFlags.setText(Utils.tcpFlagsToStr(mConn.getRcvdTcpFlags()) + " <- " + Utils.tcpFlagsToStr(mConn.getSentTcpFlags()));
         mBlacklistedIp.setVisibility(mConn.isBlacklistedIp() ? View.VISIBLE : View.GONE);
         mBlacklistedHost.setVisibility(mConn.isBlacklistedHost() ? View.VISIBLE : View.GONE);
-        mSocks5Msg.setVisibility((mConn.isSocks5Proxied() && !mConn.is_blocked) ? View.VISIBLE : View.GONE);
+        mProxyMsg.setVisibility((mConn.isProxied() && !mConn.is_blocked) ? View.VISIBLE : View.GONE);
 
-        if ((mConn.error > 0) || (mConn.socks5_error > 0)) {
+        if ((mConn.error > 0) || (mConn.proxy_error > 0)) {
             mSocketErrnoRow.setVisibility(View.VISIBLE);
 
-            boolean is_socks5 = (mConn.socks5_error > 0);
-            Pair<Integer, Integer> errnoInfo = is_socks5 ? getSocks5ErrorInfo(mConn.socks5_error) : getSocketErrnoInfo(mConn.error);
+            boolean is_proxy_error = (mConn.proxy_error > 0);
+            Pair<Integer, Integer> errnoInfo = is_proxy_error ? getProxyErrorInfo(mConn.proxy_error) : getSocketErrnoInfo(mConn.error);
             String errorText = context.getString((errnoInfo != null) ? errnoInfo.first : R.string.unknown_app);
-            mSocketErrno.setText(is_socks5 ? errorText :
+            mSocketErrno.setText(is_proxy_error ? errorText :
                     context.getString(R.string.error_code_with_text, errorText, mConn.error));
 
             if (errnoInfo != null) {
@@ -368,33 +368,33 @@ public class ConnectionOverview extends Fragment implements ConnectionDetailsAct
             mError.setVisibility(View.GONE);
     }
 
-    // see zdtun_socks5_error_t
-    private Pair<Integer, Integer> getSocks5ErrorInfo(int error) {
+    // see zdtun_proxy_error_t
+    private Pair<Integer, Integer> getProxyErrorInfo(int error) {
         return switch (error) {
-            case 1 -> /* SOCKS5_ERR_GENERAL_FAILURE */
-                    new Pair<>(R.string.socks5_err_general, R.string.socks5_err_general_msg);
-            case 2 -> /* SOCKS5_ERR_NOT_ALLOWED_BY_RULESET */
-                    new Pair<>(R.string.socks5_err_not_allowed, R.string.socks5_err_not_allowed_msg);
-            case 3 -> /* SOCKS5_ERR_NETWORK_UNREACHABLE */
-                    new Pair<>(R.string.errno_enetunreach, R.string.socks5_err_unreachable_msg);
-            case 4 -> /* SOCKS5_ERR_HOST_UNREACHABLE */
-                    new Pair<>(R.string.errno_ehostunreach, R.string.socks5_err_unreachable_msg);
-            case 5 -> /* SOCKS5_ERR_CONNECTION_REFUSED */
+            case 1 -> /* PROXY_ERR_GENERAL_FAILURE */
+                    new Pair<>(R.string.proxy_err_general, R.string.proxy_err_general_msg);
+            case 2 -> /* PROXY_ERR_NOT_ALLOWED_BY_RULESET */
+                    new Pair<>(R.string.proxy_err_not_allowed, R.string.proxy_err_not_allowed_msg);
+            case 3 -> /* PROXY_ERR_NETWORK_UNREACHABLE */
+                    new Pair<>(R.string.errno_enetunreach, R.string.proxy_err_unreachable_msg);
+            case 4 -> /* PROXY_ERR_HOST_UNREACHABLE */
+                    new Pair<>(R.string.errno_ehostunreach, R.string.proxy_err_unreachable_msg);
+            case 5 -> /* PROXY_ERR_CONNECTION_REFUSED */
                     new Pair<>(R.string.errno_econnrefused, R.string.errno_econnrefused_msg);
-            case 6 -> /* SOCKS5_ERR_TTL_EXPIRED */
-                    new Pair<>(R.string.socks5_err_ttl_expired, R.string.socks5_err_unreachable_msg);
-            case 7 -> /* SOCKS5_ERR_COMMAND_UNSUPPORTED */
-                    new Pair<>(R.string.socks5_err_command, R.string.socks5_err_command_msg);
-            case 8 -> /* SOCKS5_ERR_ADDRTYPE_UNSUPPORTED */
-                    new Pair<>(R.string.socks5_err_addrtype, R.string.socks5_err_addrtype_msg);
-            case 9 -> /* SOCKS5_ERR_AUTH_METHOD_REJECTED */
-                    new Pair<>(R.string.socks5_err_auth_method, R.string.socks5_err_auth_method_msg);
-            case 10 -> /* SOCKS5_ERR_AUTH_FAILED */
-                    new Pair<>(R.string.socks5_err_auth_failed, R.string.socks5_err_auth_failed_msg);
-            case 11 -> /* SOCKS5_ERR_INVALID_REPLY */
-                    new Pair<>(R.string.socks5_err_invalid_reply, R.string.socks5_err_invalid_reply_msg);
-            case 12 -> /* SOCKS5_ERR_CONNECTION_CLOSED */
-                    new Pair<>(R.string.socks5_err_closed, R.string.socks5_err_closed_msg);
+            case 6 -> /* PROXY_ERR_TTL_EXPIRED */
+                    new Pair<>(R.string.proxy_err_ttl_expired, R.string.proxy_err_unreachable_msg);
+            case 7 -> /* PROXY_ERR_COMMAND_UNSUPPORTED */
+                    new Pair<>(R.string.proxy_err_command, R.string.proxy_err_command_msg);
+            case 8 -> /* PROXY_ERR_ADDRTYPE_UNSUPPORTED */
+                    new Pair<>(R.string.proxy_err_addrtype, R.string.proxy_err_addrtype_msg);
+            case 9 -> /* PROXY_ERR_AUTH_METHOD_REJECTED */
+                    new Pair<>(R.string.proxy_err_auth_method, R.string.proxy_err_auth_method_msg);
+            case 10 -> /* PROXY_ERR_AUTH_FAILED */
+                    new Pair<>(R.string.proxy_err_auth_failed, R.string.proxy_err_auth_failed_msg);
+            case 11 -> /* PROXY_ERR_INVALID_REPLY */
+                    new Pair<>(R.string.proxy_err_invalid_reply, R.string.proxy_err_invalid_reply_msg);
+            case 12 -> /* PROXY_ERR_CONNECTION_CLOSED */
+                    new Pair<>(R.string.proxy_err_closed, R.string.proxy_err_closed_msg);
             default -> null;
         };
     }

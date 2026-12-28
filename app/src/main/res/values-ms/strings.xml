@@ -87,13 +87,8 @@
     <string name="system_default">Lalai sistem</string>
     <string name="no_activity_file_selection">Tiada aplikasi ditemui untuk mengendalikan pemilihan fail</string>
     <string name="file_saved_with_name">Fail disimpan sebagai \"%1$s\"</string>
-    <string name="socks5_proxy">SOCKS5</string>
-    <string name="socks5_redirection">Pengalihan SOCKS5</string>
-    <string name="socks5_summary">Konfigurasi pengalihan ke proksi SOCKS5</string>
-    <string name="enable_socks5_proxy_summary">Alihkan semua sambungan TCP ke proksi SOCKS5</string>
-    <string name="socks5_info">Proksi SOCKS5: %1$s:%2$d</string>
-    <string name="socks5_auth">Pengesahan SOCKS5</string>
-    <string name="socks5_auth_summary">Sahkan ke proksi melalui nama pengguna dan kata laluan</string>
+    <string name="socks5_proxy_info">Proksi SOCKS5: %1$s:%2$d</string>
+    <string name="proxy_auth_summary">Sahkan ke proksi melalui nama pengguna dan kata laluan</string>
     <string name="proxy_host">Hos proksi</string>
     <string name="proxy_port">Port proksi</string>
     <string name="root_capture">Tangkap sebagai root</string>

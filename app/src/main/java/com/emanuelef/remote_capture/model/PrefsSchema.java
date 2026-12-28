@@ -126,8 +126,12 @@ public class PrefsSchema {
         string(Prefs.PREF_DNS_SERVER_V4, Utils::validateIpv4Address).sensitive();
         string(Prefs.PREF_DNS_SERVER_V6, value -> !value.equals("::") && Utils.validateIpv6Address(value)).sensitive();
 
-        // SOCKS5
-        bool(Prefs.PREF_SOCKS5_ENABLED_KEY);
+        // SOCKS5/HTTP proxy
+        bool(Prefs.PREF_SOCKS5_ENABLED_KEY); // only in old backups, see Prefs.migrate
+        string(Prefs.PREF_PROXY_TYPE_KEY, oneOf(
+                Prefs.PROXY_TYPE_NONE,
+                Prefs.PROXY_TYPE_SOCKS5,
+                Prefs.PROXY_TYPE_HTTP));
         string(Prefs.PREF_SOCKS5_PROXY_IP_KEY, Utils::validateHost).sensitive();
         string(Prefs.PREF_SOCKS5_PROXY_PORT_KEY, Utils::validatePort);
         bool(Prefs.PREF_SOCKS5_UDP_ENABLED_KEY);
@@ -135,6 +139,12 @@ public class PrefsSchema {
         bool(Prefs.PREF_SOCKS5_AUTH_ENABLED_KEY);
         string(Prefs.PREF_SOCKS5_USERNAME_KEY);
         string(Prefs.PREF_SOCKS5_PASSWORD_KEY);
+        string(Prefs.PREF_HTTP_PROXY_HOST_KEY, Utils::validateHost).sensitive();
+        string(Prefs.PREF_HTTP_PROXY_PORT_KEY, Utils::validatePort);
+        bool(Prefs.PREF_HTTP_PROXY_DNS_OVER_TCP_KEY);
+        bool(Prefs.PREF_HTTP_PROXY_AUTH_ENABLED_KEY);
+        string(Prefs.PREF_HTTP_PROXY_USERNAME_KEY);
+        string(Prefs.PREF_HTTP_PROXY_PASSWORD_KEY);
 
         // Port mapping
         json(Prefs.PREF_PORT_MAPPING).sensitive();

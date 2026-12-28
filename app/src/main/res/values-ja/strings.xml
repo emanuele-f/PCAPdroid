@@ -76,8 +76,6 @@
     <string name="system_default">システム標準</string>
     <string name="no_activity_file_selection">ファイル選択を処理するアプリが見つかりません</string>
     <string name="file_saved_with_name">「%1$s」としてファイルを保存しました</string>
-    <string name="socks5_proxy">SOCKS5 プロキシを有効にする</string>
-    <string name="enable_socks5_proxy_summary">すべての TCP 接続を SOCKS5 プロキシにリダイレクトします</string>
     <string name="proxy_port">プロキシ ポート</string>
     <string name="root_capture">ルートとしてキャプチャ</string>
     <string name="root_capture_summary">PCAPdroid とほかの VPN アプリとの併用を許可します</string>
@@ -211,11 +209,8 @@
     <string name="copy_error">ファイルに書き込むことができませんでした</string>
     <string name="conn_status_active">アクティブ</string>
     <string name="phone_app">電話</string>
-    <string name="socks5_redirection">SOCKS5 リダイレクト</string>
-    <string name="socks5_summary">SOCKS5 プロキシへのリダイレクトを設定します</string>
-    <string name="socks5_info">SOCKS5 プロキシ: %1$s:%2$d</string>
-    <string name="socks5_auth">SOCKS5 認証</string>
-    <string name="socks5_auth_summary">ユーザー名とパスワードでプロキシに認証します</string>
+    <string name="socks5_proxy_info">SOCKS5 プロキシ: %1$s:%2$d</string>
+    <string name="proxy_auth_summary">ユーザー名とパスワードでプロキシに認証します</string>
     <string name="proxy_host">プロキシ ホスト</string>
     <string name="app_log">ログ</string>
     <string name="no_data">データがありません</string>

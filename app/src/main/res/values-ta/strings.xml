@@ -89,13 +89,8 @@
     <string name="system_default">கணினி இயல்புநிலை</string>
     <string name="no_activity_file_selection">கோப்பு தேர்வைக் கையாள எந்த பயன்பாடும் கிடைக்கவில்லை</string>
     <string name="file_saved_with_name">கோப்பு \"%1$s\" என சேமிக்கப்பட்டது</string>
-    <string name="socks5_proxy">சாக்ச் 5</string>
-    <string name="socks5_redirection">SOCKS5 திருப்பிவிடுதல்</string>
-    <string name="socks5_summary">ஒரு சாக்ச் 5 ப்ராக்சிக்கு திருப்பிவிடுவதை உள்ளமைக்கவும்</string>
-    <string name="enable_socks5_proxy_summary">அனைத்து TCP இணைப்புகளையும் ஒரு SOCKS5 ப்ராக்சிக்கு திருப்பி விடுங்கள்</string>
-    <string name="socks5_info">SOCKS5 ப்ராக்சி: %1$s: %2$d</string>
-    <string name="socks5_auth">SOCKS5 ஏற்பு</string>
-    <string name="socks5_auth_summary">பயனர்பெயர் மற்றும் கடவுச்சொல் வழியாக ப்ராக்சிக்கு அங்கீகரிக்கவும்</string>
+    <string name="socks5_proxy_info">SOCKS5 ப்ராக்சி: %1$s: %2$d</string>
+    <string name="proxy_auth_summary">பயனர்பெயர் மற்றும் கடவுச்சொல் வழியாக ப்ராக்சிக்கு அங்கீகரிக்கவும்</string>
     <string name="proxy_host">பதிலாள் புரவலன்</string>
     <string name="proxy_port">பதிலாள் போர்ட்</string>
     <string name="root_capture">வேராகப் பிடிக்கவும்</string>

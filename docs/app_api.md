@@ -111,9 +111,9 @@ As shown above, the capture settings can be specified by using intent extras. Th
 | collector_port          | int    |     |      | the UDP port of the collector in tcp/udp_exporter mode                                                                                |
 | http_server_port        | int    |     |      | the HTTP server port in http_server mode                                                                                              |
 | pcap_uri                | string |     |      | the URI for the PCAP dump in pcap_file mode (overrides pcap_name)                                                                     |
-| socks5_enabled          | bool   |     | vpn  | true to redirect the TCP connections to a SOCKS5 proxy                                                                                |
-| socks5_proxy_ip_address | string |     | vpn  | (deprecated) the SOCKS5 proxy IP address. Alias for socks5_proxy_host since version 90                                                |
-| socks5_proxy_port       | int    |     | vpn  | the SOCKS5 proxy port                                                                                                                 |
+| socks5_enabled          | bool   |     | vpn  | (deprecated) true is an alias for proxy_type=socks5 since version 99                                                                  |
+| socks5_proxy_ip_address | string |     | vpn  | (deprecated) alias for proxy_host since version 99                                                                                    |
+| socks5_proxy_port       | int    |     | vpn  | (deprecated) alias for proxy_port since version 99                                                                                    |
 | root_capture            | bool   |     |      | true to capture packets in root mode, false to use the VPNService                                                                     |
 | pcapdroid_trailer       | bool   |     |      | (deprecated) alias for dump_extensions                                                                                                |
 | capture_interface       | string |     | root | @inet \| any \| ifname - network interface to use in root mode                                                                        |
@@ -126,24 +126,29 @@ As shown above, the capture settings can be specified by using intent extras. Th
 | mitmproxy_opts          | string | 62  |      | additional options to provide to mitmproxy in decryption mode                                                                         |
 | pcap_name               | string | 62  |      | write the PCAP to Download/PCAPdroid/*pcap_name* in pcap_file mode                                                                    |
 | pcapng_format           | bool   | 62  |      | true to use the PCAPNG dump format*                                                                                                   |
-| socks5_username         | string | 64  | vpn  | username for the optional SOCKS5 proxy authentication                                                                                 |
-| socks5_password         | string | 64  | vpn  | password for the optional SOCKS5 proxy authentication                                                                                 |
+| socks5_username         | string | 64  | vpn  | (deprecated) alias for proxy_username since version 99                                                                                |
+| socks5_password         | string | 64  | vpn  | (deprecated) alias for proxy_password since version 99                                                                                |
 | block_quic              | string | 73  | vpn  | never \| always \| to_decrypt (matching the decryption whitelist)                                                                     |
 | dump_extensions         | bool   | 79  |      | extend the packet dump format with additional metadata                                                                                |
 | sslkeylog_name          | bool   | 89  | vpn  | dump the SSLKEYLOGFILE to the /sdcard/Downloads/PCAPDroid directory with the given name                                               |
 | decryption_rules        | string | 89  | vpn  | provide decryption rules as json (e.g. [{"type":"APP","value":"com.example.app"},{"type":"IP","value":"1.1.1.1"}])                    |
 | full_payload            | bool   | 89  |      | true to dump the full payload of the packets                                                                                          |
-| socks5_proxy_host       | string | 90  | vpn  | the SOCKS5 proxy IP address or hostname                                                                                               |
+| socks5_proxy_host       | string | 90  | vpn  | (deprecated) alias for proxy_host since version 99                                                                                    |
 | collector_host          | string | 92  |      | the IP address or hostname of the collector in tcp/udp_exporter mode                                                                  |
-| socks5_udp_enabled      | bool   | 99  | vpn  | true to also redirect the UDP traffic, including DNS, to the SOCKS5 proxy, which must support UDP ASSOCIATE                           |
-| socks5_dns_over_tcp     | bool   | 99  | vpn  | true to redirect the UDP DNS queries to the SOCKS5 proxy by converting them to TCP                                                    |
+| proxy_type              | string | 99  | vpn  | none \| socks5 \| http - redirect the TCP connections to the given proxy type. HTTP proxies must support CONNECT                      |
+| proxy_host              | string | 99  | vpn  | the proxy IP address or hostname                                                                                                      |
+| proxy_port              | int    | 99  | vpn  | the proxy port. Defaults to 1080 for socks5, 8080 for http                                                                            |
+| proxy_username          | string | 99  | vpn  | username for the optional proxy authentication                                                                                        |
+| proxy_password          | string | 99  | vpn  | password for the optional proxy authentication                                                                                        |
+| proxy_udp_enabled       | bool   | 99  | vpn  | true to also redirect the UDP traffic, including DNS, to the proxy, which must support UDP ASSOCIATE. SOCKS5 only                     |
+| proxy_dns_over_tcp      | bool   | 99  | vpn  | true to redirect the UDP DNS queries to the proxy by converting them to TCP                                                           |
 
 \*: paid feature
 
 The `Ver` column indicates the minimum PCAPdroid version required to use the given parameter. The PCAPdroid version can be queried via the `get_status` action as explained below.
 The `Mode` column indicates if the option applies to any mode or only to the VPN or root mode.
 
-*NOTE*: for security reasons, since version 1.5.3 you cannot specify a remote server address in `collector_ip_address`/`collector_host` or in `socks5_proxy_ip_address`/`socks5_proxy_host`. If you really want to do this, you should first set such a remote address via the PCAPdroid gui and only then invoke the API.
+*NOTE*: for security reasons, since version 1.5.3 you cannot specify a remote server address in `collector_host` or `proxy_host` (including their deprecated aliases). If you really want to do this, you should first set such a remote address via the PCAPdroid gui and only then invoke the API.
 
 *NOTE*: since version 1.6.0, the `pcap_uri` behavior is changed as described in the `Dumping PCAP to file` section below
 

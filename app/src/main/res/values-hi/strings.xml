@@ -87,13 +87,8 @@
     <string name="system_default">सिस्टम डिफ़ॉल्ट</string>
     <string name="no_activity_file_selection">फ़ाइल चयन संभालने के लिए कोई ऐप नहीं मिला</string>
     <string name="file_saved_with_name">फ़ाइल \"%1$s\" के रूप में सहेजी गई</string>
-    <string name="socks5_proxy">SOCKS5</string>
-    <string name="socks5_redirection">SOCKS5 रीडायरेक्शन</string>
-    <string name="socks5_summary">किसी SOCKS5 प्रॉक्सी पर रीडायरेक्शन कॉन्फ़िगर करें</string>
-    <string name="enable_socks5_proxy_summary">सभी TCP कनेक्शनों को किसी SOCKS5 प्रॉक्सी पर रीडायरेक्ट करें</string>
-    <string name="socks5_info">SOCKS5 प्रॉक्सी: %1$s:%2$d</string>
-    <string name="socks5_auth">SOCKS5 प्रमाणीकरण</string>
-    <string name="socks5_auth_summary">उपयोगकर्ता नाम और पासवर्ड के माध्यम से प्रॉक्सी में प्रमाणित करें</string>
+    <string name="socks5_proxy_info">SOCKS5 प्रॉक्सी: %1$s:%2$d</string>
+    <string name="proxy_auth_summary">उपयोगकर्ता नाम और पासवर्ड के माध्यम से प्रॉक्सी में प्रमाणित करें</string>
     <string name="proxy_host">प्रॉक्सी होस्ट</string>
     <string name="proxy_port">प्रॉक्सी पोर्ट</string>
     <string name="root_capture">रूट के रूप में कैप्चर करें</string>

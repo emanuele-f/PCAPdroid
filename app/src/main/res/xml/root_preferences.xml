@@ -109,13 +109,6 @@
             app:useSimpleSummaryProvider="true"
             app:iconSpaceReserved="false"
             app:defaultValue="8192" />
-
-        <Preference
-            android:key="socks5_settings"
-            app:title="@string/socks5_proxy"
-            app:summary="@string/socks5_summary"
-            app:iconSpaceReserved="false"
-            app:fragment="com.emanuelef.remote_capture.fragments.prefs.Socks5Settings" />
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/capture_prefs" app:iconSpaceReserved="false" >
@@ -167,6 +160,13 @@
             app:summary="@string/dns_servers_summary"
             app:iconSpaceReserved="false"
             app:fragment="com.emanuelef.remote_capture.fragments.prefs.DnsSettings" />
+
+        <Preference
+            android:key="proxy_settings"
+            app:title="@string/proxy"
+            app:summary="@string/proxy_summary"
+            app:iconSpaceReserved="false"
+            app:fragment="com.emanuelef.remote_capture.fragments.prefs.ProxySettings" />
 
         <SwitchPreference
             app:key="start_at_boot"

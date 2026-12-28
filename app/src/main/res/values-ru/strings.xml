@@ -75,7 +75,6 @@
     <string name="app_language">Язык приложения</string>
     <string name="system_default">Как в системе</string>
     <string name="no_activity_file_selection">Программа для взаимодействия с данным файлом не обнаружена</string>
-    <string name="socks5_proxy">Включить SOCKS5 прокси</string>
     <string name="proxy_port">Порт прокси</string>
     <string name="root_capture">Захват в root режиме</string>
     <string name="donate">Пожертвовать</string>
@@ -199,7 +198,6 @@
     <string name="can_use_purchased_feature">Теперь вы можете пользоваться приобретенными возможностями</string>
     <string name="capture_all_apps">Захватывать поток данных всех приложений</string>
     <string name="hidden_connections_help">Список правил для скрытия элементов из списка соединений, чтобы сфокусироваться только на нужном</string>
-    <string name="enable_socks5_proxy_summary">Перенаправляет все TCP соединения на SOCKS5 прокси</string>
     <string name="malware_whitelist_help">Определенный пользователем белый список для подавления обнаружения вредоносов. Удерживайте вредоносное соединение, чтобы создать правило согласно которому данное соединение не будет считаться вредоносным</string>
     <string name="decryption_no_filter_warn">При дешифровании TLS выберите целевое приложение, чтобы избежать потери соединения с интернетом</string>
     <string name="traffic_dump">Запись потока данных</string>
@@ -257,7 +255,7 @@
     <string name="action_block">Заблокировать</string>
     <string name="app_info">Информация о приложении</string>
     <string name="export_ca_certificate">Экспортируйте корневой сертификат PCAPdroid, откройте в Android настройки \"Шифрование и учетные данные\" и выберите установку в качестве \"Сертификат ЦС\"</string>
-    <string name="socks5_info">SOCKS5 прокси: %1$s:%2$d</string>
+    <string name="socks5_proxy_info">SOCKS5 прокси: %1$s:%2$d</string>
     <string name="mitm_start_failed">Не удалось запустить mitm сервис. Попробуйте открыть вручную mitm дополнение и повторите попытку</string>
     <string name="install_ca_certificate">Установите корневой сертификат PCAPdroid, выбрав \"VPN и приложения\". Android запросит ваш код или пароль блокировки экрана</string>
     <string name="checking_the_certificate">Проверяем сертификат…</string>
@@ -404,9 +402,7 @@
     <string name="total_bytes">Всего байт</string>
     <string name="sort_by">Сортировать по</string>
     <string name="write_ext_storage_failed">Запись на внешнее устройство хранения не удалась. Подробности в журнале приложения</string>
-    <string name="socks5_auth_summary">Аутентификация в прокси через имя пользователя и пароль</string>
-    <string name="socks5_summary">Настроить перенаправление на SOCKS5 прокси</string>
-    <string name="socks5_redirection">SOCKS5 перенаправление</string>
+    <string name="proxy_auth_summary">Аутентификация в прокси через имя пользователя и пароль</string>
     <string name="username">Имя пользователя</string>
     <string name="password">Пароль</string>
     <string name="mitm_addon_autostart_workaround">Соединение с mitm дополнением не удалось. Вы можете попробовать открыть приложение mitm дополнения и затем, не закрывая его, вернуться в PCAPdroid. Вы хотите открыть его сейчас\?</string>
@@ -421,7 +417,6 @@
     <string name="activate_via_qr_code">Активировать с помощью QR кода</string>
     <string name="license_limit_reached">Достигнут лимит лицензий для данного unlock token. Приобретите новый token, чтобы сгенерировать больше лицензий</string>
     <string name="qr_code_expired">Срок действия QR кода истек. Сгенерируйте новый QR код и повторите попытку</string>
-    <string name="socks5_auth">Аутентификация SOCKS5</string>
     <string name="mitm_addon_starting">MITM-аддон запускается…</string>
     <string name="mitm_addon_running">MITM-аддон запущен</string>
     <string name="decryption_rules">Правила дешифрования</string>
