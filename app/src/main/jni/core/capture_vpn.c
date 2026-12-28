@@ -494,6 +494,7 @@ int run_vpn(pcapdroid_t *pd) {
     pd->zdt = zdt;
 
     if(pd->proxy.enabled) {
+        // HTTP proxies may use a token as the username, with an empty password
         bool has_auth = pd->proxy.user[0] && (pd->proxy.pass[0] || pd->proxy.is_http);
 
         if(pd->proxy.is_http) {

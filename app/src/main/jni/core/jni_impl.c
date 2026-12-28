@@ -576,25 +576,6 @@ static void getLibprogPath(pcapdroid_t *pd, const char *prog_name, char *buf, in
 
 /* ******************************************************* */
 
-static void getProxyAuth(pcapdroid_t *pd) {
-    char buf[64];
-    buf[0] = '\0';
-
-    getStringPref(pd, "getProxyAuth", buf, sizeof(buf));
-    char *sep = strchr(buf, ':');
-
-    if(!sep)
-        return;
-
-    *sep = '\0';
-    strncpy(pd->proxy.user, buf, sizeof(pd->proxy.user) - 1);
-    pd->proxy.user[sizeof(pd->proxy.user) - 1] = '\0';
-    strncpy(pd->proxy.pass, sep + 1, sizeof(pd->proxy.pass) - 1);
-    pd->proxy.pass[sizeof(pd->proxy.pass) - 1] = '\0';
-
-    //log_d("Proxy: user=%s pass=%s", pd->proxy.user, pd->proxy.pass);
-}
-
 static void init_jni(JNIEnv *env) {
     // NOTE: these are bound to this specific env
 
@@ -725,8 +706,10 @@ Java_com_emanuelef_remote_1capture_CaptureService_runPacketLoop(JNIEnv *env, jcl
             }
     };
 
-    if(pd.proxy.enabled)
-        getProxyAuth(&pd);
+    if(pd.proxy.enabled) {
+        getStringPref(&pd, "getProxyUsername", pd.proxy.user, sizeof(pd.proxy.user));
+        getStringPref(&pd, "getProxyPassword", pd.proxy.pass, sizeof(pd.proxy.pass));
+    }
 
     if(pd.vpn_capture)
         pd.vpn.tunfd = tunfd;
@@ -1264,7 +1247,13 @@ char* getStringPref(pcapdroid_t *pd, const char *key, char *buf, int bufsize) {
             return NULL;
 
         const char *value = (*env)->GetStringUTFChars(env, obj, 0);
-        log_d("getStringPref(%s) = %s", key, value);
+
+        // do not leak credentials to the logcat
+        bool is_secret = strcasestr(key, "username") || strcasestr(key, "password");
+        log_d("getStringPref(%s) = %s", key, is_secret ? "***" : value);
+
+        if(strlen(value) >= bufsize)
+            log_w("%s() is too long, truncating to %d bytes", key, bufsize - 1);
 
         strncpy(buf, value, bufsize);
         buf[bufsize - 1] = '\0';

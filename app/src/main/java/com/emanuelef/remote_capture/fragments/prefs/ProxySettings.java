@@ -71,6 +71,7 @@ public class ProxySettings extends SettingsSubFragment {
         mHttpDnsOverTcp = Objects.requireNonNull(findPreference(Prefs.PREF_HTTP_PROXY_DNS_OVER_TCP_KEY));
         mHttpAuthEnabled = Objects.requireNonNull(findPreference(Prefs.PREF_HTTP_PROXY_AUTH_ENABLED_KEY));
         mHttpUsername = Objects.requireNonNull(findPreference(Prefs.PREF_HTTP_PROXY_USERNAME_KEY));
+        mHttpUsername.setOnPreferenceChangeListener((preference, newValue) -> Utils.validateHttpUsername(newValue.toString()));
         mHttpPassword = Objects.requireNonNull(findPreference(Prefs.PREF_HTTP_PROXY_PASSWORD_KEY));
 
         mProxyType = Objects.requireNonNull(findPreference(Prefs.PREF_PROXY_TYPE_KEY));

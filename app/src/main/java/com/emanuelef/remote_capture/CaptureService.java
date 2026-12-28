@@ -170,7 +170,8 @@ public class CaptureService extends VpnService implements Runnable {
     private String mProxyAddress;
     private String mCollectorAddress;
     private int mProxyPort;
-    private String mProxyAuth;
+    private String mProxyUsername;
+    private String mProxyPassword;
     private static final MutableLiveData<CaptureStats> lastStats = new MutableLiveData<>();
     private static final MutableLiveData<ServiceStatus> serviceStatus = new MutableLiveData<>();
     private volatile boolean mLowMemory;
@@ -424,9 +425,10 @@ public class CaptureService extends VpnService implements Runnable {
                 // Built-in decryption
                 mProxyAddress = "127.0.0.1";
                 mProxyPort = MitmReceiver.TLS_DECRYPTION_PROXY_PORT;
-                mProxyAuth = Utils.genRandomString(8) + ":" + Utils.genRandomString(8);
+                mProxyUsername = Utils.genRandomString(8);
+                mProxyPassword = Utils.genRandomString(8);
 
-                mMitmReceiver = new MitmReceiver(this, mSettings, mProxyAuth);
+                mMitmReceiver = new MitmReceiver(this, mSettings, mProxyUsername + ":" + mProxyPassword);
                 try {
                     if(!mMitmReceiver.start())
                         return abortStart();
@@ -438,13 +440,8 @@ public class CaptureService extends VpnService implements Runnable {
                 // SOCKS5/HTTP proxy
                 mProxyAddress = mSettings.proxy_host;
                 mProxyPort = mSettings.proxy_port;
-
-                // HTTP proxies may use a token as the username, with an empty password
-                if(!mSettings.proxy_username.isEmpty() &&
-                        (!mSettings.proxy_password.isEmpty() || (mSettings.proxy_type == Prefs.ProxyType.HTTP)))
-                    mProxyAuth = mSettings.proxy_username + ":" + mSettings.proxy_password;
-                else
-                    mProxyAuth = null;
+                mProxyUsername = mSettings.proxy_username;
+                mProxyPassword = mSettings.proxy_password;
             }
         }
 
@@ -1553,7 +1550,9 @@ public class CaptureService extends VpnService implements Runnable {
 
     public int getProxyDnsOverTcpEnabled() { return isProxyDnsOverTcpEnabled() ? 1 : 0; }
 
-    public String getProxyAuth() {  return(mProxyAuth);  }
+    public String getProxyUsername() {  return(mProxyUsername);  }
+
+    public String getProxyPassword() {  return(mProxyPassword);  }
 
     public int getIPv4Enabled() { return((mSettings.ip_mode != Prefs.IpMode.IPV6_ONLY) ? 1 : 0); }
 

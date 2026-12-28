@@ -276,6 +276,12 @@ public class CaptureCtrl extends AppCompatActivity {
                 return;
             }
 
+            if((settings.proxy_type == Prefs.ProxyType.HTTP) && !Utils.validateHttpUsername(settings.proxy_username)) {
+                Log.e(TAG, "invalid proxy_username: HTTP proxies do not support colons in the username");
+                abort(false);
+                return;
+            }
+
             if(settings.pcapng_format && !Billing.newInstance(this).isPurchased(Billing.PCAPNG_SKU)) {
                 Utils.showToastLong(this, R.string.feature_unavailable, getString(R.string.pcapng_format));
                 abort();

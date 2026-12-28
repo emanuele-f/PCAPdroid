@@ -1917,6 +1917,11 @@ public class Utils {
         return true;
     }
 
+    // RFC 7617: the username cannot contain a colon
+    public static boolean validateHttpUsername(String value) {
+        return !value.contains(":");
+    }
+
     public static boolean isLocalhost(String host) {
         if (host.equals("localhost") || host.equals("::1"))
             return true;

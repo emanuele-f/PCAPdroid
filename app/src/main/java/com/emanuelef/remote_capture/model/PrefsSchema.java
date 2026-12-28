@@ -143,7 +143,7 @@ public class PrefsSchema {
         string(Prefs.PREF_HTTP_PROXY_PORT_KEY, Utils::validatePort);
         bool(Prefs.PREF_HTTP_PROXY_DNS_OVER_TCP_KEY);
         bool(Prefs.PREF_HTTP_PROXY_AUTH_ENABLED_KEY);
-        string(Prefs.PREF_HTTP_PROXY_USERNAME_KEY);
+        string(Prefs.PREF_HTTP_PROXY_USERNAME_KEY, Utils::validateHttpUsername);
         string(Prefs.PREF_HTTP_PROXY_PASSWORD_KEY);
 
         // Port mapping

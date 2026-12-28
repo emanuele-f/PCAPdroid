@@ -290,8 +290,8 @@ typedef struct pcapdroid {
         int ipver;
         bool udp_enabled;
         bool dns_over_tcp;
-        char user[32];
-        char pass[32];
+        char user[256];
+        char pass[256];
     } proxy;
 
     struct {
