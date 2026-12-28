@@ -127,7 +127,8 @@ typedef struct {
     bool to_block;
     bool fw_app_block;
     bool netd_block_missed;
-    bool proxied;
+    bool proxied;             // redirected to the user-specified proxy
+    bool mitm;                // redirected to the mitm addon for the TLS decryption
     bool decryption_ignored;
     bool port_mapping_applied;
     bool encrypted_l7;
@@ -245,6 +246,8 @@ typedef struct pcapdroid {
             int tunfd;
             block_quic_mode_t block_quic_mode;
             uid_resolver_t *resolver;
+            zdtun_proxy_t *user_proxy;
+            zdtun_proxy_t *mitm_proxy;
 
             struct {
                 bool enabled;
@@ -321,6 +324,9 @@ typedef struct pcapdroid {
         bool enabled;
         blacklist_t *list;
         blacklist_t *new_list;
+        u_int32_t mitm_port;
+        char mitm_user[32];
+        char mitm_pass[32];
     } tls_decryption;
 } pcapdroid_t;
 

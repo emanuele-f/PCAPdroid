@@ -575,7 +575,7 @@ static bool handle_packet(pcapdroid_t *pd, pcapd_hdr_t *hdr, const char *buffer,
             }
 
             // assume connection proxy via iptables
-            data->proxied = pd->tls_decryption.enabled && (conn->tuple.ipproto == IPPROTO_TCP);
+            data->mitm = pd->tls_decryption.enabled && (conn->tuple.ipproto == IPPROTO_TCP);
         }
     }
 

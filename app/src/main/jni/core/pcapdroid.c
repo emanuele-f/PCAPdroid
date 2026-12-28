@@ -859,7 +859,7 @@ static void process_payload(pcapdroid_t *pd, pkt_context_t *pctx) {
        (pd->cb.dump_payload_chunk == NULL) ||
        (pkt->l7_len <= 0) ||
        (data->has_decrypted_data && !pctx->plain_data) ||
-       (pd->tls_decryption.enabled && data->proxied)) // NOTE: when performing TLS decryption, TCP connections data is handled by the MitmReceiver
+       data->mitm) // NOTE: when performing TLS decryption, TCP connections data is handled by the MitmReceiver
         return;
 
     if((pd->payload_mode != PAYLOAD_MODE_MINIMAL) || !data->has_payload[pctx->is_tx]) {

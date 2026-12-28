@@ -150,6 +150,8 @@ The `Mode` column indicates if the option applies to any mode or only to the VPN
 
 *NOTE*: for security reasons, since version 1.5.3 you cannot specify a remote server address in `collector_host` or `proxy_host` (including their deprecated aliases). If you really want to do this, you should first set such a remote address via the PCAPdroid gui and only then invoke the API.
 
+*NOTE*: when `tls_decryption` is also enabled, the proxy is only used for the connections which are not decrypted, i.e. UDP (if enabled via the options above) and the TCP connections not matching the decryption rules
+
 *NOTE*: since version 1.6.0, the `pcap_uri` behavior is changed as described in the `Dumping PCAP to file` section below
 
 ## Query the Capture Status

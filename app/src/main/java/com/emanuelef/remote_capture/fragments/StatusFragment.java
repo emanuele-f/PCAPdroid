@@ -218,7 +218,9 @@ public class StatusFragment extends Fragment implements AppStateListener, MenuPr
         if((proxy_status == MitmReceiver.Status.START_ERROR) && (ctx != null))
             Utils.showToastLong(ctx, R.string.mitm_addon_error);
 
-        mInterfaceInfo.setText((proxy_status == MitmReceiver.Status.RUNNING) ? R.string.mitm_addon_running : R.string.mitm_addon_starting);
+        // the proxy info has priority over the decryption status
+        if(!CaptureService.isProxyEnabled())
+            mInterfaceInfo.setText((proxy_status == MitmReceiver.Status.RUNNING) ? R.string.mitm_addon_running : R.string.mitm_addon_starting);
     }
 
     private void refreshFilterInfo() {
@@ -405,7 +407,11 @@ public class StatusFragment extends Fragment implements AppStateListener, MenuPr
                 mLastCaptureSection.setVisibility(View.GONE);
                 CaptureService service = CaptureService.requireInstance();
 
-                if(CaptureService.isDecryptingTLS()) {
+                if(CaptureService.isProxyEnabled()) {
+                    mInterfaceInfo.setText(String.format(getResources().getString((service.isHttpProxy() == 1) ? R.string.http_proxy_info : R.string.socks5_proxy_info),
+                            service.getProxyAddress(), service.getProxyPort()));
+                    mInterfaceInfo.setVisibility(View.VISIBLE);
+                } else if(CaptureService.isDecryptingTLS()) {
                     refreshDecryptionStatus();
                     mInterfaceInfo.setVisibility(View.VISIBLE);
                 } else if(CaptureService.isCapturingAsRoot()) {
@@ -417,10 +423,6 @@ public class StatusFragment extends Fragment implements AppStateListener, MenuPr
                         capiface = getString(R.string.all_interfaces);
 
                     mInterfaceInfo.setText(String.format(getResources().getString(R.string.capturing_from), capiface));
-                    mInterfaceInfo.setVisibility(View.VISIBLE);
-                } else if(service.getProxyEnabled() == 1) {
-                    mInterfaceInfo.setText(String.format(getResources().getString((service.isHttpProxy() == 1) ? R.string.http_proxy_info : R.string.socks5_proxy_info),
-                            service.getProxyAddress(), service.getProxyPort()));
                     mInterfaceInfo.setVisibility(View.VISIBLE);
                 } else
                     mInterfaceInfo.setVisibility(View.GONE);

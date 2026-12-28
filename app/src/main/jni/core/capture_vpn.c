@@ -401,25 +401,35 @@ static bool is_dns_to_convert(pcapdroid_t *pd, const zdtun_5tuple_t *tuple) {
 
 /* ******************************************************* */
 
-// NOTE: this handles both user-specified SOCKS5/HTTP proxy and TLS decryption
-static bool should_proxify(pcapdroid_t *pd, const zdtun_5tuple_t *tuple, pd_conn_t *data) {
-    if(!pd->proxy.enabled)
+static bool should_decrypt(pcapdroid_t *pd, const zdtun_5tuple_t *tuple, pd_conn_t *data) {
+    if(!pd->tls_decryption.enabled)
         return false;
 
-    if (pd->tls_decryption.list) {
-        // TLS decryption
-        if(!matches_decryption_whitelist(pd, tuple, data)) {
-            data->decryption_ignored = true;
-            return false;
-        }
-
-        // Since we cannot reliably determine TLS connections with 1 packet, and connections must be
-        // proxified on the 1st packet, we proxify all the TCP connections
+    if(pd->tls_decryption.list && !matches_decryption_whitelist(pd, tuple, data)) {
+        data->decryption_ignored = true;
+        return false;
     }
 
-    return (tuple->ipproto == IPPROTO_TCP) ||
-           ((tuple->ipproto == IPPROTO_UDP) && pd->proxy.udp_enabled) ||
-           is_dns_to_convert(pd, tuple);
+    // Since we cannot reliably determine TLS connections with 1 packet, and connections must be
+    // proxified on the 1st packet, we proxify all the TCP connections
+    return (tuple->ipproto == IPPROTO_TCP);
+}
+
+/* ******************************************************* */
+
+static void proxify_connection(pcapdroid_t *pd, zdtun_conn_t *conn, const zdtun_5tuple_t *tuple, pd_conn_t *data) {
+    if(should_decrypt(pd, tuple, data)) {
+        data->mitm = zdtun_conn_set_proxy(conn, pd->vpn.mitm_proxy, false);
+        return;
+    }
+
+    if(!pd->proxy.enabled)
+        return;
+
+    if(is_dns_to_convert(pd, tuple))
+        data->proxied = zdtun_conn_set_proxy(conn, pd->vpn.user_proxy, true);
+    else if((tuple->ipproto == IPPROTO_TCP) || ((tuple->ipproto == IPPROTO_UDP) && pd->proxy.udp_enabled))
+        data->proxied = zdtun_conn_set_proxy(conn, pd->vpn.user_proxy, false);
 }
 
 /* ******************************************************* */
@@ -441,6 +451,31 @@ void vpn_process_ndpi(pcapdroid_t *pd, const zdtun_5tuple_t *tuple, pd_conn_t *d
         log_d("blocking connection to private DNS server %s", data->info);
         data->blacklisted_internal = true;
         data->to_block = true;
+    }
+}
+
+/* ******************************************************* */
+
+static void setup_proxies(pcapdroid_t *pd, zdtun_t *zdt) {
+    if(pd->proxy.enabled) {
+        // HTTP proxies may use a token as the username, with an empty password
+        bool has_auth = pd->proxy.user[0] && (pd->proxy.pass[0] || pd->proxy.is_http);
+
+        if(pd->proxy.is_http)
+            pd->vpn.user_proxy = zdtun_add_http_proxy(zdt, &pd->proxy.ip, pd->proxy.port, pd->proxy.ipver);
+        else
+            pd->vpn.user_proxy = zdtun_add_socks5_proxy(zdt, &pd->proxy.ip, pd->proxy.port, pd->proxy.ipver);
+
+        if(has_auth)
+            zdtun_proxy_set_credentials(pd->vpn.user_proxy, pd->proxy.user, pd->proxy.pass);
+    }
+
+    if(pd->tls_decryption.enabled) {
+        zdtun_ip_t mitm_ip = {0};
+        mitm_ip.ip4 = htonl(INADDR_LOOPBACK);
+
+        pd->vpn.mitm_proxy = zdtun_add_socks5_proxy(zdt, &mitm_ip, pd->tls_decryption.mitm_port, 4);
+        zdtun_proxy_set_credentials(pd->vpn.mitm_proxy, pd->tls_decryption.mitm_user, pd->tls_decryption.mitm_pass);
     }
 }
 
@@ -493,22 +528,7 @@ int run_vpn(pcapdroid_t *pd) {
 
     pd->zdt = zdt;
 
-    if(pd->proxy.enabled) {
-        // HTTP proxies may use a token as the username, with an empty password
-        bool has_auth = pd->proxy.user[0] && (pd->proxy.pass[0] || pd->proxy.is_http);
-
-        if(pd->proxy.is_http) {
-            zdtun_set_http_proxy(zdt, &pd->proxy.ip, pd->proxy.port, pd->proxy.ipver);
-
-            if(has_auth)
-                zdtun_set_http_proxy_userpass(zdt, pd->proxy.user, pd->proxy.pass);
-        } else {
-            zdtun_set_socks5_proxy(zdt, &pd->proxy.ip, pd->proxy.port, pd->proxy.ipver);
-
-            if(has_auth)
-                zdtun_set_socks5_proxy_userpass(zdt, pd->proxy.user, pd->proxy.pass);
-        }
-    }
+    setup_proxies(pd, zdt);
 
     pd_refresh_time(pd);
     next_purge_ms = pd->now_ms + PERIODIC_PURGE_TIMEOUT_MS;
@@ -602,9 +622,8 @@ int run_vpn(pcapdroid_t *pd) {
                 if(data->sent_pkts == 0) {
                     if(pd_check_port_map(conn, data->uid))
                         data->port_mapping_applied = true;
-                    else if(should_proxify(pd, tuple, data))
-                        data->proxied = is_dns_to_convert(pd, tuple) ?
-                                zdtun_conn_proxy_dns_over_tcp(conn) : zdtun_conn_proxy(conn);
+                    else
+                        proxify_connection(pd, conn, tuple, data);
                 }
 
                 pd_init_pkt_context(&pctx, &pkt, true, tuple, data, get_pkt_timestamp(pd, &tv));

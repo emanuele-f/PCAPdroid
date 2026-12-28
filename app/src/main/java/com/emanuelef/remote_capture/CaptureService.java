@@ -172,6 +172,8 @@ public class CaptureService extends VpnService implements Runnable {
     private int mProxyPort;
     private String mProxyUsername;
     private String mProxyPassword;
+    private String mMitmUsername;
+    private String mMitmPassword;
     private static final MutableLiveData<CaptureStats> lastStats = new MutableLiveData<>();
     private static final MutableLiveData<ServiceStatus> serviceStatus = new MutableLiveData<>();
     private volatile boolean mLowMemory;
@@ -419,29 +421,27 @@ public class CaptureService extends VpnService implements Runnable {
             mCollectorAddress = mSettings.collector_address;
 
         mProxyAddress = "";
-        mProxyEnabled = (mSettings.proxy_type != Prefs.ProxyType.NONE) || mSettings.tls_decryption;
+        mProxyEnabled = (mSettings.proxy_type != Prefs.ProxyType.NONE) && !mSettings.root_capture;
         if(mProxyEnabled) {
-            if(mSettings.tls_decryption) {
-                // Built-in decryption
-                mProxyAddress = "127.0.0.1";
-                mProxyPort = MitmReceiver.TLS_DECRYPTION_PROXY_PORT;
-                mProxyUsername = Utils.genRandomString(8);
-                mProxyPassword = Utils.genRandomString(8);
+            // SOCKS5/HTTP proxy
+            mProxyAddress = mSettings.proxy_host;
+            mProxyPort = mSettings.proxy_port;
+            mProxyUsername = mSettings.proxy_username;
+            mProxyPassword = mSettings.proxy_password;
+        }
 
-                mMitmReceiver = new MitmReceiver(this, mSettings, mProxyUsername + ":" + mProxyPassword);
-                try {
-                    if(!mMitmReceiver.start())
-                        return abortStart();
-                } catch (IOException e) {
-                    e.printStackTrace();
+        if(mSettings.tls_decryption) {
+            // Built-in decryption
+            mMitmUsername = Utils.genRandomString(8);
+            mMitmPassword = Utils.genRandomString(8);
+
+            mMitmReceiver = new MitmReceiver(this, mSettings, mMitmUsername + ":" + mMitmPassword);
+            try {
+                if(!mMitmReceiver.start())
                     return abortStart();
-                }
-            } else {
-                // SOCKS5/HTTP proxy
-                mProxyAddress = mSettings.proxy_host;
-                mProxyPort = mSettings.proxy_port;
-                mProxyUsername = mSettings.proxy_username;
-                mProxyPassword = mSettings.proxy_password;
+            } catch (IOException e) {
+                e.printStackTrace();
+                return abortStart();
             }
         }
 
@@ -797,15 +797,6 @@ public class CaptureService extends VpnService implements Runnable {
         }
     }
 
-    // mitmproxy only handles TCP
-    private boolean isProxyUdpEnabled() {
-        return (mSettings.proxy_type != Prefs.ProxyType.NONE) && mSettings.proxy_udp && !mSettings.tls_decryption;
-    }
-
-    private boolean isProxyDnsOverTcpEnabled() {
-        return (mSettings.proxy_type != Prefs.ProxyType.NONE) && mSettings.proxy_dns_over_tcp && !mSettings.tls_decryption;
-    }
-
     private String getSystemDnsServer(ConnectivityManager cm, Network net) {
         String server = (net != null) ? Utils.getDnsServer(cm, net) : null;
 
@@ -1104,6 +1095,11 @@ public class CaptureService extends VpnService implements Runnable {
                 (INSTANCE.isRootCapture() == 1));
     }
 
+    public static boolean isProxyEnabled() {
+        return((INSTANCE != null) &&
+                (INSTANCE.getProxyEnabled() == 1));
+    }
+
     public static boolean isDecryptingTLS() {
         return((INSTANCE != null) &&
                 (INSTANCE.isTlsDecryptionEnabled() == 1));
@@ -1170,9 +1166,7 @@ public class CaptureService extends VpnService implements Runnable {
     // Resolve hostnames that the native code needs as IPs.
     // Uses the underlying (non-VPN) network to avoid routing through the VPN tunnel.
     private boolean resolveHosts() {
-        if(mProxyEnabled && !mSettings.tls_decryption && !mProxyAddress.isEmpty()
-                && !Utils.validateIpAddress(mProxyAddress))
-        {
+        if(mProxyEnabled && !mProxyAddress.isEmpty() && !Utils.validateIpAddress(mProxyAddress)) {
             String resolved = resolveHost(mProxyAddress);
             if(resolved == null) {
                 Log.e(TAG, "Could not resolve proxy: " + mProxyAddress);
@@ -1537,22 +1531,25 @@ public class CaptureService extends VpnService implements Runnable {
 
     public int getProxyEnabled() { return mProxyEnabled ? 1 : 0; }
 
-    public int isHttpProxy() {
-        // the mitm addon always uses SOCKS5
-        return ((mSettings.proxy_type == Prefs.ProxyType.HTTP) && !mSettings.tls_decryption) ? 1 : 0;
-    }
+    public int isHttpProxy() { return (mSettings.proxy_type == Prefs.ProxyType.HTTP) ? 1 : 0; }
 
     public String getProxyAddress() {  return(mProxyAddress); }
 
     public int getProxyPort() {  return(mProxyPort);  }
 
-    public int getProxyUdpEnabled() { return isProxyUdpEnabled() ? 1 : 0; }
+    public int getProxyUdpEnabled() { return mSettings.proxy_udp ? 1 : 0; }
 
-    public int getProxyDnsOverTcpEnabled() { return isProxyDnsOverTcpEnabled() ? 1 : 0; }
+    public int getProxyDnsOverTcpEnabled() { return mSettings.proxy_dns_over_tcp ? 1 : 0; }
 
     public String getProxyUsername() {  return(mProxyUsername);  }
 
     public String getProxyPassword() {  return(mProxyPassword);  }
+
+    public int getMitmPort() {  return(MitmReceiver.TLS_DECRYPTION_PROXY_PORT);  }
+
+    public String getMitmUsername() {  return(mMitmUsername);  }
+
+    public String getMitmPassword() {  return(mMitmPassword);  }
 
     public int getIPv4Enabled() { return((mSettings.ip_mode != Prefs.IpMode.IPV6_ONLY) ? 1 : 0); }
 

@@ -222,7 +222,6 @@ public class SettingsActivity extends BaseActivity implements PreferenceFragment
             setupOtherPrefs();
             setupBackupPrefs();
 
-            proxyHideShow(mTlsDecryption.isChecked(), rootCaptureEnabled());
             mBlockQuic.setVisible(!rootCaptureEnabled());
             rootCaptureHideShow(rootCaptureEnabled());
 
@@ -403,7 +402,6 @@ public class SettingsActivity extends BaseActivity implements PreferenceFragment
 
                     mMitmWizard.setVisible((boolean) newValue);
                     mMitmproxyOpts.setVisible((boolean) newValue);
-                    proxyHideShow((boolean) newValue, rootCaptureEnabled());
                     return true;
                 });
 
@@ -467,10 +465,6 @@ public class SettingsActivity extends BaseActivity implements PreferenceFragment
             if ((current == null) || !values.contains(current))
                 mConnectionsLogSize.setValue(Integer.toString(Prefs.getConnectionsLogSize(
                         PreferenceManager.getDefaultSharedPreferences(requireContext()))));
-        }
-
-        private void proxyHideShow(boolean tlsDecryption, boolean rootEnabled) {
-            mProxySettings.setVisible(!tlsDecryption && !rootEnabled);
         }
 
         private void setupAppLanguagePref() {
@@ -578,7 +572,7 @@ public class SettingsActivity extends BaseActivity implements PreferenceFragment
             } else {
                 mAutoBlockPrivateDNS.setVisible(true);
                 mBlockQuic.setVisible(true);
-                proxyHideShow(mTlsDecryption.isChecked(), false);
+                mProxySettings.setVisible(true);
             }
 
             mRestartOnDisconnect.setVisible(!enabled);

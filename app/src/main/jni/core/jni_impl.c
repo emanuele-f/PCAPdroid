@@ -169,14 +169,13 @@ static jobject getConnUpdate(pcapdroid_t *pd, const conn_and_tuple_t *conn) {
 
     if(data->update_type & CONN_UPDATE_STATS) {
         bool blocked = data->to_block && pd->vpn_capture; // currently can only block connections in non-root mode
-        bool proxied = data->proxied && !pd->tls_decryption.enabled;
 
         (*env)->CallVoidMethod(env, update, mids.connUpdateSetStats, data->last_seen,
                                data->payload_length, data->sent_bytes, data->rcvd_bytes, data->sent_pkts, data->rcvd_pkts, data->blocked_pkts,
                                (data->tcp_flags[0] << 8) | data->tcp_flags[1],
                                (data->proxy_error << 24) /* 4 bits */ |
                                     (data->error << 16) /* 8 bits are enough for socket errno */ |
-                                    (proxied << 14) |
+                                    (data->proxied << 14) |
                                     (data->port_mapping_applied << 13) |
                                     (data->decryption_ignored << 12) |
                                     (data->netd_block_missed << 11) |
@@ -257,7 +256,6 @@ static int dumpNewConnection(pcapdroid_t *pd, const conn_and_tuple_t *conn, jobj
     u_int ifidx = (pd->vpn_capture ? 0 : data->pcap.ifidx);
     u_int local_port = (pd->vpn_capture ? data->vpn.local_port : conn_info->src_port);
     u_int local_ipver = (pd->vpn_capture ? data->vpn.local_ipver : conn_info->ipver);
-    bool mitm_decrypt = (pd->tls_decryption.enabled && data->proxied);
     jobject conn_descriptor = NULL;
 
     if(src_string && dst_string && country_code) {
@@ -266,7 +264,7 @@ static int dumpNewConnection(pcapdroid_t *pd, const conn_and_tuple_t *conn, jobj
                                             src_string, dst_string, country_code,
                                             ntohs(conn_info->src_port), ntohs(conn_info->dst_port),
                                             ntohs(local_port), local_ipver,
-                                            data->uid, ifidx, mitm_decrypt, data->first_seen);
+                                            data->uid, ifidx, data->mitm, data->first_seen);
     }
 
     if(!jniCheckException(env) && (conn_descriptor != NULL)) {
@@ -703,12 +701,18 @@ Java_com_emanuelef_remote_1capture_CaptureService_runPacketLoop(JNIEnv *env, jcl
             },
             .tls_decryption = {
                     .enabled = (bool) getIntPref(env, vpn, "isTlsDecryptionEnabled"),
+                    .mitm_port = htons(getIntPref(env, vpn, "getMitmPort")),
             }
     };
 
     if(pd.proxy.enabled) {
         getStringPref(&pd, "getProxyUsername", pd.proxy.user, sizeof(pd.proxy.user));
         getStringPref(&pd, "getProxyPassword", pd.proxy.pass, sizeof(pd.proxy.pass));
+    }
+
+    if(pd.tls_decryption.enabled) {
+        getStringPref(&pd, "getMitmUsername", pd.tls_decryption.mitm_user, sizeof(pd.tls_decryption.mitm_user));
+        getStringPref(&pd, "getMitmPassword", pd.tls_decryption.mitm_pass, sizeof(pd.tls_decryption.mitm_pass));
     }
 
     if(pd.vpn_capture)
