@@ -123,7 +123,7 @@ As shown above, the capture settings can be specified by using intent extras. Th
 | tls_decryption          | bool   | 49  | vpn  | true to enable the built-in TLS decryption                                                                                            |
 | auto_block_private_dns  | bool   | 51  | vpn  | true to detect and possibly block private DNS to inspect traffic                                                                      |
 | ip_mode                 | string | 56  | vpn  | which IP addresses to use for the VPN: ipv4 \| ipv6 \| both                                                                           |
-| mitmproxy_opts          | string | 62  |      | additional options to provide to mitmproxy in decryption mode                                                                         |
+| mitmproxy_opts          | string | 62  |      | additional options to provide to mitmproxy in decryption mode. Values with spaces must be quoted, as in a shell                       |
 | pcap_name               | string | 62  |      | write the PCAP to Download/PCAPdroid/*pcap_name* in pcap_file mode                                                                    |
 | pcapng_format           | bool   | 62  |      | true to use the PCAPNG dump format*                                                                                                   |
 | socks5_username         | string | 64  | vpn  | (deprecated) alias for proxy_username since version 99                                                                                |
@@ -142,6 +142,7 @@ As shown above, the capture settings can be specified by using intent extras. Th
 | proxy_password          | string | 99  | vpn  | password for the optional proxy authentication                                                                                        |
 | proxy_udp_enabled       | bool   | 99  | vpn  | true to also redirect the UDP traffic, including DNS, to the proxy, which must support UDP ASSOCIATE. SOCKS5 only                     |
 | proxy_dns_over_tcp      | bool   | 99  | vpn  | true to redirect the UDP DNS queries to the proxy by converting them to TCP                                                           |
+| proxy_mitm_traffic      | bool   | 99  | vpn  | true to also use the HTTP proxy for the connections handled by mitmproxy when `tls_decryption` is enabled. HTTP only (experimental)   |
 
 \*: paid feature
 
@@ -150,7 +151,7 @@ The `Mode` column indicates if the option applies to any mode or only to the VPN
 
 *NOTE*: for security reasons, since version 1.5.3 you cannot specify a remote server address in `collector_host` or `proxy_host` (including their deprecated aliases). If you really want to do this, you should first set such a remote address via the PCAPdroid gui and only then invoke the API.
 
-*NOTE*: when `tls_decryption` is also enabled, the proxy is only used for the connections which are not decrypted, i.e. UDP (if enabled via the options above) and the TCP connections not matching the decryption rules
+*NOTE*: when `tls_decryption` is enabled, the connections handled by mitmproxy bypass the proxy by default, both with SOCKS5 and HTTP. With an HTTP proxy, set `proxy_mitm_traffic` to proxy them
 
 *NOTE*: since version 1.6.0, the `pcap_uri` behavior is changed as described in the `Dumping PCAP to file` section below
 

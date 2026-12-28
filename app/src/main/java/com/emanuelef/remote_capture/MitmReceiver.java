@@ -137,6 +137,9 @@ public class MitmReceiver implements Runnable, ConnectionsListener, MitmListener
         mConfig.proxyPort = TLS_DECRYPTION_PROXY_PORT;
         mConfig.proxyAuth = proxyAuth;
         mConfig.dumpMasterSecrets = (CaptureService.getDumpMode() != Prefs.DumpMode.NONE);
+        mConfig.proxyMode = getProxyMode(settings);
+        mConfig.upstreamProxy = getUpstreamProxy(settings);
+        mConfig.upstreamAuth = getUpstreamAuth(settings);
         mConfig.additionalOptions = settings.mitmproxy_opts;
         mConfig.shortPayload = !settings.full_payload;
 
@@ -145,11 +148,34 @@ public class MitmReceiver implements Runnable, ConnectionsListener, MitmListener
            https://github.com/mitmproxy/mitmproxy/issues/5109 */
         mConfig.sslInsecure = true;
 
-        // root capture uses transparent mode (redirection via iptables)
-        mConfig.transparentMode = settings.root_capture;
-
         //noinspection ResultOfMethodCallIgnored
         getKeylogFilePath(mContext).delete();
+    }
+
+    static MitmAPI.ProxyMode getProxyMode(CaptureSettings settings) {
+        // root capture uses transparent mode (redirection via iptables)
+        if (settings.root_capture)
+            return MitmAPI.ProxyMode.TRANSPARENT;
+
+        return settings.useMitmUpstreamProxy() ? MitmAPI.ProxyMode.UPSTREAM : MitmAPI.ProxyMode.SOCKS5;
+    }
+
+    static String getUpstreamProxy(CaptureSettings settings) {
+        if (!settings.useMitmUpstreamProxy())
+            return null;
+
+        String host = settings.proxy_host;
+        if (Utils.validateIpv6Address(host))
+            host = "[" + host + "]";
+
+        return "http://" + host + ":" + settings.proxy_port;
+    }
+
+    static String getUpstreamAuth(CaptureSettings settings) {
+        if (!settings.useMitmUpstreamProxy() || settings.proxy_username.isEmpty())
+            return null;
+
+        return settings.proxy_username + ":" + settings.proxy_password;
     }
 
     public static File getKeylogFilePath(Context ctx) {

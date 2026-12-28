@@ -1547,6 +1547,8 @@ public class CaptureService extends VpnService implements Runnable {
 
     public int getMitmPort() {  return(MitmReceiver.TLS_DECRYPTION_PROXY_PORT);  }
 
+    public int isMitmUpstreamMode() { return mSettings.useMitmUpstreamProxy() ? 1 : 0; }
+
     public String getMitmUsername() {  return(mMitmUsername);  }
 
     public String getMitmPassword() {  return(mMitmPassword);  }

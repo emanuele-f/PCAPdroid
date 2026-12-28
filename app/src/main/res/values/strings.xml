@@ -677,4 +677,7 @@
     <string name="http_proxy_info">HTTP proxy: %1$s:%2$d</string>
     <string name="none">None</string>
     <string name="http_proxy_note">The proxy must support the CONNECT method. UDP traffic is not redirected</string>
+    <string name="proxy_mitm_traffic">Proxy mitmproxy traffic (experimental)</string>
+    <string name="proxy_mitm_traffic_summary">When TLS decryption is enabled, also use this proxy for the connections handled by mitmproxy. By default, they bypass the proxy</string>
+    <string name="proxy_mitm_bypass_warning">TLS decryption is enabled. The connections handled by mitmproxy will bypass this proxy and reach the servers directly</string>
 </resources>

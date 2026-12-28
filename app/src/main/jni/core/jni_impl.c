@@ -702,6 +702,7 @@ Java_com_emanuelef_remote_1capture_CaptureService_runPacketLoop(JNIEnv *env, jcl
             .tls_decryption = {
                     .enabled = (bool) getIntPref(env, vpn, "isTlsDecryptionEnabled"),
                     .mitm_port = htons(getIntPref(env, vpn, "getMitmPort")),
+                    .mitm_upstream_mode = (bool) getIntPref(env, vpn, "isMitmUpstreamMode"),
             }
     };
 

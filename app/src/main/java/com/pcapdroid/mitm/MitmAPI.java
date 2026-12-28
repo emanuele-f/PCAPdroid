@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with PCAPdroid.  If not, see <http://www.gnu.org/licenses/>.
  *
- * Copyright 2022 - Emanuele Faranda
+ * Copyright 2022-26 - Emanuele Faranda
  */
 
 package com.pcapdroid.mitm;
@@ -35,13 +35,21 @@ public class MitmAPI {
     public static final String CERTIFICATE_RESULT = "certificate";
     public static final String SSLKEYLOG_RESULT = "sslkeylog";
 
+    public enum ProxyMode {
+        SOCKS5,
+        TRANSPARENT,
+        UPSTREAM
+    }
+
     public static final class MitmConfig implements Serializable {
-        public int proxyPort;              // the SOCKS5 port to use to accept mitm-ed connections
-        public boolean transparentMode;    // true to use transparent proxy mode, false to use SOCKS5 proxy mode
+        public int proxyPort;              // the proxy port to use to accept mitm-ed connections
+        public ProxyMode proxyMode = ProxyMode.SOCKS5;  // how to accept the mitm-ed connections
         public boolean sslInsecure;        // true to disable upstream certificate check
         public boolean dumpMasterSecrets;  // true to enable the TLS master secrets dump messages (similar to SSLKEYLOG)
         public boolean shortPayload;       // if true, only the initial portion of the payload will be sent
-        public String proxyAuth;           // SOCKS5 proxy authentication, "user:pass"
+        public String proxyAuth;           // proxy authentication, "user:pass"
+        public String upstreamProxy;       // the HTTP proxy to use in UPSTREAM mode, "http://host:port"
+        public String upstreamAuth;        // optional authentication for upstreamProxy, "user:pass"
         public String additionalOptions;   // provide additional options to mitmproxy
     }
 }

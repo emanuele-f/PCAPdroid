@@ -145,6 +145,7 @@ public class PrefsSchema {
         bool(Prefs.PREF_HTTP_PROXY_AUTH_ENABLED_KEY);
         string(Prefs.PREF_HTTP_PROXY_USERNAME_KEY, Utils::validateHttpUsername);
         string(Prefs.PREF_HTTP_PROXY_PASSWORD_KEY);
+        bool(Prefs.PREF_HTTP_PROXY_MITM_TRAFFIC_KEY);
 
         // Port mapping
         json(Prefs.PREF_PORT_MAPPING).sensitive();

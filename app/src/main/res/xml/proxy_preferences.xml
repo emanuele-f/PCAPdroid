@@ -77,6 +77,21 @@
         app:fragment="com.emanuelef.remote_capture.fragments.prefs.DnsSettings" />
 
     <SwitchPreference
+        app:key="http_proxy_mitm_traffic"
+        app:title="@string/proxy_mitm_traffic"
+        app:iconSpaceReserved="false"
+        app:summary="@string/proxy_mitm_traffic_summary"
+        app:defaultValue="false" />
+
+    <Preference
+        app:key="proxy_mitm_bypass_warning"
+        app:title="@string/warning"
+        app:summary="@string/proxy_mitm_bypass_warning"
+        app:iconSpaceReserved="false"
+        app:isPreferenceVisible="false"
+        app:persistent="false" />
+
+    <SwitchPreference
         app:key="socks5_auth_enabled"
         app:title="@string/proxy_auth"
         app:iconSpaceReserved="false"

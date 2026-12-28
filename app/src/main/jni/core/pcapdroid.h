@@ -325,6 +325,7 @@ typedef struct pcapdroid {
         blacklist_t *list;
         blacklist_t *new_list;
         u_int32_t mitm_port;
+        bool mitm_upstream_mode;
         char mitm_user[32];
         char mitm_pass[32];
     } tls_decryption;

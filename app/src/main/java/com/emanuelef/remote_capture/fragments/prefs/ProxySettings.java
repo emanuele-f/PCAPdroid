@@ -56,7 +56,9 @@ public class ProxySettings extends SettingsSubFragment {
     private SwitchPreference mSocks5DnsOverTcp;
     private SwitchPreference mHttpAuthEnabled;
     private SwitchPreference mHttpDnsOverTcp;
+    private SwitchPreference mHttpProxyMitmTraffic;
     private Preference mSystemDnsWarning;
+    private Preference mMitmBypassWarning;
     private Preference mHttpNote;
 
     @Override
@@ -79,11 +81,14 @@ public class ProxySettings extends SettingsSubFragment {
         mHttpUsername = Objects.requireNonNull(findPreference(Prefs.PREF_HTTP_PROXY_USERNAME_KEY));
         mHttpUsername.setOnPreferenceChangeListener((preference, newValue) -> Utils.validateHttpUsername(newValue.toString()));
         mHttpPassword = Objects.requireNonNull(findPreference(Prefs.PREF_HTTP_PROXY_PASSWORD_KEY));
+        mHttpProxyMitmTraffic = Objects.requireNonNull(findPreference(Prefs.PREF_HTTP_PROXY_MITM_TRAFFIC_KEY));
 
         mProxyType = Objects.requireNonNull(findPreference(Prefs.PREF_PROXY_TYPE_KEY));
         mSystemDnsWarning = Objects.requireNonNull(findPreference("dns_settings"));
         mSystemDnsWarning.setSummary(getString(R.string.proxy_system_dns_warning, getString(R.string.use_system_dns)));
         addWarningIcon(mSystemDnsWarning);
+        mMitmBypassWarning = Objects.requireNonNull(findPreference("proxy_mitm_bypass_warning"));
+        addWarningIcon(mMitmBypassWarning);
 
         mProxyType.setOnPreferenceChangeListener((preference, newValue) -> {
             refreshVisibility(Prefs.getProxyType(newValue.toString()));
@@ -107,6 +112,10 @@ public class ProxySettings extends SettingsSubFragment {
         });
         mHttpAuthEnabled.setOnPreferenceChangeListener((preference, newValue) -> {
             refreshVisibility(Prefs.ProxyType.HTTP, false, mHttpDnsOverTcp.isChecked(), (boolean) newValue);
+            return true;
+        });
+        mHttpProxyMitmTraffic.setOnPreferenceChangeListener((preference, newValue) -> {
+            refreshMitmVisibility(Prefs.ProxyType.HTTP, (boolean) newValue);
             return true;
         });
     }
@@ -177,5 +186,16 @@ public class ProxySettings extends SettingsSubFragment {
         mHttpAuthEnabled.setVisible(show_http);
         mHttpUsername.setVisible(show_http && auth_enabled);
         mHttpPassword.setVisible(show_http && auth_enabled);
+
+        refreshMitmVisibility(proxy_type, mHttpProxyMitmTraffic.isChecked());
+    }
+
+    private void refreshMitmVisibility(Prefs.ProxyType proxy_type, boolean http_mitm_traffic) {
+        boolean tls_decryption = Prefs.getTlsDecryptionEnabled(Objects.requireNonNull(getPreferenceManager().getSharedPreferences()));
+        boolean show_socks5 = (proxy_type == Prefs.ProxyType.SOCKS5);
+        boolean show_http = (proxy_type == Prefs.ProxyType.HTTP);
+
+        mHttpProxyMitmTraffic.setVisible(show_http && tls_decryption);
+        mMitmBypassWarning.setVisible(tls_decryption && (show_socks5 || (show_http && !http_mitm_traffic)));
     }
 }

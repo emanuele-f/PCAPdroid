@@ -45,6 +45,7 @@ public class CaptureSettings implements Serializable {
     public boolean proxy_dns_over_tcp;
     public String proxy_username;
     public String proxy_password;
+    public boolean proxy_mitm_traffic;
     public Prefs.IpMode ip_mode;
     public String input_pcap_path;
     public boolean root_capture;
@@ -76,6 +77,7 @@ public class CaptureSettings implements Serializable {
         proxy_dns_over_tcp = Prefs.isProxyDnsOverTcpEnabled(prefs, proxy_type);
         proxy_username = Prefs.isProxyAuthEnabled(prefs, proxy_type) ? Prefs.getProxyUsername(prefs, proxy_type) : "";
         proxy_password = Prefs.isProxyAuthEnabled(prefs, proxy_type) ? Prefs.getProxyPassword(prefs, proxy_type) : "";
+        proxy_mitm_traffic = Prefs.isProxyMitmTrafficEnabled(prefs, proxy_type);
         ip_mode = Prefs.getIPMode(prefs);
         root_capture = Prefs.isRootCaptureEnabled(prefs);
         capture_interface = Prefs.getCaptureInterface(prefs);
@@ -133,6 +135,7 @@ public class CaptureSettings implements Serializable {
         proxy_dns_over_tcp = getBool(intent, "proxy_dns_over_tcp", false);
         proxy_username = getString(intent, "proxy_username", getString(intent, Prefs.PREF_SOCKS5_USERNAME_KEY, ""));
         proxy_password = getString(intent, "proxy_password", getString(intent, Prefs.PREF_SOCKS5_PASSWORD_KEY, ""));
+        proxy_mitm_traffic = (proxy_type == Prefs.ProxyType.HTTP) && getBool(intent, "proxy_mitm_traffic", false);
     }
 
     private String getDecryptionRulesFromIntent(Intent intent){
@@ -185,6 +188,10 @@ public class CaptureSettings implements Serializable {
             rv = new ArrayList<>();
 
         return rv;
+    }
+
+    public boolean useMitmUpstreamProxy() {
+        return tls_decryption && proxy_mitm_traffic && (proxy_type == Prefs.ProxyType.HTTP) && !root_capture;
     }
 
     public boolean readFromPcap() {

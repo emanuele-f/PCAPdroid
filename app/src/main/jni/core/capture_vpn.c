@@ -420,6 +420,7 @@ static bool should_decrypt(pcapdroid_t *pd, const zdtun_5tuple_t *tuple, pd_conn
 static void proxify_connection(pcapdroid_t *pd, zdtun_conn_t *conn, const zdtun_5tuple_t *tuple, pd_conn_t *data) {
     if(should_decrypt(pd, tuple, data)) {
         data->mitm = zdtun_conn_set_proxy(conn, pd->vpn.mitm_proxy, false);
+        data->proxied = data->mitm && pd->tls_decryption.mitm_upstream_mode;
         return;
     }
 
@@ -474,7 +475,11 @@ static void setup_proxies(pcapdroid_t *pd, zdtun_t *zdt) {
         zdtun_ip_t mitm_ip = {0};
         mitm_ip.ip4 = htonl(INADDR_LOOPBACK);
 
-        pd->vpn.mitm_proxy = zdtun_add_socks5_proxy(zdt, &mitm_ip, pd->tls_decryption.mitm_port, 4);
+        if(pd->tls_decryption.mitm_upstream_mode)
+            pd->vpn.mitm_proxy = zdtun_add_http_proxy(zdt, &mitm_ip, pd->tls_decryption.mitm_port, 4);
+        else
+            pd->vpn.mitm_proxy = zdtun_add_socks5_proxy(zdt, &mitm_ip, pd->tls_decryption.mitm_port, 4);
+
         zdtun_proxy_set_credentials(pd->vpn.mitm_proxy, pd->tls_decryption.mitm_user, pd->tls_decryption.mitm_pass);
     }
 }
@@ -682,7 +687,7 @@ int run_vpn(pcapdroid_t *pd) {
                         // The socket is open only after zdtun_forward is called
                         socket_t sock = zdtun_conn_get_socket(conn);
 
-                        // In SOCKS5 with the MitmReceiver, we need the local port to the SOCKS5 proxy
+                        // With the MitmReceiver, we need the local port to the mitm proxy
                         if(sock != INVALID_SOCKET) {
                             struct sockaddr_storage local_addr;
                             socklen_t addrlen = sizeof(local_addr);

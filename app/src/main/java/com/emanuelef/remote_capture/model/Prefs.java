@@ -109,6 +109,7 @@ public class Prefs {
     public static final String PREF_HTTP_PROXY_DNS_OVER_TCP_KEY = "http_proxy_dns_over_tcp";
     public static final String PREF_HTTP_PROXY_USERNAME_KEY = "http_proxy_username";
     public static final String PREF_HTTP_PROXY_PASSWORD_KEY = "http_proxy_password";
+    public static final String PREF_HTTP_PROXY_MITM_TRAFFIC_KEY = "http_proxy_mitm_traffic";
     public static final String PREF_TLS_DECRYPTION_SETUP_DONE = "tls_decryption_setup_ok";
     public static final String PREF_CA_INSTALLATION_SKIPPED = "ca_install_skipped";
     public static final String PREF_FULL_PAYLOAD = "full_payload";
@@ -281,6 +282,7 @@ public class Prefs {
     public static boolean isProxyDnsOverTcpEnabled(SharedPreferences p, ProxyType t) { return(p.getBoolean((t == ProxyType.HTTP) ? PREF_HTTP_PROXY_DNS_OVER_TCP_KEY : PREF_SOCKS5_DNS_OVER_TCP_KEY, false)); }
     public static String getProxyUsername(SharedPreferences p, ProxyType t) { return(p.getString((t == ProxyType.HTTP) ? PREF_HTTP_PROXY_USERNAME_KEY : PREF_SOCKS5_USERNAME_KEY, "")); }
     public static String getProxyPassword(SharedPreferences p, ProxyType t) { return(p.getString((t == ProxyType.HTTP) ? PREF_HTTP_PROXY_PASSWORD_KEY : PREF_SOCKS5_PASSWORD_KEY, "")); }
+    public static boolean isProxyMitmTrafficEnabled(SharedPreferences p, ProxyType t) { return((t == ProxyType.HTTP) && p.getBoolean(PREF_HTTP_PROXY_MITM_TRAFFIC_KEY, false)); }
     public static Set<String> getAppFilter(SharedPreferences p)     { return(isAppFilterEnabled(p) ? getAppFilterRaw(p) : new ArraySet<>()); }
     public static Set<String> getAppFilterRaw(SharedPreferences p)  { return(getStringSet(p, PREF_APP_FILTER)); }
     public static boolean isAppFilterEnabled(SharedPreferences p)   { return(p.getBoolean(PREF_APP_FILTER_ENABLED, true)); }
@@ -398,6 +400,7 @@ public class Prefs {
                 "\nProxyType: " + getProxyType(p) +
                 "\nProxyUDP: " + isProxyUdpEnabled(p, getProxyType(p)) +
                 "\nProxyDnsOverTcp: " + isProxyDnsOverTcpEnabled(p, getProxyType(p)) +
+                "\nProxyMitmTraffic: " + isProxyMitmTrafficEnabled(p, getProxyType(p)) +
                 "\nBlockPrivateDns: " + isPrivateDnsBlockingEnabled(p) +
                 "\nCaptureInterface: " + getCaptureInterface(p) +
                 "\nMalwareDetection: " + isMalwareDetectionEnabled(ctx, p) +
