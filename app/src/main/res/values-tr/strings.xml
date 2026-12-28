@@ -160,6 +160,7 @@
     <string name="copy_to_clipboard">Panoya kopyala</string>
     <string name="conn_status_unreachable">Ulaşılamıyor</string>
     <string name="file_saved_with_name">Dosya \"%1$s\" olarak kaydedildi</string>
+    <string name="enable_socks5_proxy_summary">Tüm TCP bağlantılarını bir SOCKS5 vekiline yönlendir</string>
     <string name="protocol_val">Protokol: %1$s</string>
     <string name="android_app_info">Android sistemi</string>
     <string name="capture_prefs">Yakala</string>
@@ -201,7 +202,7 @@
     <string name="blacklist_type_domain">Etki alanı kara listesi</string>
     <string name="last_update_val">Son güncelleme: %1$s</string>
     <string name="malicious_connections">Kötü amaçlı bağlantılar</string>
-    <string name="socks5_proxy_info">SOCKS5 vekili: %1$s:%2$d</string>
+    <string name="socks5_info">SOCKS5 vekili: %1$s:%2$d</string>
     <string name="unblock">Engeli kaldır…</string>
     <string name="tls_decryption">TLS şifre çözme</string>
     <string name="mitm_setup_wizard">Ortadaki adam kurulum sihirbazı</string>
@@ -240,6 +241,7 @@
     <string name="conn_status_active">Etkin</string>
     <string name="rules_delete_confirm">Seçilen kurallar silinsin mi\?</string>
     <string name="phone_app">Telefon</string>
+    <string name="socks5_proxy">SOCKS5</string>
     <string name="phone_app_info">Telefon hizmetleri</string>
     <string name="install_ca_certificate">\"VPN ve uygulamalar\" seçeneğini seçerek PCAPdroid CA sertifikasını kurun. Android, kilit ekranınızı veya parolanızı soracak</string>
     <string name="tls_decryption_summary">Ortadaki adam gerçekleştirerek SSL/TLS trafiğinin şifresini çöz. Bu artık bazı uygulamalarla çalışabilir, kullanım kılavuzuna bakın</string>
@@ -411,9 +413,12 @@
     <string name="sort_by">Sıralama ölçütü</string>
     <string name="total_bytes">Toplam bayt</string>
     <string name="write_ext_storage_failed">Harici depolama alanına yazma başarısız oldu. Ayrıntılar için uygulama günlüğüne bakın</string>
+    <string name="socks5_summary">SOCKS5 vekiline yönlendirmeyi yapılandırın</string>
+    <string name="socks5_auth">SOCKS5 kimlik doğrulaması</string>
     <string name="username">Kullanıcı adı</string>
-    <string name="mitm_addon_autostart_workaround">Ortadaki adam eklentisine bağlantı başarısız oldu. Geçici bir çözüm olarak, ortadaki adam eklenti uygulamasını açmayı ve ardından kapatmadan PCAPdroid\'e geri dönmeyi deneyebilirsiniz. Şimdi açmak istiyor musunuz\?</string>
-    <string name="proxy_auth_summary">Kullanıcı adı ve parola ile vekilde kimlik doğrulaması yapın</string>
+    <string name="mitm_addon_autostart_workaround">Ortadaki adam eklentisine bağlantı başarısız oldu. Geçici bir çözüm olarak, ortadaki adam eklenti uygulamasını açmayı ve ardından kapatmadan PCAPdroid\'e geri dönmeyi deneyebilirsiniz. Şimdi açmak istiyor musunuz?</string>
+    <string name="socks5_auth_summary">Kullanıcı adı ve parola ile vekilde kimlik doğrulaması yapın</string>
+    <string name="socks5_redirection">SOCKS5 yönlendirmesi</string>
     <string name="password">Parola</string>
     <string name="connection_error">Bağlantı hatası: %1$s</string>
     <string name="activate_via_qr_code">QR kodu ile etkinleştir</string>
@@ -424,7 +429,7 @@
     <string name="requesting_license">Lisans kodu isteniyor, lütfen bekleyin</string>
     <string name="license_activation_ok">Lisans etkinleştirme tamamlandı</string>
     <string name="license_limit_reached">Bu kilit açma belirteci için lisans sınırına ulaştınız. Daha fazla lisans oluşturmak için yeni bir belirteç satın alın</string>
-    <string name="qr_license_confirm">Aşağıdaki kilit açma belirtecini kullanarak \"%1$s\" aygıtı için bir lisans oluşturmak istiyor musunuz\?</string>
+    <string name="qr_license_confirm">Aşağıdaki kilit açma belirtecini kullanarak \"%1$s\" aygıtı için bir lisans oluşturmak istiyor musunuz?</string>
     <string name="invalid_license">Geçersiz lisans</string>
     <string name="decryption_rules">Şifre çözme kuralları</string>
     <string name="injected">Enjekte edildi</string>
